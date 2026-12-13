@@ -1,0 +1,8 @@
+/* Supplements: this site's own layer on top of the health-check template's CSS (vendor/health-check/8646e94,
+   copied unchanged). Only what the template has no class for. The first rules follow Site__Health__Metrics
+   assets/metrics.css at 8e6f0ab, so the health sites look alike. */
+.mast .brand svg { color:var(--sea) }
+.notice-line { color:var(--muted) }
+.foot-sponsors { width:min(75rem,100% - 2 * var(--gutter)); margin:1.5rem auto 0; padding-top:1rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); display:flex; flex-wrap:wrap; gap:.25rem 1.5rem }
+.foot-sponsors a { min-height:1.5rem }
+.status-note { display:inline-block; margin:0 0 .8rem; padding:.2rem .65rem; border-radius:.45rem; background:#fff5e7; color:#753611; border:1px solid #f1d1af; font-size:.85rem; font-weight:650 }

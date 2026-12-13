@@ -1,0 +1,32 @@
+{
+ "template": "SovereignWebsite/Site__Template__Health-Check",
+ "commit": "8646e94be1c3faea5c50d507af561b8ad14463be",
+ "pin": "8646e94",
+ "rule": "Copied byte for byte from the template at this commit; never edited. Anything that must differ is a template option, asked of cl-1.health.template.",
+ "files": [
+  {
+   "path": "assets/visit.css",
+   "from": "site/assets/visit.css",
+   "sha256": "5917c9064a03cfe42d6d2361ce2f9f80248637f8f2122f6ab15a416c0e763bc5",
+   "size": 39525
+  },
+  {
+   "path": "assets/home.css",
+   "from": "site/assets/home.css",
+   "sha256": "9761321021057d25ca892800d36571cbfbc02fd6eda0380be947a62a1114a943",
+   "size": 12532
+  },
+  {
+   "path": "assets/landing.css",
+   "from": "site/assets/landing.css",
+   "sha256": "0c808608a275bbe7e5d8b4f6a34e6b3756cfbf7a675f2ef3e2a6c8f5625561ad",
+   "size": 4946
+  },
+  {
+   "path": "assets/doc.css",
+   "from": "site/assets/doc.css",
+   "sha256": "ffb9a87942e70477694fdbaf750460ec3bea3e92d5a2d3d1c2194b3fab4922be",
+   "size": 8978
+  }
+ ]
+}

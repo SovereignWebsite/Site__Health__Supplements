@@ -3,14 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Supplements</title>
-<meta name="description" content="Upload the supplements you take and track them; your data stays in your own Google Drive, with a Google sign-in.">
+<meta name="description" content="Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Supplements">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://supplements.health.sovereignweb.site/">
 <meta property="og:title" content="Supplements">
-<meta property="og:description" content="Upload the supplements you take and track them; your data stays in your own Google Drive, with a Google sign-in.">
+<meta property="og:description" content="Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.">
 <meta property="og:image" content="https://supplements.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
@@ -18,90 +20,86 @@
 <meta property="og:image:alt" content="Supplements">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Supplements">
-<meta name="twitter:description" content="Upload the supplements you take and track them; your data stays in your own Google Drive, with a Google sign-in.">
+<meta name="twitter:description" content="Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.">
 <meta name="twitter:image" content="https://supplements.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://supplements.health.sovereignweb.site/">
-<style>
-:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#5d5c57;--accent:#2f6b4f;--line:#e4e1d8}
-@media (prefers-color-scheme:dark){:root{--bg:#141513;--fg:#ecebe6;--muted:#a8a69e;--accent:#7fc3a0;--line:#2c2d29}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.6 system-ui,-apple-system,Segoe UI,sans-serif}
-main{max-width:44rem;margin:0 auto;padding:10vh 1rem 4rem}
-.skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem}
-.mark{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600}
-h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.4rem 0 1rem}
-p{color:var(--muted);margin:0 0 1rem}a{color:var(--accent)}
-footer{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
-/* The Sovereign Website credit on a customer's site: one small, muted control at the far top right that opens a
-   pop-up menu of the family links. Not a strip and not a menu bar: the site is about its owner (Dinis, 20 November
-   2026: "It needs to fundamentally be about the site and who is it about ... top right pop-up menu").
-   CSS only (details/summary), so no script and no CSP issue. It sits in the page's corner, above the owner's header;
-   a site whose own header uses that corner moves it with --family-top / --family-right.
-   To remove it, the owner sets one attribute: <html data-family-credit="off">. */
-.family-credit{--fam-fg:var(--family-fg,#5a5a5a);--fam-strong:var(--family-fg-strong,#111);--fam-bg:var(--family-bg,#fff);
-  position:absolute;top:var(--family-top,.4rem);right:var(--family-right,.75rem);z-index:50;font-size:.75rem;line-height:1.4}
-@media (prefers-color-scheme:dark){.family-credit{--fam-fg:var(--family-fg,#b5b5b5);--fam-strong:var(--family-fg-strong,#fff);--fam-bg:var(--family-bg,#1c1c1c)}}
-.family-credit summary{display:inline-flex;align-items:center;gap:.3rem;cursor:pointer;color:var(--fam-fg);list-style:none;min-height:24px;padding:.15rem .3rem;border-radius:4px}
-.family-credit summary::-webkit-details-marker{display:none}
-.family-credit summary::after{content:"";width:.35rem;height:.35rem;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg) translateY(-2px)}
-.family-credit summary:hover,.family-credit summary:focus-visible,.family-credit[open] summary{color:var(--fam-strong)}
-.family-credit ul{position:absolute;right:0;top:100%;margin:.25rem 0 0;padding:.35rem 0;list-style:none;min-width:11rem;
-  background:var(--fam-bg);border:1px solid rgba(127,127,127,.3);border-radius:6px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
-.family-credit a{display:block;padding:.3rem .8rem;min-height:24px;color:var(--fam-fg);text-decoration:none}
-.family-credit a:hover,.family-credit a:focus-visible{color:var(--fam-strong);background:rgba(127,127,127,.1)}
-.family-credit .family-gap{border-bottom:1px solid rgba(127,127,127,.25);padding-bottom:.3rem;margin-bottom:.3rem}
-[data-family-credit="off"] .family-credit{display:none}
-@media print{.family-credit{display:none}}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem;max-width:44rem;margin:0 auto;padding:2.2rem 1rem 0}
-.top .name{font-weight:600;color:var(--fg);text-decoration:none}
-.own{display:flex;gap:1rem;margin-left:auto;font-size:.95rem}
-.own a,.site-links a{color:var(--accent);font-weight:600}
-.site-links{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;margin-bottom:.8rem;font-size:.95rem}
-@media (max-width:40rem){.own{margin:0;width:100%}}
-h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-left:1.2rem}li{margin:.35rem 0}
-pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
-code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
-@media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
-</style>
+<link rel="stylesheet" href="vendor/health-check/8646e94/assets/visit.css">
+<link rel="stylesheet" href="vendor/health-check/8646e94/assets/home.css">
+<link rel="stylesheet" href="vendor/health-check/8646e94/assets/landing.css">
+<link rel="stylesheet" href="vendor/health-check/8646e94/assets/doc.css">
+<link rel="stylesheet" href="assets/supplements.css">
+<link rel="stylesheet" href="assets/family.css">
 </head>
-<body>
+<body class="landing">
 <a class="skip" href="#main">Skip to content</a>
-<details class="family-credit">
-  <summary>Sovereign Website</summary>
-  <ul>
-    <li><a href="/start/">Start here</a></li>
-    <li><a href="/agents/">Use with your AI</a></li>
-    <li class="family-gap"><a href="/admin/">How this site was made</a></li>
-    <li><a href="https://sovereignwebsite.ai/">Sovereign Website</a></li>
-    <li><a href="https://sovereignwebsite.org/">Principles</a></li>
-    <li><a href="https://sovereignwebsite.site/">Hosted</a></li>
-    <li><a href="https://hub.sovereignweb.site/">Hub</a></li>
-    <li><a href="https://agents.sovereignweb.site/">Agents</a></li>
-    <li><a href="https://vault.sovereignwebsite.site/">Vault</a></li>
-    <li><a href="https://agenticcells.ai/">AgentiCCells</a></li>
-    <li><a href="https://riskmandate.ai/">RiskMandate</a></li>
-    <li><a href="https://newsroom.sgit.ai/">Newsroom</a></li>
-  </ul>
-</details>
-<header class="top">
-  <a class="name" href="/">Supplements</a>
-  <nav class="own" aria-label="This site">
-    <a href="/start/">Start here</a>
-    <a href="/agents/">Use with your AI</a>
-  </nav>
+<nav class="family-bar" aria-label="Health family">
+  <a href="https://health.sovereignweb.site/">Health</a>
+  <a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a>
+  <a href="https://metrics.health.sovereignweb.site/">Health metrics</a>
+  <a href="https://supplements.health.sovereignweb.site/" aria-current="page">Supplements</a>
+</nav>
+<header class="mast">
+  <a class="brand" href="./">
+    <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
+    Supplements
+  </a>
+  <nav aria-label="Main"><a href="#how-title">How it works</a><a href="#keep-title">Your data</a></nav>
 </header>
 <main id="main">
-<div class="mark">supplements.health.sovereignweb.site</div>
-<h1>Supplements</h1>
-<p>Upload the supplements you take and track them; your data stays in your own Google Drive, with a Google sign-in.</p>
-<p>This site was made by one request to the Sovereign Website pipeline. Its files, its history and its address are in a repository its owner controls, and can move anywhere.</p>
-<footer>
-<nav class="site-links" aria-label="About this site">
-  <a href="/start/">Start here</a>
-  <a href="/agents/">Use with your AI</a>
-  <a href="/admin/">How this site was made</a>
-  <a href="/policy/">How this site is governed</a>
-</nav>
-A sovereign website, made with the <a href="https://sovereignwebsite.org/">open pattern</a>. Source: <a href="https://github.com/SovereignWebsite/Site__Health__Supplements">github.com/SovereignWebsite/Site__Health__Supplements</a>.</footer>
+  <div class="hero">
+    <div class="intro">
+      <p class="eyebrow">Your supplements, in your own Drive</p>
+      <h1>Keep track of the supplements you take.</h1>
+      <p class="lede">List each supplement with its brand, dose and how often you take it, add photos of the label or pack, and tick off what you took each day. Everything is kept in your own Google Drive.</p>
+    </div>
+    <div class="intro hero-next">
+      <p class="status-note">Being built. Sign-in opens after a security review.</p>
+      <p class="fine">When it opens, sign-in with Google will ask for who you are and access only to the files this site creates in your Drive. It will not see anything else in your Drive.</p>
+      <p class="fine">Information, not medical advice. Talk to a doctor or pharmacist before you start, stop or change a supplement.</p>
+    </div>
+  </div>
+
+  <section class="benefits" aria-labelledby="how-title">
+    <h2 class="sr" id="how-title">How it works</h2>
+    <div class="benefit"><span>01</span><div class="copy"><h3>List</h3><p>Add each supplement: name, brand, dose, how often, when you started, and any notes.</p></div></div>
+    <div class="benefit"><span>02</span><div class="copy"><h3>Photograph</h3><p>Add photos of labels or packs, so you have the exact product and ingredients to hand.</p></div></div>
+    <div class="benefit"><span>03</span><div class="copy"><h3>Log and look back</h3><p>Tick what you took each day, then see it all as a list or a timeline, and edit or delete any entry.</p></div></div>
+  </section>
+
+  <section class="band keep" aria-labelledby="keep-title">
+    <div class="band-head">
+      <p class="eyebrow">Your data</p>
+      <h2 id="keep-title">Kept in your own Google Drive, not on our servers.</h2>
+      <p class="lede">Supplements is a set of static pages. Your browser does the work, and your records live in your Google account.</p>
+    </div>
+    <ul class="facts">
+      <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 7.5 7.5 3h9L21 7.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 8h18M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>In your Drive</h3><p>Your list and daily log go into a "Supplements" sheet, and your photos into a "Supplements" folder. The site has no database of its own.</p></li>
+      <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12ZM4 20 20 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><h3>No tracking</h3><p>No cookies, analytics or advertising, and no AI in this site.</p></li>
+      <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><h3>Yours to delete</h3><p>Delete any entry from the site, or the sheet and folder from your Drive.</p></li>
+      <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><h3>Still health data</h3><p>What you record about your supplements is health data, so it is special category data under UK GDPR, even in your own Drive.</p></li>
+    </ul>
+  </section>
 </main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="./">
+        <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
+        Supplements
+      </a>
+      <p>A record of the supplements you take, kept in your own Google Drive.</p>
+      <p class="notice-line">Information, not medical advice. No AI in this site, no cookies, no tracking.</p>
+    </div>
+    <nav aria-labelledby="foot-health">
+      <h2 id="foot-health">Health sites</h2>
+      <ul><li><a href="https://health.sovereignweb.site/">Health</a></li><li><a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a></li><li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-about">
+      <h2 id="foot-about">About</h2>
+      <ul><li><a href="start/">Sovereign Website</a></li><li><a href="agents/">For agents</a></li><li><a href="admin/">About this site</a></li><li><a href="policy/">Governance</a></li><li><a href="https://github.com/SovereignWebsite/Site__Health__Supplements">Source code</a></li></ul>
+    </nav>
+  </div>
+  <p class="foot-sponsors"><span>Sponsored by <a href="https://www.omkneehealth.com/">OmKneeHealth</a></span><span>Technology by <a href="https://riskmandate.ai/">RiskMandate</a></span><span>Based on the <a href="https://health-check.template.sovereignweb.site/">health check template</a></span></p>
+</footer>
 </body>
 </html>
