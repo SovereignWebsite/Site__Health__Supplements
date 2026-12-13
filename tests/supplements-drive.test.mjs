@@ -170,3 +170,28 @@ test('the first sign-in check passes against the twin and leaves no entry, tick 
   const sheet = [...g.sheets.values()][0];
   for (const t of sheet.tabs) assert.equal(t.rows.length, 1, t.title);
 });
+
+test('an edit is refused, not misplaced, when another device deletes a row above between the read and the write (review M1)', async () => {
+  const g = createFakeGoogle();
+  let race = null;
+  const fetch = async (url, init = {}) => {
+    if (race && (init.method || 'GET') === 'PUT' && String(url).includes('sheets.googleapis.com')) { race(); race = null; }
+    return g.fetch(url, init);
+  };
+  const session = createSession({ clientId: 'test-client', account: 'verified', hosts: ['www.googleapis.com', 'sheets.googleapis.com'], env: { gis: g.gis, fetch } });
+  await session.grant(['appdata', 'file']);
+  const drive = createSupplementsDrive(session, { sleep: async () => {} });
+  await drive.setup();
+  await drive.addSupplement(vitD);
+  const b = await drive.addSupplement({ name: 'Example zinc', how_often: 'weekly' });
+  await drive.addSupplement({ name: 'Example iron', how_often: 'daily' });
+  const tab = tabOf(g, drive, 'supplements');
+  race = () => tab.rows.splice(1, 1); // another device deletes the first supplement just before the PUT
+  await assert.rejects(drive.updateSupplement(b._row, { name: 'Example zinc', how_often: 'daily' }, b.added_at), { code: 'sheet_changed' });
+});
+
+test('a part-way failure while deleting a supplement says to delete again (review N1)', async () => {
+  const { drive } = await signedIn();
+  const a = await drive.addSupplement(vitD);
+  await assert.rejects(drive.removeSupplement(a._row, ['missingphoto0000000']), (e) => e.code === 'partial' && /Delete again/.test(e.message));
+});

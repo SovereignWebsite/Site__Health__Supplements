@@ -142,8 +142,10 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
       if (index < 1) throw new SupplementError('That entry is no longer in your sheet. Refresh the list.', { code: 'gone' });
       const range = `${tab}!A${index + 1}:${col(TABS[tab].length + 1)}${index + 1}`;
       await ok(await f(`${values(sheetId, range)}?valueInputOption=RAW`, { method: 'PUT', headers: json, body: JSON.stringify({ range, majorDimension: 'ROWS', values: [rowValues(tab, rowId, obj)] }) }), 'save the change');
+      // Column A must be exactly as read and hold this id once: a delete above the row between the read and the
+      // PUT would make the PUT land on the next row and write this id there (cl-1.google.dev gen 4, v1 c5cafc9, M1).
       const after = await columnA(sheetId, tab);
-      if (after[index] !== rowId) throw changed();
+      if (after.length !== before.length || after.some((v, i) => v !== before[i]) || after.filter((v) => v === rowId).length !== 1) throw changed();
       return true;
     });
   }
@@ -296,10 +298,16 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
   /** removeSupplement(rowId, photoIds): its photos to the Drive trash, then its log rows, then its row. */
   async function removeSupplement(rowId, photoIds = []) {
     checkRow(rowId);
-    for (const id of photoIds) await trash(id);
-    const log = (await readTab('log')).filter((l) => l.supplement_row === rowId);
-    await removeRows('log', log.map((l) => l._row));
-    await removeRows('supplements', [rowId]);
+    try {
+      for (const id of photoIds) await trash(id);
+      const log = (await readTab('log')).filter((l) => l.supplement_row === rowId);
+      await removeRows('log', log.map((l) => l._row));
+      await removeRows('supplements', [rowId]);
+    } catch (e) {
+      // Part of it may be gone already (cl-1.google.dev gen 4, v1 c5cafc9, N1).
+      if (e instanceof SupplementError && e.code === 'sheet_changed') throw e;
+      throw new SupplementError(`${e?.message || 'Something went wrong.'} Part of it may already be removed: choose Delete again to finish.`, { code: 'partial', status: e?.status });
+    }
   }
 
   /** removeAll(): the whole folder (photos and sheet) to the Drive trash, and the app data file deleted. */
