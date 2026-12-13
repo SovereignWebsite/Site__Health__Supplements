@@ -1,0 +1,172 @@
+// The Drive and Sheets flow against the in-memory twin, through the real g17 session (vendored, unchanged).
+// The structure follows Site__Health__Metrics tests/drive-files.test.mjs at 8e6f0ab. Fictional data only.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { createSession } from '../site/vendor/health-check/8646e94/vendor/g17/v0.8.0/index.mjs';
+import { createFakeGoogle } from '../site/js/fake-google.mjs';
+import { createSupplementsDrive, CHUNK, STATE_FILE, TABS } from '../site/js/supplements-drive.mjs';
+import { join } from '../site/js/supplements.mjs';
+
+async function signedIn(opts) {
+  const g = createFakeGoogle(opts);
+  const session = createSession({ clientId: 'test-client', account: 'verified',
+    hosts: ['www.googleapis.com', 'sheets.googleapis.com'], env: { gis: g.gis, fetch: g.fetch } });
+  await session.grant(['appdata', 'file']);
+  const drive = createSupplementsDrive(session, { sleep: async () => {} });
+  await drive.setup();
+  return { g, session, drive };
+}
+const photo = (n, name = 'example-label.jpg', type = 'image/jpeg') => new File([new Uint8Array(n).map((_, i) => i % 251)], name, { type });
+const vitD = { name: 'Example vitamin D', brand: 'Example brand', dose: '1 tablet', how_often: 'daily', start_date: '2026-10-01' };
+const tabOf = (g, drive, name) => g.sheets.get(drive.state().sheetId).tabs.find((t) => t.title === name);
+
+test('one consent: the five scopes, no more', async () => {
+  const { session } = await signedIn();
+  assert.deepEqual(session.scopes().sort(), ['email', 'https://www.googleapis.com/auth/drive.appdata', 'https://www.googleapis.com/auth/drive.file', 'openid', 'profile']);
+});
+
+test('setup makes the folder, the two-tab sheet inside it and the app data file once', async () => {
+  const { g, drive, session } = await signedIn();
+  const s = drive.state();
+  assert.equal(g.files.get(s.folderId).name, 'Supplements');
+  assert.equal(g.files.get(s.sheetId).name, 'Supplements');
+  assert.deepEqual(g.files.get(s.sheetId).parents, [s.folderId]);
+  assert.equal(g.files.get(s.sheetId).appProperties.sp, 'sheet');
+  assert.deepEqual(tabOf(g, drive, 'supplements').rows[0], ['_row', ...TABS.supplements]);
+  assert.deepEqual(tabOf(g, drive, 'log').rows[0], ['_row', ...TABS.log]);
+  assert.equal([...g.files.values()].filter((f) => f.name === STATE_FILE && f.space === 'appdata').length, 1);
+  assert.deepEqual(await createSupplementsDrive(session).setup(), s);
+  assert.equal(g.files.size, 3);
+});
+
+test('setup finds the folder and sheet again when the app data file is gone', async () => {
+  const { g, drive, session } = await signedIn();
+  const s = drive.state();
+  for (const [id, f] of g.files) if (f.space === 'appdata') g.files.delete(id);
+  assert.deepEqual(await createSupplementsDrive(session).setup(), s);
+});
+
+test('add, edit and list a supplement; text that looks like a formula stays text', async () => {
+  const { g, drive } = await signedIn();
+  const row = await drive.addSupplement({ ...vitD, notes: '=IMPORTXML("https://example.org","//a")' });
+  assert.match(row._row, /^[0-9a-f-]{36}$/);
+  await drive.updateSupplement(row._row, { ...vitD, dose: '2 tablets', stop_date: '2026-12-01' }, row.added_at);
+  const { rows } = await drive.list();
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].dose, '2 tablets');
+  assert.equal(rows[0].stop_date, '2026-12-01');
+  assert.equal(rows[0].added_at, row.added_at);
+  assert.equal(rows[0].notes, '');
+  const put = g.log.find((l) => l.method === 'PUT' && l.host === 'sheets.googleapis.com');
+  assert.ok(put, 'the edit is a values update');
+  await assert.rejects(drive.updateSupplement(row._row, { name: '', how_often: 'daily' }), { code: 'name' });
+});
+
+test('values are written RAW, so a formula is stored as text', async () => {
+  const { g, drive } = await signedIn();
+  await drive.addSupplement({ ...vitD, notes: '=1+1' });
+  const writes = g.log.filter((l) => l.host === 'sheets.googleapis.com' && (l.method === 'POST' || l.method === 'PUT') && l.path.includes('/values/'));
+  assert.ok(writes.length >= 3);
+  assert.equal(tabOf(g, drive, 'supplements').rows[1][8], '=1+1');
+});
+
+test('tick and untick a day; a second tick adds no row', async () => {
+  const { g, drive } = await signedIn();
+  const { _row: id } = await drive.addSupplement(vitD);
+  await drive.setTaken(id, '2026-12-10', true);
+  let { log } = await drive.list();
+  await drive.setTaken(id, '2026-12-10', true, log);
+  ({ log } = await drive.list());
+  assert.equal(log.length, 1);
+  assert.equal(log[0].supplement_row, id);
+  await drive.setTaken(id, '2026-12-10', false, log);
+  assert.equal((await drive.list()).log.length, 0);
+  assert.equal(tabOf(g, drive, 'log').rows.length, 1);
+  await assert.rejects(drive.setTaken(id, '2026-12-32', true), { code: 'date' });
+});
+
+test('photos: images only, uploaded in chunks with a dropped chunk resumed, tagged with their supplement', async () => {
+  const { g, drive } = await signedIn({ failChunks: 1 });
+  const { _row: id } = await drive.addSupplement(vitD);
+  await assert.rejects(drive.addPhoto(id, photo(10, 'x.svg', 'image/svg+xml')), { code: 'photo' });
+  await assert.rejects(drive.addPhoto(id, photo(10, 'x.pdf', 'application/pdf')), { code: 'photo' });
+  const n = CHUNK + 1000;
+  const f = await drive.addPhoto(id, photo(n));
+  assert.equal(Number(f.size), n);
+  assert.deepEqual(g.files.get(f.id).appProperties, { sp: 'photo', spRow: id });
+  const { rows, log, photos } = await drive.list();
+  assert.deepEqual(photos.map((p) => p.id), [f.id]);
+  assert.deepEqual(join(rows, log, photos).supplements[0].photos.map((p) => p.id), [f.id]);
+  await drive.removePhoto(f.id);
+  assert.equal(g.files.get(f.id).trashed, true);
+  assert.equal((await drive.list()).photos.length, 0);
+});
+
+test('a cancelled photo upload leaves no file', async () => {
+  const { g, drive } = await signedIn();
+  const { _row: id } = await drive.addSupplement(vitD);
+  const ctrl = new AbortController();
+  await assert.rejects(drive.addPhoto(id, photo(CHUNK * 2), { signal: ctrl.signal, onProgress: (x) => { if (x > 0) ctrl.abort(); } }), { code: 'cancelled' });
+  assert.equal([...g.files.values()].filter((f) => f.appProperties?.sp === 'photo').length, 0);
+});
+
+test('removing a supplement trashes its photos and removes its log rows and its row only', async () => {
+  const { g, drive } = await signedIn();
+  const a = await drive.addSupplement(vitD);
+  const b = await drive.addSupplement({ name: 'Example zinc', how_often: 'weekly' });
+  const p = await drive.addPhoto(a._row, photo(100));
+  await drive.setTaken(a._row, '2026-12-01', true);
+  await drive.setTaken(b._row, '2026-12-01', true);
+  await drive.setTaken(a._row, '2026-12-02', true);
+  await drive.removeSupplement(a._row, [p.id]);
+  const { rows, log } = await drive.list();
+  assert.deepEqual(rows.map((r) => r.name), ['Example zinc']);
+  assert.deepEqual(log.map((l) => l.supplement_row), [b._row]);
+  assert.equal(g.files.get(p.id).trashed, true);
+});
+
+test('editing a row that another device removed says so and writes nothing', async () => {
+  const { g, drive } = await signedIn();
+  const a = await drive.addSupplement(vitD);
+  const b = await drive.addSupplement({ name: 'Example zinc', how_often: 'weekly' });
+  const tab = tabOf(g, drive, 'supplements');
+  tab.rows.splice(1, 1); // another device removed the first row
+  await assert.rejects(drive.updateSupplement(a._row, vitD, a.added_at), { code: 'gone' });
+  assert.deepEqual(tab.rows.slice(1).map((r) => r[0]), [b._row]);
+  assert.equal(tab.rows[1][1], 'Example zinc');
+});
+
+test('removeAll trashes the folder and deletes the app data file', async () => {
+  const { g, drive } = await signedIn();
+  const s = drive.state();
+  await drive.addSupplement(vitD);
+  await drive.removeAll();
+  assert.equal(g.files.get(s.folderId).trashed, true);
+  assert.equal(g.files.get(s.sheetId).trashed, true);
+  assert.equal([...g.files.values()].filter((f) => f.space === 'appdata').length, 0);
+  assert.equal(drive.state(), null);
+});
+
+test('every request goes to a Google API host with the token, none elsewhere', async () => {
+  const { g, drive } = await signedIn();
+  const { _row: id } = await drive.addSupplement(vitD);
+  await drive.addPhoto(id, photo(10));
+  await drive.list();
+  const hosts = new Set(g.log.map((l) => l.host));
+  for (const h of hosts) assert.ok(['www.googleapis.com', 'sheets.googleapis.com', 'openidconnect.googleapis.com'].includes(h), h);
+  assert.ok(g.log.every((l) => l.auth?.startsWith('Bearer ')));
+});
+
+test('the first sign-in check passes against the twin and leaves no entry, tick or photo', async () => {
+  const { runFirstSignInCheck } = await import('../site/js/check.mjs');
+  const g = createFakeGoogle();
+  const session = createSession({ clientId: 'test-client', account: 'verified', hosts: ['www.googleapis.com', 'sheets.googleapis.com'], env: { gis: g.gis, fetch: g.fetch } });
+  await session.grant(['appdata', 'file']);
+  const lines = [];
+  const r = await runFirstSignInCheck(session, (t) => lines.push(t));
+  assert.deepEqual(r, { setup: 'passed', entry: 'passed', photo: 'passed', cleanup: 'passed' });
+  assert.ok(!lines.join('\n').includes('fake-token'), 'no token in the report');
+  assert.ok(!lines.join('\n').includes('upload_id'), 'no upload address in the report');
+  const sheet = [...g.sheets.values()][0];
+  for (const t of sheet.tabs) assert.equal(t.rows.length, 1, t.title);
+});

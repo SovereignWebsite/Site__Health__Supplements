@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Privacy · Supplements</title>
+<meta name="description" content="What Supplements stores, where, and how to delete it: your data stays in your own Google Drive.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Supplements">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://supplements.health.sovereignweb.site/privacy/">
+<meta property="og:title" content="Privacy · Supplements">
+<meta property="og:description" content="What Supplements stores, where, and how to delete it: your data stays in your own Google Drive.">
+<meta property="og:image" content="https://supplements.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supplements">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy · Supplements">
+<meta name="twitter:description" content="What Supplements stores, where, and how to delete it: your data stays in your own Google Drive.">
+<meta name="twitter:image" content="https://supplements.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://supplements.health.sovereignweb.site/privacy/">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/visit.css">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/home.css">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/landing.css">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/doc.css">
+<link rel="stylesheet" href="../assets/supplements.css">
+<link rel="stylesheet" href="../assets/family.css">
+</head>
+<body class="landing doc-page">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="family-bar" aria-label="Health family">
+  <a href="https://health.sovereignweb.site/">Health</a>
+  <a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a>
+  <a href="https://metrics.health.sovereignweb.site/">Health metrics</a>
+  <a href="https://supplements.health.sovereignweb.site/" aria-current="page">Supplements</a>
+</nav>
+<header class="mast">
+  <a class="brand" href="../">
+    <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
+    Supplements
+  </a>
+  <nav aria-label="Main"><a href="../supplements/">Your supplements</a><a href="../supplements/?demo=1">Try the demo</a><a href="../privacy/" aria-current="page">Privacy</a></nav>
+</header>
+<main id="main" class="doc">
+  <div class="doc-head">
+    <p class="eyebrow">Your data</p>
+    <h1>Privacy</h1>
+    <p class="lede">Supplements keeps nothing on a server of ours. What you add goes to your own Google Drive, and only there.</p>
+    <p class="doc-note">Information, not medical advice. This site does not interpret your data.</p>
+  </div>
+  <div class="doc-body single">
+    <div class="prose">
+      <h2 id="about">About Supplements</h2>
+      <p>Supplements is part of the health family of sites (listed at the top of every page). Your data stays in your own Google Drive. It is built on the open <a href="https://health-check.template.sovereignweb.site/">health check template</a>, where new features, such as sharing with a doctor, are tried before they reach the family sites.</p>
+
+      <h2 id="where">What is stored, and where</h2>
+      <p>When you sign in and add something, the site writes to your Google Drive:</p>
+      <ul>
+        <li>a folder, <strong>Supplements</strong>, holding each photo of a label or pack you add;</li>
+        <li>a Google Sheet in that folder, <strong>Supplements</strong>, with two tabs: <em>supplements</em>, one row for each supplement (its name, brand, dose, how often, when you started and stopped, notes, and when you added and last changed it), and <em>log</em>, one row for each day you ticked a supplement as taken;</li>
+        <li>one small file in your Drive's hidden app data for this site, <code>supplements.json</code>, which holds only the identifiers of that folder and sheet, so the site finds them next time.</li>
+      </ul>
+      <p>Your photos and the sheet are not encrypted by this site: they are readable by you, by anyone who can sign in to your Google account, by any app or person you share them with, and by Google, under your agreement with Google.</p>
+      <p>GitHub Pages serves these static pages. The site has no database, no analytics, no advertising and no cookies, and keeps nothing in your browser's storage. The access token Google gives the page stays in page memory and is gone when you close or reload the tab. The demo keeps its fictional supplements in page memory only. The Your supplements page loads Google's sign-in script from Google, which works under Google's own terms.</p>
+
+      <h2 id="permissions">Google permissions</h2>
+      <p>Sign-in asks once for <code>openid</code>, <code>email</code> and <code>profile</code> (who you are), <code>drive.file</code> (only the files this site creates, or that you open with it) and <code>drive.appdata</code> (the hidden app data for this site). The site cannot see the rest of your Drive.</p>
+
+      <h2 id="special">Health data is special category data</h2>
+      <p>Information about your health is special category data under the UK GDPR, wherever it is kept. Keeping it in your own Drive does not change what it is. Think about who can open your Google account, and about any device that stays signed in to it.</p>
+
+      <h2 id="sharing">No sharing</h2>
+      <p>This site does not share your data with anyone: no doctor, no clinic, no other person or service. If you share a photo or the sheet yourself, from Drive, that is between you and the person you share it with.</p>
+
+      <h2 id="delete">How to delete it</h2>
+      <ul>
+        <li><strong>A photo:</strong> choose Remove next to it. It goes to your Drive trash, where you can restore it for 30 days; to remove it at once, empty it from your Drive trash.</li>
+        <li><strong>A supplement:</strong> choose Delete next to it. Its row and its days in the log leave the sheet, and its photos go to your Drive trash. Unticking a day removes that day's row from the log.</li>
+        <li><strong>Everything:</strong> in Google Drive, move the Supplements folder to the trash and empty it. Then, in Drive's settings under Manage apps, remove this site's hidden app data and disconnect it.</li>
+        <li><strong>The site's access:</strong> remove it at any time in your Google account's security settings, under third-party apps and services.</li>
+      </ul>
+      <p>Closing the tab or signing out does not delete anything in your Drive.</p>
+
+      <h2 id="ai">No AI</h2>
+      <p>Nothing in this site analyses your data, and nothing is sent to an AI service. If you want analysis, you can download your sheet and photos and use tools you choose.</p>
+
+      <h2 id="advice">Not medical advice</h2>
+      <p>This site stores what you give it. It does not diagnose, advise or check anything, such as doses or how supplements mix with each other or with medicines. Talk to a doctor or pharmacist before you start, stop or change a supplement.</p>
+    </div>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../">
+        <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
+        Supplements
+      </a>
+      <p>A record of the supplements you take, kept in your own Google Drive.</p>
+      <p class="notice-line">Information, not medical advice. No AI in this site, no cookies, no tracking. <a href="../privacy/">Privacy</a></p>
+    </div>
+    <nav aria-labelledby="foot-product">
+      <h2 id="foot-product">Supplements</h2>
+      <ul><li><a href="../supplements/">Your supplements</a></li><li><a href="../supplements/?demo=1">Try the demo</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-health">
+      <h2 id="foot-health">Health sites</h2>
+      <ul><li><a href="https://health.sovereignweb.site/">Health</a></li><li><a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a></li><li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-about">
+      <h2 id="foot-about">About</h2>
+      <ul><li><a href="../start/">Sovereign Website</a></li><li><a href="../agents/">For agents</a></li><li><a href="../admin/">About this site</a></li><li><a href="../policy/">Governance</a></li><li><a href="https://github.com/SovereignWebsite/Site__Health__Supplements">Source code</a></li></ul>
+    </nav>
+  </div>
+  <p class="foot-sponsors"><span>Sponsored by <a href="https://www.omkneehealth.com/">OmKneeHealth</a></span><span>Technology by <a href="https://riskmandate.ai/">RiskMandate</a></span><span>Based on the <a href="https://health-check.template.sovereignweb.site/">health check template</a></span></p>
+</footer>
+</body>
+</html>

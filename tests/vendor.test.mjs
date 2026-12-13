@@ -1,6 +1,5 @@
 // Every file copied from Site__Template__Health-Check matches the sha256 made from the template at the pinned
-// commit (MANIFEST.json). Copied from Site__Health__Metrics tests/vendor.test.mjs at 8e6f0ab,
-// less its g17 check (no g17 here yet). An edit to a copy fails the deploy.
+// commit (MANIFEST.json). Copied unchanged from Site__Health__Metrics tests/vendor.test.mjs at 8e6f0ab.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -26,5 +25,12 @@ for (const pin of pins) {
     const listed = new Set(['MANIFEST.json', ...manifest.files.map((f) => f.path)]);
     const walk = (d, p = '') => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n), `${p}${n}/`) : [`${p}${n}`]));
     assert.deepEqual(walk(dir).filter((x) => !listed.has(x)), []);
+  });
+  test(`${pin}: g17 files match g17's own manifest`, () => {
+    const g = JSON.parse(readFileSync(join(dir, 'vendor/g17/v0.8.0/manifest.json'), 'utf8'));
+    for (const f of g.files.filter((x) => !x.path.startsWith('notes/'))) {
+      const data = readFileSync(join(dir, 'vendor/g17/v0.8.0', f.path));
+      assert.equal(createHash('sha256').update(data).digest('hex'), f.sha256, f.path);
+    }
   });
 }

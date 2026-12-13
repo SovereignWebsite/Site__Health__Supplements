@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self'; img-src 'self' data:; connect-src 'self' https://www.googleapis.com https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Your supplements · Supplements</title>
+<meta name="description" content="List the supplements you take, add photos of their labels, tick what you took each day, in your own Google Drive.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Supplements">
+<meta property="og:locale" content="en_GB">
+<meta property="og:url" content="https://supplements.health.sovereignweb.site/supplements/">
+<meta property="og:title" content="Your supplements · Supplements">
+<meta property="og:description" content="List the supplements you take, add photos of their labels, tick what you took each day, in your own Google Drive.">
+<meta property="og:image" content="https://supplements.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Supplements">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Your supplements · Supplements">
+<meta name="twitter:description" content="List the supplements you take, add photos of their labels, tick what you took each day, in your own Google Drive.">
+<meta name="twitter:image" content="https://supplements.health.sovereignweb.site/assets/share/card-1200x630.jpg">
+<link rel="canonical" href="https://supplements.health.sovereignweb.site/supplements/">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/visit.css">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/home.css">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/landing.css">
+<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/doc.css">
+<link rel="stylesheet" href="../assets/supplements.css">
+<link rel="stylesheet" href="../assets/family.css">
+<script src="https://accounts.google.com/gsi/client" async></script>
+<script type="module" src="../js/app-page.mjs"></script>
+</head>
+<body class="landing">
+<a class="skip" href="#main">Skip to content</a>
+<nav class="family-bar" aria-label="Health family">
+  <a href="https://health.sovereignweb.site/">Health</a>
+  <a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a>
+  <a href="https://metrics.health.sovereignweb.site/">Health metrics</a>
+  <a href="https://supplements.health.sovereignweb.site/" aria-current="page">Supplements</a>
+</nav>
+<header class="mast">
+  <a class="brand" href="../">
+    <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
+    Supplements
+  </a>
+  <nav aria-label="Main"><a href="../supplements/" aria-current="page">Your supplements</a><a href="../supplements/?demo=1">Try the demo</a><a href="../privacy/">Privacy</a></nav>
+</header>
+<main id="main" class="app">
+  <p class="eyebrow">Supplements</p>
+  <h1>Your supplements <span class="demo-flag" data-demo hidden>Demo</span></h1>
+  <p class="lede" data-demo hidden>Fictional supplements in this page's memory only. Nothing is sent to Google; reloading clears it.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+
+  <section id="signin" class="card" aria-labelledby="signin-title" data-google>
+    <h2 id="signin-title">Sign in to see your supplements</h2>
+    <p>Sign-in asks Google once for who you are and access only to the files this site creates in your Drive and its app data. The first time, the site makes a "Supplements" folder and a "Supplements" sheet in your Drive.</p>
+    <div class="actions">
+      <button type="button" id="signin-button">Sign in with Google</button>
+      <button type="button" class="secondary" id="retry" hidden>Continue with Google</button>
+      <a href="./?demo=1">Try the demo instead</a>
+    </div>
+    <p id="not-on" class="note" hidden>Sign-in is not switched on yet: it opens once the site's security checks are done. The demo works now.</p>
+  </section>
+
+  <section id="check" class="card" aria-labelledby="check-title" hidden>
+    <h2 id="check-title">First sign-in check</h2>
+    <p>For the site's keepers, before sign-in opens. It signs in, adds a fictional check entry, ticks it for today, uploads a photo of about 9 MB of generated, meaningless bytes in two pieces, reads them all back, then removes them: the photo goes to your Drive trash and the rows leave the sheet. It uses no health data. It leaves the empty Supplements folder, its sheet and the site's app data file in your Drive, as the site makes them at first sign-in; delete them in Drive if you do not want them (see Privacy).</p>
+    <div class="actions"><button type="button" id="check-run">Sign in and run the check</button></div>
+    <pre id="check-report" aria-live="polite"></pre>
+  </section>
+
+  <div id="app" hidden>
+    <p class="who">Signed in as <strong id="who-email"></strong>
+      <button type="button" class="quiet" id="refresh">Refresh</button>
+      <button type="button" class="secondary" id="signout">Sign out</button></p>
+
+    <section id="today" class="card" aria-labelledby="today-title">
+      <h2 id="today-title">What you took</h2>
+      <div class="day-pick">
+        <div class="field"><label for="t-day">Day</label><input type="date" id="t-day"></div>
+        <button type="button" class="quiet" id="t-today">Today</button>
+      </div>
+      <p class="count" id="t-count" aria-live="polite"></p>
+      <ul class="ticks" id="ticks"></ul>
+    </section>
+
+    <section id="add" class="card" aria-labelledby="add-title">
+      <h2 id="add-title">Add a supplement</h2>
+      <form id="add-form" novalidate>
+        <div class="grid">
+          <div class="field wide"><label for="a-name">Name</label><input type="text" id="a-name" maxlength="200" required autocomplete="off"></div>
+          <div class="field"><label for="a-brand">Brand (optional)</label><input type="text" id="a-brand" maxlength="200" autocomplete="off"></div>
+          <div class="field"><label for="a-dose">Dose (optional)</label><input type="text" id="a-dose" maxlength="100" autocomplete="off" aria-describedby="a-dose-hint"><p class="hint" id="a-dose-hint">For example 1 tablet, 2 capsules or 10 ml.</p></div>
+          <div class="field"><label for="a-how_often">How often</label><select id="a-how_often" required></select></div>
+          <div class="field"><label for="a-how_often_note">Details (optional)</label><input type="text" id="a-how_often_note" maxlength="200" autocomplete="off" aria-describedby="a-note-hint"><p class="hint" id="a-note-hint">For example with breakfast, or every other day.</p></div>
+          <div class="field"><label for="a-start_date">Started (optional)</label><input type="date" id="a-start_date"></div>
+          <div class="field"><label for="a-stop_date">Stopped (optional)</label><input type="date" id="a-stop_date"></div>
+          <div class="field wide"><label for="a-notes">Notes (optional)</label><textarea id="a-notes" rows="3" maxlength="5000"></textarea></div>
+        </div>
+        <div class="actions"><button type="submit" id="a-save">Save to my Drive</button><button type="button" class="secondary" id="a-cancel-edit" hidden>Cancel editing</button></div>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="list-title">
+      <h2 id="list-title">Your list</h2>
+      <div class="filters">
+        <div class="field"><label for="f-show">Show</label><select id="f-show"><option value="all">All</option><option value="current">Taking now</option><option value="past">Stopped</option></select></div>
+        <div class="field"><label for="f-text">Search</label><input type="search" id="f-text"></div>
+      </div>
+      <div class="views" role="group" aria-label="View">
+        <button type="button" class="secondary" data-view="list" aria-pressed="true">List</button>
+        <button type="button" class="secondary" data-view="timeline" aria-pressed="false">Timeline</button>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <div id="list"></div>
+      <div class="upload-progress" id="p-progress" hidden>
+        <progress id="p-bar" value="0" max="1" aria-label="Photo upload progress"></progress>
+        <span id="p-pct">0%</span>
+        <button type="button" class="secondary" id="p-cancel">Cancel</button>
+      </div>
+    </section>
+
+    <section class="card" id="loose" aria-labelledby="loose-title" hidden>
+      <h2 id="loose-title">Photos with no supplement</h2>
+      <p>These photos are in your Supplements folder, but the supplement they belonged to is no longer in your sheet.</p>
+      <ul class="photos" id="loose-list"></ul>
+    </section>
+  </div>
+</main>
+<footer class="site-foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="brand" href="../">
+        <svg width="28" height="28" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
+        Supplements
+      </a>
+      <p>A record of the supplements you take, kept in your own Google Drive.</p>
+      <p class="notice-line">Information, not medical advice. No AI in this site, no cookies, no tracking. <a href="../privacy/">Privacy</a></p>
+    </div>
+    <nav aria-labelledby="foot-product">
+      <h2 id="foot-product">Supplements</h2>
+      <ul><li><a href="../supplements/">Your supplements</a></li><li><a href="../supplements/?demo=1">Try the demo</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-health">
+      <h2 id="foot-health">Health sites</h2>
+      <ul><li><a href="https://health.sovereignweb.site/">Health</a></li><li><a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a></li><li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a></li></ul>
+    </nav>
+    <nav aria-labelledby="foot-about">
+      <h2 id="foot-about">About</h2>
+      <ul><li><a href="../start/">Sovereign Website</a></li><li><a href="../agents/">For agents</a></li><li><a href="../admin/">About this site</a></li><li><a href="../policy/">Governance</a></li><li><a href="https://github.com/SovereignWebsite/Site__Health__Supplements">Source code</a></li></ul>
+    </nav>
+  </div>
+  <p class="foot-sponsors"><span>Sponsored by <a href="https://www.omkneehealth.com/">OmKneeHealth</a></span><span>Technology by <a href="https://riskmandate.ai/">RiskMandate</a></span><span>Based on the <a href="https://health-check.template.sovereignweb.site/">health check template</a></span></p>
+</footer>
+</body>
+</html>
