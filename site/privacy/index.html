@@ -49,39 +49,37 @@
   <div class="doc-head">
     <p class="eyebrow">Your data</p>
     <h1>Privacy</h1>
-    <p class="lede">Supplements keeps nothing on a server of ours. What you add goes to your own Google Drive, and only there.</p>
+    <p class="lede">All your data is stored in your own Google account. None of it comes to us.</p>
     <p class="doc-note">Information, not medical advice. This site does not interpret your data.</p>
   </div>
   <div class="doc-body single">
     <div class="prose">
-      <h2 id="about">About Supplements</h2>
-      <p>Supplements is part of the health family of sites (listed at the top of every page). Your data stays in your own Google Drive. It is built on the open <a href="https://health-check.template.sovereignweb.site/">health check template</a>, where new features, such as sharing with a doctor, are tried before they reach the family sites.</p>
+      <h2 id="does">What this site does</h2>
+      <p>Supplements helps you keep a record of the supplements you take: what they are, how often you take them, photos of their labels, and the days you took them. It is information, not medical advice.</p>
 
-      <h2 id="where">What is stored, and where</h2>
-      <p>When you sign in and add something, the site writes to your Google Drive:</p>
+      <h2 id="collects">What it collects</h2>
+      <p>Only what you enter or upload yourself: each supplement's name, brand, dose, how often you take it, when you started and stopped, and your notes; the days you tick as taken; and photos of labels or packs that you add.</p>
+
+      <h2 id="where">Where it is kept</h2>
+      <p>In your own Google account:</p>
       <ul>
-        <li>a folder, <strong>Supplements</strong>, holding each photo of a label or pack you add;</li>
+        <li>a folder in your Google Drive, <strong>Supplements</strong>, holding each photo you add;</li>
         <li>a Google Sheet in that folder, <strong>Supplements</strong>, with two tabs: <em>supplements</em>, one row for each supplement (its name, brand, dose, how often, when you started and stopped, notes, and when you added and last changed it), and <em>log</em>, one row for each day you ticked a supplement as taken;</li>
-        <li>one small file in your Drive's hidden app data for this site, <code>supplements.json</code>, which holds only the identifiers of that folder and sheet, so the site finds them next time.</li>
+        <li>a small settings file in your Drive's hidden app data for this site, <code>supplements.json</code>, which holds only the identifiers of that folder and sheet, so the site finds them next time.</li>
       </ul>
       <p>Your photos and the sheet are not encrypted by this site: they are readable by you, by anyone who can sign in to your Google account, by any app or person you share them with, and by Google, under your agreement with Google.</p>
-      <p>GitHub Pages serves these static pages. The site has no database, no analytics, no advertising and no cookies. The demo keeps its fictional supplements in page memory only. The Your supplements page loads Google's sign-in script from Google, which works under Google's own terms.</p>
+      <p>If you use the site without signing in (the demo), nothing is saved anywhere and reloading clears it.</p>
 
-      <h2 id="signed-in">Staying signed in in a tab</h2>
-      <p>So that reloading the page does not sign you out, the sign-in is kept, sealed, in that tab for up to an hour. Sealed means encrypted to a key that your browser made for this site and keeps in its own storage, where the key cannot be read out. The kept sign-in is held in that tab's session storage, never in a cookie, and goes when you close the tab or when Google's access ends, at most an hour after you signed in. A duplicated tab, or one your browser restores, can carry it within the same hour.</p>
+      <h2 id="us">What comes to us</h2>
+      <p>None of your health data. This site has no server and no database of its own; it is a set of web pages that run in your browser and talk only to Google. GitHub Pages serves the pages. There are no cookies, no analytics and no advertising. The Your supplements page loads Google's sign-in script from Google, which works under Google's own terms.</p>
+
+      <h2 id="signing-in">Signing in</h2>
+      <p>You sign in with Google and allow this site to see your name and email (<code>openid</code>, <code>email</code>, <code>profile</code>) and to use its own files in your Drive (<code>drive.file</code>, only the files this site creates, and <code>drive.appdata</code>, its hidden settings file). It cannot see your other files.</p>
+      <p>The sign-in is kept, sealed, in this browser tab for up to an hour so a reload does not sign you out. Sealed means encrypted to a key that your browser made for this site and keeps in its own storage, where the key cannot be read out. It is held in that tab's session storage, never in a cookie, and goes when you close the tab or when Google's access ends, at most an hour after you signed in. A duplicated tab, or one your browser restores, can carry it within the same hour.</p>
       <p><strong>Sign out</strong> removes it from the tab and withdraws the access at Google at once. If you close the tab without signing out, the access stays valid at Google until it expires, within the hour, though nothing in your browser keeps it any more, unless the browser restores the tab. On a shared computer, sign out when you finish.</p>
       <p>A script running in this site's page could use the kept sign-in, as it could use the sign-in while the page is open. The site keeps a strict content security policy: it runs only its own scripts and Google's sign-in script, and no inline script.</p>
 
-      <h2 id="permissions">Google permissions</h2>
-      <p>Sign-in asks once for <code>openid</code>, <code>email</code> and <code>profile</code> (who you are), <code>drive.file</code> (only the files this site creates, or that you open with it) and <code>drive.appdata</code> (the hidden app data for this site). The site cannot see the rest of your Drive.</p>
-
-      <h2 id="special">Health data is special category data</h2>
-      <p>Information about your health is special category data under the UK GDPR, wherever it is kept. Keeping it in your own Drive does not change what it is. Think about who can open your Google account, and about any device that stays signed in to it.</p>
-
-      <h2 id="sharing">No sharing</h2>
-      <p>This site does not share your data with anyone: no doctor, no clinic, no other person or service. If you share a photo or the sheet yourself, from Drive, that is between you and the person you share it with.</p>
-
-      <h2 id="delete">How to delete it</h2>
+      <h2 id="delete">Deleting</h2>
       <ul>
         <li><strong>A photo:</strong> choose Remove next to it. It goes to your Drive trash, where you can restore it for 30 days; to remove it at once, empty it from your Drive trash.</li>
         <li><strong>A supplement:</strong> choose Delete next to it. Its row and its days in the log leave the sheet, and its photos go to your Drive trash. Unticking a day removes that day's row from the log.</li>
@@ -90,11 +88,17 @@
       </ul>
       <p>Closing the tab or signing out does not delete anything in your Drive.</p>
 
+      <h2 id="special">Special category data</h2>
+      <p>Health data is special category data under UK GDPR. It stays in your own Google account; you control it. Think about who can open your Google account, and about any device that stays signed in to it.</p>
+
+      <h2 id="sharing">Sharing</h2>
+      <p>This site does not share your data with anyone, including doctors. If you share a photo or the sheet yourself, from Drive, that is between you and the person you share it with.</p>
+
       <h2 id="ai">No AI</h2>
       <p>Nothing in this site analyses your data, and nothing is sent to an AI service. If you want analysis, you can download your sheet and photos and use tools you choose.</p>
 
-      <h2 id="advice">Not medical advice</h2>
-      <p>This site stores what you give it. It does not diagnose, advise or check anything, such as doses or how supplements mix with each other or with medicines. Talk to a doctor or pharmacist before you start, stop or change a supplement.</p>
+      <h2 id="family">Family</h2>
+      <p>Part of the health family (Health, My Knee Score, Health metrics, Supplements), sponsored by OmKneeHealth, technology by RiskMandate, built on the open <a href="https://health-check.template.sovereignweb.site/">health check template</a>. Each site keeps its own data. See also the <a href="../terms/">terms</a>.</p>
     </div>
   </div>
 </main>
@@ -110,7 +114,7 @@
     </div>
     <nav aria-labelledby="foot-product">
       <h2 id="foot-product">Supplements</h2>
-      <ul><li><a href="../supplements/">Your supplements</a></li><li><a href="../supplements/?demo=1">Try the demo</a></li><li><a href="../privacy/">Privacy</a></li></ul>
+      <ul><li><a href="../supplements/">Your supplements</a></li><li><a href="../supplements/?demo=1">Try the demo</a></li><li><a href="../privacy/">Privacy</a></li><li><a href="../terms/">Terms</a></li></ul>
     </nav>
     <nav aria-labelledby="foot-health">
       <h2 id="foot-health">Health sites</h2>
