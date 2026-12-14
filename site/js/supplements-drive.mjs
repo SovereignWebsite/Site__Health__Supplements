@@ -6,14 +6,15 @@
 //   Drive (scope drive.file, so only what this site made):
 //     folder "Supplements"                    appProperties sp=folder
 //       each photo of a label or pack         appProperties sp=photo, spRow=<supplement row id>
-//       sheet "Supplements"                   appProperties sp=sheet; tabs "supplements" and "log", column A "_row"
+//       sheet "Supplements"                   appProperties sp=sheet; tabs "supplements", "log" and "ingredients",
+//                                             column A "_row"; a sheet made before a tab or column existed gains it at setup
 //   App data (scope drive.appdata): supplements.json = { version, folderId, sheetId }
 //
 // Every request goes through the g17 session's fetch (api/v0/v0.1, the template's frozen API), so the token is only ever sent
 // to www.googleapis.com and sheets.googleapis.com. Sheet values are always written RAW: never run as formulas.
 // No AI, no server of ours, nothing kept in browser storage.
 import { createAppData } from '../api/v0/v0.1/g17/v0.9.0/index.mjs';
-import { supplement, isDay, clean, SupplementError } from './supplements.mjs';
+import { supplement, ingredient, isDay, clean, SupplementError } from './supplements.mjs';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3/files';
 const UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files';
@@ -23,9 +24,11 @@ export const FOLDER_NAME = 'Supplements';
 export const SHEET_TITLE = 'Supplements';
 export const FOLDER_MIME = 'application/vnd.google-apps.folder';
 export const TABS = Object.freeze({
-  supplements: Object.freeze(['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'added_at', 'updated_at']),
+  supplements: Object.freeze(['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'added_at', 'updated_at', 'form', 'route', 'timing']),
   log: Object.freeze(['date', 'supplement_row', 'added_at']),
+  ingredients: Object.freeze(['supplement_row', 'nutrient', 'amount', 'unit', 'added_at']),
 });
+export const MAX_INGREDIENTS = 60;
 export const PHOTO_TYPES = Object.freeze(['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif', 'image/gif']);
 export const MAX_PHOTO = 50 * 1024 * 1024;
 // 8 MiB: a multiple of 256 KiB, as Drive asks for every chunk but the last.
@@ -34,7 +37,7 @@ export const MAX_TRIES = 5;
 const FILE_FIELDS = 'id,name,mimeType,size,createdTime,webViewLink,webContentLink,appProperties,trashed';
 const ID = /^[A-Za-z0-9_-]{10,200}$/;
 const ROW_ID = /^[0-9a-f-]{36}$/;
-const col = (n) => String.fromCharCode(64 + n); // 1 -> A; the widest tab has 11 columns
+const col = (n) => String.fromCharCode(64 + n); // 1 -> A; up to 26 columns (the widest tab has 14)
 
 async function ok(res, what) {
   if (res.ok) return res;
@@ -98,11 +101,36 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
     const sheetId = (s?.sheetId && ID.test(s.sheetId) && await exists(s.sheetId) ? s.sheetId : null) ?? await findByRole('sheet') ?? await makeSheet(folderId);
     if (s?.folderId !== folderId || s?.sheetId !== sheetId || s?.version !== 1) await appData.write(STATE_FILE, { version: 1, folderId, sheetId });
     state = { version: 1, folderId, sheetId };
+    await ensureTabs(sheetId);
     return { ...state };
+  }
+
+  // Every tab and column this version writes, in a sheet made by an earlier version too: a missing tab is added with
+  // its headings, missing columns are added at the end of row 1. Writes then follow each tab's own heading order.
+  let heads = {};
+  async function ensureTabs(sheetId) {
+    const meta = await (await ok(await f(`${SHEETS}/${encodeURIComponent(sheetId)}?fields=sheets.properties`), 'read the sheet')).json();
+    const have = new Set((meta.sheets ?? []).map((t) => t.properties?.title));
+    const missing = Object.keys(TABS).filter((t) => !have.has(t));
+    if (missing.length) {
+      await ok(await f(`${SHEETS}/${encodeURIComponent(sheetId)}:batchUpdate`, { method: 'POST', headers: json, body: JSON.stringify({ requests: missing.map((title) => ({ addSheet: { properties: { title } } })) }) }), 'add a tab to the sheet');
+    }
+    heads = {};
+    for (const [tab, cols] of Object.entries(TABS)) {
+      const row1 = missing.includes(tab) ? [] : ((await (await ok(await f(values(sheetId, `${tab}!1:1`)), `read the ${tab} headings`)).json()).values?.[0] ?? []).map(String);
+      if (row1.length && row1[0] !== '_row') throw new SupplementError(`The "${tab}" tab is not one this site made (no _row column).`, { code: 'sheet' });
+      const want = row1.length ? [...row1, ...cols.filter((c) => !row1.includes(c))] : ['_row', ...cols];
+      if (want.length > 26) throw new SupplementError(`The "${tab}" tab has too many columns.`, { code: 'sheet' });
+      if (want.length !== row1.length) {
+        const range = `${tab}!A1:${col(want.length)}1`;
+        await ok(await f(`${values(sheetId, range)}?valueInputOption=RAW`, { method: 'PUT', headers: json, body: JSON.stringify({ range, majorDimension: 'ROWS', values: [want] }) }), `write the ${tab} headings`);
+      }
+      heads[tab] = want;
+    }
   }
   const need = () => { if (!state) throw new SupplementError('not set up yet: call setup() after signing in', { code: 'not_ready' }); return state; };
 
-  // ---- the sheet's two tabs -------------------------------------------------------------------------------------
+  // ---- the sheet's tabs -----------------------------------------------------------------------------------------
 
   async function readTab(tab) {
     const { sheetId } = need();
@@ -111,7 +139,9 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
     if (head[0] !== '_row') throw new SupplementError(`The "${tab}" tab is not one this site made (no _row column).`, { code: 'sheet' });
     return body.filter((r) => r[0]).map((r) => Object.fromEntries(head.map((h, i) => [h, String(r[i] ?? '')])));
   }
-  const rowValues = (tab, rowId, obj) => [rowId, ...TABS[tab].map((c) => String(obj[c] ?? ''))];
+  // A row in its tab's own heading order (heads, from setup); a column this version does not know keeps its cell empty
+  // on append and is kept as read on update (keep).
+  const rowValues = (tab, rowId, obj, keep = {}) => (heads[tab] ?? ['_row', ...TABS[tab]]).map((c) => (c === '_row' ? rowId : String(obj[c] ?? keep[c] ?? '')));
   async function append(tab, objs) {
     const { sheetId } = need();
     const rows = objs.map((o) => ({ _row: globalThis.crypto.randomUUID(), ...o }));
@@ -140,8 +170,15 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
       const before = await columnA(sheetId, tab);
       const index = before.indexOf(rowId);
       if (index < 1) throw new SupplementError('That entry is no longer in your sheet. Refresh the list.', { code: 'gone' });
-      const range = `${tab}!A${index + 1}:${col(TABS[tab].length + 1)}${index + 1}`;
-      await ok(await f(`${values(sheetId, range)}?valueInputOption=RAW`, { method: 'PUT', headers: json, body: JSON.stringify({ range, majorDimension: 'ROWS', values: [rowValues(tab, rowId, obj)] }) }), 'save the change');
+      const h = heads[tab] ?? ['_row', ...TABS[tab]];
+      const range = `${tab}!A${index + 1}:${col(h.length)}${index + 1}`;
+      const known = new Set(['_row', ...TABS[tab]]);
+      let keep = {};
+      if (h.some((c) => !known.has(c))) { // columns a person or a later version added: keep their cells as they are
+        const cur = ((await (await ok(await f(`${values(sheetId, range)}?valueRenderOption=UNFORMATTED_VALUE`), 'read the row')).json()).values?.[0] ?? []);
+        keep = Object.fromEntries(h.map((c, i) => [c, known.has(c) ? '' : String(cur[i] ?? '')]));
+      }
+      await ok(await f(`${values(sheetId, range)}?valueInputOption=RAW`, { method: 'PUT', headers: json, body: JSON.stringify({ range, majorDimension: 'ROWS', values: [rowValues(tab, rowId, obj, keep)] }) }), 'save the change');
       // Column A must be exactly as read and hold this id once: a delete above the row between the read and the
       // PUT would make the PUT land on the next row and write this id there (cl-1.google.dev gen 4, v1 c5cafc9, M1).
       const after = await columnA(sheetId, tab);
@@ -251,24 +288,42 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
 
   // ---- what the page calls --------------------------------------------------------------------------------------
 
-  /** list() -> { rows, log, photos } */
+  /** list() -> { rows, log, photos, ingredients } */
   async function list() {
-    const [rows, log, photos] = await Promise.all([readTab('supplements'), readTab('log'), files()]);
-    return { rows, log, photos };
+    const [rows, log, photos, ingredients] = await Promise.all([readTab('supplements'), readTab('log'), files(), readTab('ingredients')]);
+    return { rows, log, photos, ingredients };
   }
 
-  /** addSupplement(input) -> the row written (with its _row id). */
-  async function addSupplement(input) {
+  const checkIngredients = (list) => {
+    if (!Array.isArray(list)) return [];
+    if (list.length > MAX_INGREDIENTS) throw new SupplementError(`Up to ${MAX_INGREDIENTS} ingredients per supplement.`, { code: 'ingredients' });
+    return list.map(ingredient);
+  };
+
+  /** addSupplement(input, ingredients) -> the row written (with its _row id); then one ingredients row each. */
+  async function addSupplement(input, ingredients = []) {
     const s = supplement(input);
+    const ings = checkIngredients(ingredients);
     const t = now().toISOString();
     const [row] = await append('supplements', [{ ...s, added_at: t, updated_at: t }]);
+    if (ings.length) await append('ingredients', ings.map((i) => ({ ...i, supplement_row: row._row, added_at: t })));
     return row;
   }
 
-  /** updateSupplement(rowId, input, addedAt): rewrite its row; added_at kept, updated_at now. */
-  async function updateSupplement(rowId, input, addedAt = '') {
+  /**
+   * updateSupplement(rowId, input, addedAt, ingredients): rewrite its row (added_at kept, updated_at now); when
+   * `ingredients` is given, its ingredient rows are replaced by these.
+   */
+  async function updateSupplement(rowId, input, addedAt = '', ingredients) {
     const s = supplement(input);
-    await update('supplements', rowId, { ...s, added_at: clean(addedAt, 40), updated_at: now().toISOString() });
+    const ings = ingredients === undefined ? null : checkIngredients(ingredients);
+    const t = now().toISOString();
+    await update('supplements', rowId, { ...s, added_at: clean(addedAt, 40), updated_at: t });
+    if (ings) {
+      const old = (await readTab('ingredients')).filter((i) => i.supplement_row === rowId);
+      await removeRows('ingredients', old.map((i) => i._row));
+      if (ings.length) await append('ingredients', ings.map((i) => ({ ...i, supplement_row: rowId, added_at: t })));
+    }
   }
 
   /** addPhoto(rowId, file, { onProgress, signal }) -> Drive file; images only, up to MAX_PHOTO. */
@@ -295,13 +350,15 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
     await removeRows('log', fresh.map((l) => l._row));
   }
 
-  /** removeSupplement(rowId, photoIds): its photos to the Drive trash, then its log rows, then its row. */
+  /** removeSupplement(rowId, photoIds): its photos to the Drive trash, then its log and ingredient rows, then its row. */
   async function removeSupplement(rowId, photoIds = []) {
     checkRow(rowId);
     try {
       for (const id of photoIds) await trash(id);
       const log = (await readTab('log')).filter((l) => l.supplement_row === rowId);
       await removeRows('log', log.map((l) => l._row));
+      const ings = (await readTab('ingredients')).filter((i) => i.supplement_row === rowId);
+      await removeRows('ingredients', ings.map((i) => i._row));
       await removeRows('supplements', [rowId]);
     } catch (e) {
       // Part of it may be gone already (cl-1.google.dev gen 4, v1 c5cafc9, N1).

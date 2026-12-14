@@ -1,0 +1,254 @@
+{
+  "reference_set": "UK RNI (adult men 19–64) + EFSA tolerable upper intake levels",
+  "jurisdiction": "United Kingdom / European Union",
+  "why_this_set": "The regimen is bought and taken in the UK. US Daily Values are deliberately NOT used: reference values differ by jurisdiction, and comparing UK intake to US DVs without saying so would be a quiet error.",
+  "transcription_note": "Values transcribed from the cited public sources on 2026-08-16. Transcription is a fuzzy step: verify any value against its cited source before relying on it in a clinical conversation.",
+  "sources": {
+    "uk_rni": "UK Government Dietary Recommendations (PHE, 2016), incorporating COMA 1991 DRVs and SACN 2016 vitamin D recommendation — https://www.gov.uk/government/publications/the-eatwell-guide",
+    "efsa_ul": "EFSA tolerable upper intake levels — overview and individual opinions, https://www.efsa.europa.eu/en/topics/topic/dietary-reference-values (year of each opinion noted per nutrient)",
+    "gap_note": "The NIH Dietary Supplement Label Database (https://dsld.od.nih.gov) resolves ingredients reliably but covers products sold in the United States — UK product records often will not exist, so ingredient-level matching and manual entry from the label image is the normal path."
+  },
+  "nutrients": {
+    "vitamin-d": {
+      "label": "Vitamin D",
+      "unit": "ug",
+      "uk_rni": 10,
+      "efsa_ul": 100,
+      "rni_source": "SACN 2016",
+      "ul_source": "EFSA 2012, re-confirmed 2023"
+    },
+    "vitamin-c": {
+      "label": "Vitamin C",
+      "unit": "mg",
+      "uk_rni": 40,
+      "efsa_ul": null,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA: no UL established (2013)"
+    },
+    "zinc": {
+      "label": "Zinc",
+      "unit": "mg",
+      "uk_rni": 9.5,
+      "efsa_ul": 25,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA 2006"
+    },
+    "magnesium": {
+      "label": "Magnesium",
+      "unit": "mg",
+      "uk_rni": 300,
+      "efsa_ul": 250,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA 2006 — UL applies to SUPPLEMENTAL magnesium only, not dietary intake",
+      "ul_scope": "supplemental"
+    },
+    "vitamin-b6": {
+      "label": "Vitamin B6",
+      "unit": "mg",
+      "uk_rni": 1.4,
+      "efsa_ul": 12,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA 2023 (revised down from 25 mg)"
+    },
+    "vitamin-b12": {
+      "label": "Vitamin B12",
+      "unit": "ug",
+      "uk_rni": 1.5,
+      "efsa_ul": null,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA: no UL established"
+    },
+    "folate": {
+      "label": "Folate / folic acid",
+      "unit": "ug",
+      "uk_rni": 200,
+      "efsa_ul": 1000,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA 2006 — UL applies to folic acid (synthetic forms)"
+    },
+    "selenium": {
+      "label": "Selenium",
+      "unit": "ug",
+      "uk_rni": 75,
+      "efsa_ul": 255,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA 2023 (revised from 300 µg)"
+    },
+    "thiamine": {
+      "label": "Thiamine (B1)",
+      "unit": "mg",
+      "uk_rni": 1.0,
+      "efsa_ul": null,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA: no UL established"
+    },
+    "riboflavin": {
+      "label": "Riboflavin (B2)",
+      "unit": "mg",
+      "uk_rni": 1.3,
+      "efsa_ul": null,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA: no UL established"
+    },
+    "nicotinamide": {
+      "label": "Nicotinamide (B3)",
+      "unit": "mg",
+      "uk_rni": 16.5,
+      "efsa_ul": 900,
+      "rni_source": "COMA 1991 (niacin equivalents)",
+      "ul_source": "EFSA 2014 — nicotinamide form; nicotinic acid UL is far lower (10 mg)"
+    },
+    "epa": {
+      "label": "EPA (omega-3)",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No UK RNI — SACN recommends ~450 mg/day combined EPA+DHA via oily fish",
+      "ul_source": "EFSA 2012: supplemental EPA+DHA up to 5 g/day raises no safety concern (not a formal UL)"
+    },
+    "dha": {
+      "label": "DHA (omega-3)",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "See EPA note",
+      "ul_source": "See EPA note"
+    },
+    "glucosamine-sulphate": {
+      "label": "Glucosamine sulphate",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value — not a nutrient",
+      "ul_source": "No UL established"
+    },
+    "chondroitin-sulphate": {
+      "label": "Chondroitin sulphate",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value — not a nutrient",
+      "ul_source": "No UL established"
+    },
+    "manganese": {
+      "label": "Manganese",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No UK RNI — COMA 1991 safe intake: above 1.4 mg/day (adults)",
+      "ul_source": "No EFSA UL established"
+    },
+    "calcium": {
+      "label": "Calcium",
+      "unit": "mg",
+      "uk_rni": 700,
+      "efsa_ul": 2500,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA 2012"
+    },
+    "sodium": {
+      "label": "Sodium",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No RNI — UK guidance: no more than 2,400 mg sodium/day (6 g salt)",
+      "ul_source": "EFSA 2019: 2,000 mg/day is a safe and adequate intake (not a formal UL)"
+    },
+    "potassium": {
+      "label": "Potassium",
+      "unit": "mg",
+      "uk_rni": 3500,
+      "efsa_ul": null,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA: no UL established"
+    },
+    "creatine-monohydrate": {
+      "label": "Creatine monohydrate",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value — not a nutrient with an RNI",
+      "ul_source": "No UL; EFSA has assessed 3 g/day long-term use in healthy adults as not raising safety concerns"
+    },
+    "uc2-collagen": {
+      "label": "UC-II undenatured type II collagen",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value — not a nutrient",
+      "ul_source": "No UL established"
+    },
+    "boswellia-resin-extract": {
+      "label": "Boswellia resin extract",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value — herbal extract",
+      "ul_source": "No UL established"
+    },
+    "long-pepper-extract": {
+      "label": "Long pepper extract",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value — herbal extract",
+      "ul_source": "No UL established"
+    },
+    "b-vitamins-unspecified": {
+      "label": "B vitamins (unspecified blend)",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "Label groups them — itemise once the physical label is captured",
+      "ul_source": "Cannot compare to per-vitamin ULs until itemised"
+    },
+    "chamomile": {
+      "label": "Chamomile",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "Herbal — no reference value",
+      "ul_source": "No UL established"
+    },
+    "lavender": {
+      "label": "Lavender",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "Herbal — no reference value",
+      "ul_source": "No UL established"
+    },
+    "valerian": {
+      "label": "Valerian",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "Herbal — no reference value; pharmacologically active, worth naming to the pharmacist",
+      "ul_source": "No UL established"
+    },
+    "carbohydrate": {
+      "label": "Carbohydrate (maltodextrin)",
+      "unit": "g",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "Energy macronutrient — no supplement-style RNI applies",
+      "ul_source": "No UL applicable"
+    },
+    "green-tea": {
+      "label": "Green tea",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "Herbal — no reference value; contains caffeine",
+      "ul_source": "No UL established"
+    },
+    "matcha": {
+      "label": "Matcha",
+      "unit": "mg",
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "Herbal — no reference value; contains caffeine",
+      "ul_source": "No UL established"
+    }
+  }
+}

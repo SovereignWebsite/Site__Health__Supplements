@@ -58,17 +58,18 @@
       <p>Supplements helps you keep a record of the supplements you take: what they are, how often you take them, photos of their labels, and the days you took them. It is information, not medical advice.</p>
 
       <h2 id="collects">What it collects</h2>
-      <p>Only what you enter or upload yourself: each supplement's name, brand, dose, how often you take it, when you started and stopped, and your notes; the days you tick as taken; and photos of labels or packs that you add.</p>
+      <p>Only what you enter or upload yourself: each supplement's name, brand, form, dose, how often and at what times of day you take it, whether it is taken by mouth or on the skin, when you started and stopped, its ingredients and amounts, and your notes; the days you tick as taken; and photos of labels or packs that you add.</p>
+      <p>The daily totals (each nutrient added up and compared with UK reference values) are worked out in your browser each time you open the page. They are not stored, and nothing about them is sent anywhere.</p>
 
       <h2 id="where">Where it is kept</h2>
       <p>In your own Google account:</p>
       <ul>
         <li>a folder in your Google Drive, <strong>Supplements</strong>, holding each photo you add;</li>
-        <li>a Google Sheet in that folder, <strong>Supplements</strong>, with two tabs: <em>supplements</em>, one row for each supplement (its name, brand, dose, how often, when you started and stopped, notes, and when you added and last changed it), and <em>log</em>, one row for each day you ticked a supplement as taken;</li>
+        <li>a Google Sheet in that folder, <strong>Supplements</strong>, with three tabs: <em>supplements</em>, one row for each supplement (its name, brand, form, dose, how often, times of day, oral or topical, when you started and stopped, notes, and when you added and last changed it); <em>ingredients</em>, one row for each nutrient of a supplement, with its amount and unit; and <em>log</em>, one row for each day you ticked a supplement as taken;</li>
         <li>a small settings file in your Drive's hidden app data for this site, <code>supplements.json</code>, which holds only the identifiers of that folder and sheet, so the site finds them next time.</li>
       </ul>
       <p>Your photos and the sheet are not encrypted by this site: they are readable by you, by anyone who can sign in to your Google account, by any app or person you share them with, and by Google, under your agreement with Google.</p>
-      <p>If you use the site without signing in (the demo), nothing is saved anywhere and reloading clears it.</p>
+      <p>If you use the site without signing in (the demo), nothing is saved anywhere and reloading clears it. The demo shows a real regimen that its owner published on purpose in the <a href="https://sgit.ai/demos/vaults/supplement-stack/index.html">Supplement Stack vault</a>, copied into this site's own files; it is not anyone's data from this site.</p>
 
       <h2 id="us">What comes to us</h2>
       <p>None of your health data. This site has no server and no database of its own; it is a set of web pages that run in your browser and talk only to Google. GitHub Pages serves the pages. There are no cookies, no analytics and no advertising. The Your supplements page loads Google's sign-in script from Google, which works under Google's own terms.</p>
@@ -82,7 +83,7 @@
       <h2 id="delete">Deleting</h2>
       <ul>
         <li><strong>A photo:</strong> choose Remove next to it. It goes to your Drive trash, where you can restore it for 30 days; to remove it at once, empty it from your Drive trash.</li>
-        <li><strong>A supplement:</strong> choose Delete next to it. Its row and its days in the log leave the sheet, and its photos go to your Drive trash. Unticking a day removes that day's row from the log.</li>
+        <li><strong>A supplement:</strong> choose Delete next to it. Its row, its ingredients and its days in the log leave the sheet, and its photos go to your Drive trash. Unticking a day removes that day's row from the log.</li>
         <li><strong>Everything:</strong> in Google Drive, move the Supplements folder to the trash and empty it. Then, in Drive's settings under Manage apps, remove this site's hidden app data and disconnect it.</li>
         <li><strong>The site's access:</strong> remove it at any time in your Google account's security settings, under third-party apps and services.</li>
       </ul>

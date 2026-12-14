@@ -1,0 +1,302 @@
+{
+  "reference_set": "UK RNI (adult men 19\u201364) + EFSA tolerable upper intake levels",
+  "nutrients": [
+    {
+      "nutrient": "Chondroitin sulphate",
+      "key": "chondroitin-sulphate",
+      "total": 13.5,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 13.5,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value \u2014 not a nutrient",
+      "ul_source": "No UL established",
+      "ratio_to_rni": null,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "Creatine monohydrate",
+      "key": "creatine-monohydrate",
+      "total": 3000,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Optimum Nutrition Micronised Creatine Powder",
+          "amount": 3000,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value \u2014 not a nutrient with an RNI",
+      "ul_source": "No UL; EFSA has assessed 3 g/day long-term use in healthy adults as not raising safety concerns",
+      "ratio_to_rni": null,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "DHA (omega-3)",
+      "key": "dha",
+      "total": 61,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 61,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "See EPA note",
+      "ul_source": "See EPA note",
+      "ratio_to_rni": null,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "EPA (omega-3)",
+      "key": "epa",
+      "total": 92,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 92,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No UK RNI \u2014 SACN recommends ~450 mg/day combined EPA+DHA via oily fish",
+      "ul_source": "EFSA 2012: supplemental EPA+DHA up to 5 g/day raises no safety concern (not a formal UL)",
+      "ratio_to_rni": null,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "Glucosamine sulphate",
+      "key": "glucosamine-sulphate",
+      "total": 1830,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 1830,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value \u2014 not a nutrient",
+      "ul_source": "No UL established",
+      "ratio_to_rni": null,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "Manganese",
+      "key": "manganese",
+      "total": 0.5,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 0.5,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No UK RNI \u2014 COMA 1991 safe intake: above 1.4 mg/day (adults)",
+      "ul_source": "No EFSA UL established",
+      "ratio_to_rni": null,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "UC-II undenatured type II collagen",
+      "key": "uc2-collagen",
+      "total": 40,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Holland & Barrett UC-II Type II Collagen",
+          "amount": 40,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": null,
+      "efsa_ul": null,
+      "rni_source": "No reference value \u2014 not a nutrient",
+      "ul_source": "No UL established",
+      "ratio_to_rni": null,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "Vitamin C",
+      "key": "vitamin-c",
+      "total": 30,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 30,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": 40,
+      "efsa_ul": null,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA: no UL established (2013)",
+      "ratio_to_rni": 0.75,
+      "ratio_to_ul": null
+    },
+    {
+      "nutrient": "Vitamin D",
+      "key": "vitamin-d",
+      "total": 5,
+      "unit": "ug",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 5,
+          "unit": "ug"
+        }
+      ],
+      "uk_rni": 10,
+      "efsa_ul": 100,
+      "rni_source": "SACN 2016",
+      "ul_source": "EFSA 2012, re-confirmed 2023",
+      "ratio_to_rni": 0.5,
+      "ratio_to_ul": 0.05
+    },
+    {
+      "nutrient": "Zinc",
+      "key": "zinc",
+      "total": 2,
+      "unit": "mg",
+      "contributions": [
+        {
+          "product": "Seven Seas JointCare Max Glucosamine",
+          "amount": 2,
+          "unit": "mg"
+        }
+      ],
+      "uk_rni": 9.5,
+      "efsa_ul": 25,
+      "rni_source": "COMA 1991",
+      "ul_source": "EFSA 2006",
+      "ratio_to_rni": 0.21,
+      "ratio_to_ul": 0.08
+    }
+  ],
+  "overlaps": [],
+  "schedule": {
+    "morning": [
+      "Seven Seas JointCare Max Glucosamine",
+      "Vitabiotics Wellman Sport",
+      "New Nordic Boswellia (joint health)",
+      "Holland & Barrett UC-II Type II Collagen"
+    ],
+    "flexible": [
+      "Optimum Nutrition Micronised Creatine Powder"
+    ],
+    "evening": [
+      "Pukka Night Time herbal tea"
+    ]
+  },
+  "pending": [
+    {
+      "product": "Vitabiotics Wellman Sport",
+      "why": "no ingredient amounts captured yet"
+    },
+    {
+      "product": "New Nordic Boswellia (joint health)",
+      "why": "boswellia-resin-extract: amount not yet captured"
+    },
+    {
+      "product": "New Nordic Boswellia (joint health)",
+      "why": "long-pepper-extract: amount not yet captured"
+    },
+    {
+      "product": "Holland & Barrett UC-II Type II Collagen",
+      "why": "vitamin-c: amount not yet captured"
+    },
+    {
+      "product": "Pukka Night Time herbal tea",
+      "why": "chamomile: amount not yet captured"
+    },
+    {
+      "product": "Pukka Night Time herbal tea",
+      "why": "lavender: amount not yet captured"
+    },
+    {
+      "product": "Pukka Night Time herbal tea",
+      "why": "valerian: amount not yet captured"
+    }
+  ],
+  "as_needed": [
+    {
+      "product": "SiS Hydro + Electrolyte tablets (lemon)",
+      "per_serving": [
+        {
+          "nutrient": "Sodium",
+          "amount": 345,
+          "unit": "mg"
+        },
+        {
+          "nutrient": "Potassium",
+          "amount": 65,
+          "unit": "mg"
+        },
+        {
+          "nutrient": "Magnesium",
+          "amount": 8,
+          "unit": "mg"
+        },
+        {
+          "nutrient": "Calcium",
+          "amount": 102,
+          "unit": "mg"
+        },
+        {
+          "nutrient": "B vitamins (unspecified blend)",
+          "amount": 0.9,
+          "unit": "mg"
+        }
+      ]
+    },
+    {
+      "product": "SiS GO Isotonic Energy Gel (orange)",
+      "per_serving": [
+        {
+          "nutrient": "Carbohydrate (maltodextrin)",
+          "amount": 22,
+          "unit": "g"
+        }
+      ]
+    },
+    {
+      "product": "Pukka Supreme Matcha Green tea",
+      "per_serving": [
+        {
+          "nutrient": "Green tea",
+          "amount": null,
+          "unit": "mg"
+        },
+        {
+          "nutrient": "Matcha",
+          "amount": null,
+          "unit": "mg"
+        }
+      ]
+    }
+  ],
+  "topicals": [
+    "Holland & Barrett Castor Oil (100% pure, organic)",
+    "Holland & Barrett CBD Muscle Balm Ultra",
+    "Westlab Recover Epsom bath salts"
+  ]
+}

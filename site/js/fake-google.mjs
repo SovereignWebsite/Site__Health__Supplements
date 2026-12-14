@@ -1,6 +1,6 @@
 // fake-google.mjs: an in-memory twin of the Google calls this site makes, for the demo and the tests.
 // Copied from Site__Health__Metrics site/js/fake-google.mjs at 8e6f0ab and adapted here: Sheets now has several
-// named tabs, values update (PUT) and several row deletes in one batchUpdate.
+// named tabs, values update (PUT), several row deletes in one batchUpdate, and addSheet.
 // Google Identity Services (token model), userinfo, Drive files (list, get, create, update, resumable upload,
 // app data) and Sheets (create, values append, get and update, batchUpdate deleteDimension). Nothing leaves the
 // page and nothing is stored in the browser: reloading clears it. Fictional data only.
@@ -118,6 +118,7 @@ export function createFakeGoogle({ email = 'demo.person@example.org', failChunks
     if (rest === '' && method === 'GET') return reply(200, { sheets: s.tabs.map((t) => ({ properties: { sheetId: t.sheetId, title: t.title } })) });
     if (rest === ':batchUpdate') {
       for (const r of JSON.parse(init.body).requests) {
+        if (r.addSheet) { s.tabs.push({ sheetId: 7 + s.tabs.length * 11, title: r.addSheet.properties.title, rows: [] }); continue; }
         const d = r.deleteDimension?.range;
         const tab = d && s.tabs.find((t) => t.sheetId === d.sheetId);
         if (tab && d.dimension === 'ROWS') tab.rows.splice(d.startIndex, d.endIndex - d.startIndex);
