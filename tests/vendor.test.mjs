@@ -1,5 +1,5 @@
 // Every file copied from Site__Template__Health-Check matches the sha256 made from the template at the pinned
-// commit (MANIFEST.json). Copied from Site__Health__Metrics tests/vendor.test.mjs at 8e6f0ab; pin moved; the CSS only (G17 now comes from the template's API v0.1: tests/api.test.mjs).
+// commit (MANIFEST.json). Copied from Site__Health__Metrics tests/vendor.test.mjs at 8e6f0ab; pin moved; the CSS only (G17 now comes from the template's API v0.3: tests/api.test.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';

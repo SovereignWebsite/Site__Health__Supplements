@@ -2,7 +2,7 @@
 // The structure follows Site__Health__Metrics tests/drive-files.test.mjs at 8e6f0ab. Fictional data only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createSession } from '../site/api/v0/v0.1/g17/v0.9.0/index.mjs';
+import { createSession } from '../site/api/v0/v0.3/g17/v0.10.0/index.mjs';
 import { createFakeGoogle } from '../site/js/fake-google.mjs';
 import { createSupplementsDrive, CHUNK, STATE_FILE, TABS } from '../site/js/supplements-drive.mjs';
 import { join } from '../site/js/supplements.mjs';
@@ -196,20 +196,21 @@ test('a part-way failure while deleting a supplement says to delete again (revie
   await assert.rejects(drive.removeSupplement(a._row, ['missingphoto0000000']), (e) => e.code === 'partial' && /Delete again/.test(e.message));
 });
 
-test('stay signed in: a reload in the same tab takes the sign-in back without a pop-up; sign out removes it', async () => {
+test('stay signed in (device): a new page in the same browser takes the sign-in back without a pop-up; sign out removes it', async () => {
   const g = createFakeGoogle();
   const store = new Map();
-  const tabStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
+  const deviceStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null), setItem: (k, v) => store.set(k, String(v)), removeItem: (k) => store.delete(k) };
   const pairs = new Map();
   const tabKeys = { get: async (n) => pairs.get(n), put: async (n, p) => { pairs.set(n, p); } };
-  const make = () => createSession({ clientId: 'test-client', account: 'verified', persist: 'tab', hosts: ['www.googleapis.com', 'sheets.googleapis.com'], env: { gis: g.gis, fetch: g.fetch, tabStorage, tabKeys } });
+  const make = () => createSession({ clientId: 'test-client', account: 'verified', persist: 'device', hosts: ['www.googleapis.com', 'sheets.googleapis.com'], env: { gis: g.gis, fetch: g.fetch, deviceStorage, tabKeys } });
   const first = make();
   await first.grant(['appdata', 'file']);
   for (let i = 0; i < 20 && !store.size; i++) await new Promise((r) => setTimeout(r, 5));
-  assert.equal(store.size, 1, 'one sealed entry kept in the tab');
+  assert.equal(store.size, 1, 'one sealed entry kept in this browser');
+  assert.ok([...store.keys()][0].startsWith('g17.device.v1.'), 'the device entry, not the tab one');
   const kept = [...store.values()][0];
   assert.ok(kept.startsWith('s1.') && !kept.includes('fake-token') && !kept.includes('demo.person'), 'sealed: no token or email in clear');
-  const again = make(); // a reload: a new page, the same tab storage and browser keys
+  const again = make(); // the browser closed and opened again: a new page, the same local storage and browser keys
   const back = await again.resume();
   assert.equal(back.email, 'demo.person@example.org');
   assert.ok(again.has('appdata') && again.has('file'));

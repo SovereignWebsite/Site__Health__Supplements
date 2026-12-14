@@ -4,7 +4,7 @@
 // supplements. Text from Drive is only ever set with textContent.
 // The sign-in flow (Safari handling, popup reasons, demo, not-yet-open) is copied from Site__Health__Metrics
 // site/js/records-page.mjs at 8e6f0ab, reviewed there by cl-1.google.dev gen 4.
-import { createSession, loadGis } from '../api/v0/v0.1/g17/v0.9.0/index.mjs';
+import { createSession, loadGis } from '../api/v0/v0.3/g17/v0.10.0/index.mjs';
 import { createSupplementsDrive, PHOTO_TYPES } from './supplements-drive.mjs';
 import { createFakeGoogle } from './fake-google.mjs';
 import { HOW_OFTEN, ROUTES, TIMINGS, UNITS, unitText, plain, SupplementError, join, activeOn, takenOn, filter, timeline, totals, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
@@ -46,9 +46,11 @@ function makeSession() {
     g = createFakeGoogle();
     return createSession({ clientId: 'demo', account: 'verified', env: { gis: g.gis, fetch: g.fetch } });
   }
-  // Stay signed in across a reload in this tab (Dinis, 14 Dec 2026 ~00:35Z, cl-1.health.conductor decisions.md f768ac6;
-  // G17 v0.9.0 persist 'tab'): the token is kept sealed in this tab's storage for at most its hour; Sign out removes it.
-  return createSession({ clientId: config.clientId, account: 'verified', ...(config.staySignedIn === true ? { persist: 'tab' } : {}) });
+  // Stay signed in (Dinis, 14 Dec 2026 ~00:35Z, f768ac6; ~01:43Z "Keep it in local storage, I think", 2b3cdbf, both in
+  // cl-1.health.conductor's decisions.md; G17 v0.10.0 persist 'device'): the token is kept sealed in this browser's
+  // local storage for at most its hour, so it survives closing the browser within that hour; Sign out removes it and
+  // revokes the token at Google.
+  return createSession({ clientId: config.clientId, account: 'verified', ...(config.staySignedIn === true ? { persist: 'device' } : {}) });
 }
 
 // After sign-in or a resume: find or make the folder and sheet, then show the person's supplements.

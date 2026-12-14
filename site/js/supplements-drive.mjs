@@ -10,10 +10,10 @@
 //                                             column A "_row"; a sheet made before a tab or column existed gains it at setup
 //   App data (scope drive.appdata): supplements.json = { version, folderId, sheetId }
 //
-// Every request goes through the g17 session's fetch (api/v0/v0.1, the template's frozen API), so the token is only ever sent
+// Every request goes through the g17 session's fetch (api/v0/v0.3, the template's frozen API), so the token is only ever sent
 // to www.googleapis.com and sheets.googleapis.com. Sheet values are always written RAW: never run as formulas.
 // No AI, no server of ours, nothing kept in browser storage.
-import { createAppData } from '../api/v0/v0.1/g17/v0.9.0/index.mjs';
+import { createAppData } from '../api/v0/v0.3/g17/v0.10.0/index.mjs';
 import { supplement, ingredient, isDay, clean, SupplementError } from './supplements.mjs';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3/files';
