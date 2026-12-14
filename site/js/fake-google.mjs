@@ -153,9 +153,18 @@ export function createFakeGoogle({ email = 'demo.person@example.org', failChunks
         return reply(200, {});
       }
       if (method === 'GET') {
-        if (range === '1:1') return reply(200, { values: tab.rows.slice(0, 1) });
+        // Honours the ranges this site reads: a whole tab, one row (n:n or A1-style), or column A (cl-1.google.dev gen 5,
+        // SV-2: a fake that returned the whole tab for any range hid a bug).
+        if (range === '') return reply(200, { values: tab.rows.map((r) => [...r]) });
         if (range === 'A:A') return reply(200, { values: tab.rows.map((r) => [r[0]]) });
-        return reply(200, { values: tab.rows.map((r) => [...r]) });
+        let mm = range.match(/^(\d+):(\d+)$/);
+        if (mm && mm[1] === mm[2]) return reply(200, { values: tab.rows.slice(Number(mm[1]) - 1, Number(mm[1])) });
+        mm = range.match(/^([A-Z])(\d+):([A-Z])(\d+)$/);
+        if (mm && mm[2] === mm[4]) {
+          const r = tab.rows[Number(mm[2]) - 1];
+          return reply(200, r ? { values: [r.slice(mm[1].charCodeAt(0) - 65, mm[3].charCodeAt(0) - 64)] } : {});
+        }
+        return reply(400, { error: { message: `fake: range not handled: ${range}` } });
       }
     }
     return reply(400, { error: { message: `fake: sheets call not handled ${u.href}` } });

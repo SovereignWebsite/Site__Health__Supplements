@@ -7,7 +7,7 @@
 import { createSession, loadGis } from '../api/v0/v0.1/g17/v0.9.0/index.mjs';
 import { createSupplementsDrive, PHOTO_TYPES } from './supplements-drive.mjs';
 import { createFakeGoogle } from './fake-google.mjs';
-import { HOW_OFTEN, ROUTES, TIMINGS, UNITS, unitText, SupplementError, join, activeOn, takenOn, filter, timeline, totals, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
+import { HOW_OFTEN, ROUTES, TIMINGS, UNITS, unitText, plain, SupplementError, join, activeOn, takenOn, filter, timeline, totals, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
 import { fromVault } from './demo-data.mjs';
 import { config } from './config.js';
 import { runFirstSignInCheck } from './check.mjs';
@@ -168,18 +168,19 @@ function renderTotals() {
   const day = isDay($('t-day').value) ? $('t-day').value : localDay();
   const t = totals(data.supplements, refs, day);
   $('totals-day').textContent = dayText(day);
-  $('totals-set').textContent = t.referenceSet || 'none loaded';
+  $('totals-set').textContent = plain(t.referenceSet) || 'no reference values (they did not load)';
   const warn = $('totals-incomplete');
   warn.hidden = t.complete;
   $('totals-pending').replaceChildren(...t.pending.map((p) => el('li', { text: `${p.name}: ${p.why}` })));
   const body = $('totals-body');
   body.replaceChildren(...t.nutrients.map((n) => el('tr', {},
-    el('th', { scope: 'row', text: n.label }),
+    el('th', { scope: 'row', text: plain(n.label) }),
     el('td', { text: `${num(n.total)} ${unitText(n.unit)}` }),
-    el('td', { text: n.rni != null ? `${num(n.rni)} ${unitText(n.unit)}` : '\u2014', title: n.rniSource || null }),
-    el('td', { text: n.ul != null ? `${num(n.ul)} ${unitText(n.unit)}` : '\u2014', title: n.ulSource || null }),
-    el('td', { text: n.xRni != null ? `${n.xRni}\u00d7` : '\u2014' }),
-    el('td', { class: n.xUl != null && n.xUl >= 1 ? 'over' : null, text: n.xUl != null ? `${n.xUl}\u00d7` : '\u2014' }),
+    // A missing reference says "none"; a reference in another unit says so (no unit conversion: SV-4).
+    el('td', { text: n.unitDiffers ? 'different unit' : n.rni != null ? `${num(n.rni)} ${unitText(n.unit)}` : 'none', title: plain(n.rniSource) || null }),
+    el('td', { text: n.unitDiffers ? 'different unit' : n.ul != null ? `${num(n.ul)} ${unitText(n.unit)}` : 'none', title: plain(n.ulSource) || null }),
+    el('td', { text: n.xRni != null ? `${n.xRni}\u00d7` : '' }),
+    el('td', { class: n.xUl != null && n.xUl >= 1 ? 'over' : null, text: n.xUl != null ? `${n.xUl}\u00d7` : '' }),
     el('td', { class: 'from', text: n.from.map((f) => f.name).join(', ') }))));
   $('totals-table').hidden = !t.nutrients.length;
   $('totals-empty').hidden = t.nutrients.length > 0;

@@ -77,3 +77,9 @@ test('driveLink() and safeOpenType() (from Metrics)', () => {
   assert.equal(safeOpenType('image/svg+xml'), 'application/octet-stream');
   assert.equal(safeOpenType('image/jpeg'), 'image/jpeg');
 });
+
+test('plain() takes em dashes out of copied text', async () => {
+  const { plain } = await import('../site/js/supplements.mjs');
+  assert.equal(plain('Timing assumed \u2014 confirm.'), 'Timing assumed, confirm.');
+  assert.equal(plain('UK RNI (adult men 19\u201364)'), 'UK RNI (adult men 19-64)');
+});
