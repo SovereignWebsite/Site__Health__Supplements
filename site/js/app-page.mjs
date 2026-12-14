@@ -7,7 +7,8 @@
 import { createSession, loadGis } from '../api/v0/v0.1/g17/v0.9.0/index.mjs';
 import { createSupplementsDrive, PHOTO_TYPES } from './supplements-drive.mjs';
 import { createFakeGoogle } from './fake-google.mjs';
-import { HOW_OFTEN, SupplementError, join, activeOn, takenOn, filter, timeline, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
+import { HOW_OFTEN, ROUTES, TIMINGS, UNITS, unitText, SupplementError, join, activeOn, takenOn, filter, timeline, totals, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
+import { fromVault } from './demo-data.mjs';
 import { config } from './config.js';
 import { runFirstSignInCheck } from './check.mjs';
 
@@ -15,7 +16,10 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const demo = params.get('demo') === '1';
 const checkMode = !demo && params.get('check') === '1';
-const FIELDS = ['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes'];
+const FIELDS = ['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'form', 'route'];
+// The UK RNI and EFSA upper limits the totals are compared with (site/data, from the Supplement Stack vault 59cb6095ad56).
+let refs = { reference_set: '', nutrients: {} };
+const loadRefs = () => fetch('../data/uk-eu-reference-values.json').then((r) => (r.ok ? r.json() : refs)).then((j) => { refs = j; }, () => {});
 let g = null, session = null, drive = null, busy = false, view = 'list', editing = null;
 let data = { supplements: [], loose: [], log: [] };
 
@@ -52,7 +56,7 @@ async function openApp() {
   drive = createSupplementsDrive(session);
   status('Finding your Supplements folder in Drive…');
   await drive.setup();
-  if (demo && !data.supplements.length) await seedDemo();
+  if (demo && !data.supplements.length) { status('Loading the demo supplements and their label photos…'); await loadRefs(); await seedDemo(); }
   $('signin').hidden = true; $('app').hidden = false;
   $('who-email').textContent = session.email();
   await refresh();
@@ -129,14 +133,14 @@ async function signOut() {
 }
 
 async function refresh() {
-  const { rows, log, photos } = await drive.list();
-  data = { ...join(rows, log, photos, localDay()), log };
+  const { rows, log, photos, ingredients } = await drive.list();
+  data = { ...join(rows, log, photos, localDay(), ingredients), log };
   render();
 }
 
 // ---- rendering -----------------------------------------------------------------------------------------------------
 
-function render() { renderTicks(); renderList(); renderLoose(); }
+function render() { renderTicks(); renderTotals(); renderList(); renderLoose(); }
 
 function renderTicks() {
   const day = isDay($('t-day').value) ? $('t-day').value : localDay();
@@ -146,12 +150,42 @@ function renderTicks() {
   const out = $('ticks');
   out.replaceChildren();
   if (!active.length) { out.append(el('li', { class: 'empty', text: data.supplements.length ? `No supplement was running on ${dayText(day)}.` : 'Add a supplement below, then tick it here each day.' })); return; }
-  for (const s of active) {
-    const id = `tick-${s.id}`;
-    out.append(el('li', {},
-      el('input', { type: 'checkbox', id, checked: done.has(s.id), onchange: (ev) => tick(s, day, ev.target) }),
-      el('label', { for: id }, el('strong', { text: s.name }), el('span', { text: [s.dose, oftenText(s)].filter(Boolean).join(' · ') }))));
+  // Grouped by the first time of day each is taken; the rest (as needed, no time given) last.
+  const groups = [...TIMINGS, ''].map((t) => [t, active.filter((s) => (s.timing[0] ?? '') === t)]).filter(([, list]) => list.length);
+  for (const [t, list] of groups) {
+    if (groups.length > 1) out.append(el('li', { class: 'tick-group', 'aria-hidden': 'true', text: t ? t[0].toUpperCase() + t.slice(1) : 'Other times' }));
+    for (const s of list) {
+      const id = `tick-${s.id}`;
+      out.append(el('li', {},
+        el('input', { type: 'checkbox', id, checked: done.has(s.id), onchange: (ev) => tick(s, day, ev.target) }),
+        el('label', { for: id }, el('strong', { text: s.name }), el('span', { text: [s.dose, oftenText(s), s.timing.length > 1 && s.timing.join(' and '), s.route === 'topical' && 'topical'].filter(Boolean).join(' · ') }))));
+    }
   }
+}
+
+const num = (n) => (Number.isInteger(n) ? String(n) : String(Math.round(n * 1000) / 1000));
+function renderTotals() {
+  const day = isDay($('t-day').value) ? $('t-day').value : localDay();
+  const t = totals(data.supplements, refs, day);
+  $('totals-day').textContent = dayText(day);
+  $('totals-set').textContent = t.referenceSet || 'none loaded';
+  const warn = $('totals-incomplete');
+  warn.hidden = t.complete;
+  $('totals-pending').replaceChildren(...t.pending.map((p) => el('li', { text: `${p.name}: ${p.why}` })));
+  const body = $('totals-body');
+  body.replaceChildren(...t.nutrients.map((n) => el('tr', {},
+    el('th', { scope: 'row', text: n.label }),
+    el('td', { text: `${num(n.total)} ${unitText(n.unit)}` }),
+    el('td', { text: n.rni != null ? `${num(n.rni)} ${unitText(n.unit)}` : '\u2014', title: n.rniSource || null }),
+    el('td', { text: n.ul != null ? `${num(n.ul)} ${unitText(n.unit)}` : '\u2014', title: n.ulSource || null }),
+    el('td', { text: n.xRni != null ? `${n.xRni}\u00d7` : '\u2014' }),
+    el('td', { class: n.xUl != null && n.xUl >= 1 ? 'over' : null, text: n.xUl != null ? `${n.xUl}\u00d7` : '\u2014' }),
+    el('td', { class: 'from', text: n.from.map((f) => f.name).join(', ') }))));
+  $('totals-table').hidden = !t.nutrients.length;
+  $('totals-empty').hidden = t.nutrients.length > 0;
+  const apart = [...t.notDaily.map((x) => `${x.name} (${x.how_often})`), ...t.topical.map((x) => `${x} (topical)`)];
+  $('totals-apart').hidden = !apart.length;
+  $('totals-apart-list').textContent = apart.join('; ');
 }
 
 function photoItem(p, owner) {
@@ -169,6 +203,7 @@ function photoItem(p, owner) {
     el('button', { type: 'button', class: 'danger', text: 'Remove', 'aria-label': `Remove photo ${p.name}${owner ? ` of ${owner}` : ''}`, onclick: () => removePhoto(p) }));
 }
 
+const ingText = (i) => (i.amount === '' ? `${i.nutrient} (amount not recorded)` : `${i.nutrient} ${i.amount} ${unitText(i.unit)}`);
 function item(s) {
   const dates = [s.start_date && `Started ${dayText(s.start_date)}`, s.stop_date && `stopped ${dayText(s.stop_date)}`].filter(Boolean).join(', ');
   const taken = s.daysCount ? `Ticked on ${s.daysCount} ${s.daysCount === 1 ? 'day' : 'days'}, last ${dayText(s.lastTaken)}` : 'Not ticked yet';
@@ -177,7 +212,8 @@ function item(s) {
     el('span', { class: 'icon', 'aria-hidden': 'true', text: 'Rx' }),
     el('div', {},
       el('h3', {}, s.name, s.current ? null : el('span', { class: 'past-flag', text: 'Stopped' })),
-      el('p', { class: 'meta', text: [s.brand, s.dose, oftenText(s)].filter(Boolean).join(' · ') }),
+      el('p', { class: 'meta', text: [s.brand, s.form, s.dose, oftenText(s), s.timing.join(', '), s.route === 'topical' && 'topical'].filter(Boolean).join(' · ') }),
+      s.ingredients.length ? el('p', { class: 'meta ings', text: s.ingredients.map(ingText).join(' · ') }) : null,
       dates ? el('p', { class: 'meta', text: dates }) : null,
       el('p', { class: 'meta', text: taken }),
       s.notes ? el('p', { class: 'notes', text: s.notes }) : null,
@@ -238,10 +274,33 @@ async function tick(s, day, box) {
   } finally { busy = false; box.disabled = false; }
 }
 
-function formInput() { return Object.fromEntries(FIELDS.map((k) => [k, $(`a-${k}`).value])); }
+function formInput() {
+  return { ...Object.fromEntries(FIELDS.map((k) => [k, $(`a-${k}`).value])), timing: TIMINGS.filter((t) => $(`a-timing-${t}`).checked) };
+}
+function ingredientRow(i = { nutrient: '', amount: '', unit: 'mg' }) {
+  const n = ++ingCount;
+  return el('li', { class: 'ing-row' },
+    el('div', { class: 'field' }, el('label', { for: `ing-n-${n}`, text: 'Nutrient' }), el('input', { type: 'text', id: `ing-n-${n}`, class: 'ing-n', list: 'nutrient-names', maxlength: '80', value: i.nutrient, autocomplete: 'off' })),
+    el('div', { class: 'field' }, el('label', { for: `ing-a-${n}`, text: 'Amount' }), el('input', { type: 'text', id: `ing-a-${n}`, class: 'ing-a', inputmode: 'decimal', maxlength: '20', value: i.amount, placeholder: 'not shown' })),
+    el('div', { class: 'field' }, el('label', { for: `ing-u-${n}`, text: 'Unit' }), (() => {
+      const sel = el('select', { id: `ing-u-${n}`, class: 'ing-u' }, UNITS.map((u) => el('option', { value: u, text: unitText(u) })));
+      sel.value = UNITS.includes(i.unit) ? i.unit : 'mg';
+      return sel;
+    })()),
+    el('button', { type: 'button', class: 'quiet', text: 'Remove', 'aria-label': `Remove ingredient ${n}`, onclick: (ev) => ev.target.closest('li').remove() }));
+}
+let ingCount = 0;
+function setIngredients(list) { $('a-ingredients').replaceChildren(...list.map(ingredientRow)); }
+function formIngredients() {
+  return [...document.querySelectorAll('#a-ingredients .ing-row')]
+    .map((li) => ({ nutrient: li.querySelector('.ing-n').value, amount: li.querySelector('.ing-a').value, unit: li.querySelector('.ing-u').value }))
+    .filter((i) => i.nutrient.trim() || i.amount.trim());
+}
 function resetForm() {
   $('add-form').reset(); editing = null;
+  setIngredients([]);
   $('a-how_often').value = 'daily';
+  $('a-route').value = 'oral';
   $('add-title').textContent = 'Add a supplement';
   $('a-save').textContent = 'Save to my Drive';
   $('a-cancel-edit').hidden = true;
@@ -249,6 +308,8 @@ function resetForm() {
 function startEdit(s) {
   editing = s.id;
   for (const k of FIELDS) $(`a-${k}`).value = s[k] ?? '';
+  for (const t of TIMINGS) $(`a-timing-${t}`).checked = s.timing.includes(t);
+  setIngredients(s.ingredients);
   $('add-title').textContent = `Edit ${s.name}`;
   $('a-save').textContent = 'Save changes';
   $('a-cancel-edit').hidden = false;
@@ -264,14 +325,16 @@ async function save(ev) {
   status('Saving…');
   try {
     const was = editing && data.supplements.find((s) => s.id === editing);
-    if (was) await drive.updateSupplement(was.id, formInput(), was.addedAt);
-    else await drive.addSupplement(formInput());
+    if (was) await drive.updateSupplement(was.id, formInput(), was.addedAt, formIngredients());
+    else await drive.addSupplement(formInput(), formIngredients());
     resetForm();
     await refresh();
     status(was ? 'Changes saved to your Drive.' : 'Saved to your Drive.', 'ok');
   } catch (e) {
     status(explain(e), 'error');
     if (e?.code && FIELDS.includes(e.code)) $(`a-${e.code}`).focus();
+    else if (e?.code === 'timing') $(`a-timing-${TIMINGS[0]}`).focus();
+    else if (e?.code === 'ingredients') document.querySelector('#a-ingredients .ing-n')?.focus();
   } finally { busy = false; $('a-save').disabled = false; }
 }
 
@@ -327,28 +390,36 @@ async function removeSupplement(s) {
   }
 }
 
-// Fictional supplements for the demo: names say "Example", nothing here is advice.
+// The demo's supplements: the Supplement Stack vault's real regimen and label photographs (demo-data.mjs), copied into
+// site/demo/supplement-stack/; nothing is ticked for its owner. Held in page memory only, through the fake Google.
 async function seedDemo() {
-  const day = localDay();
-  const back = (n) => new Date(Date.parse(`${day}T00:00:00Z`) - n * 86400000).toISOString().slice(0, 10);
-  const a = await drive.addSupplement({ name: 'Example vitamin D', brand: 'Example brand', dose: '1 tablet', how_often: 'daily', how_often_note: 'with breakfast', start_date: back(40), notes: 'Fictional example.' });
-  const b = await drive.addSupplement({ name: 'Example magnesium', dose: '1 capsule', how_often: 'daily', how_often_note: 'in the evening', start_date: back(20) });
-  await drive.addSupplement({ name: 'Example fish oil', brand: 'Another example brand', dose: '2 capsules', how_often: 'twice daily', start_date: back(70), stop_date: back(35), notes: 'Fictional: stopped after the pack ran out.' });
-  for (let i = 1; i <= 6; i++) {
-    await drive.setTaken(a._row, back(i), true);
-    if (i % 2) await drive.setTaken(b._row, back(i), true);
+  const base = '../demo/supplement-stack/';
+  const regimen = await (await fetch(`${base}regimen.json`)).json();
+  for (const it of fromVault(regimen, refs)) {
+    const row = await drive.addSupplement(it.supplement, it.ingredients);
+    if (!it.labelImage) continue;
+    const res = await fetch(base + it.labelImage);
+    if (!res.ok) continue;
+    const name = it.labelImage.split('/').pop();
+    await drive.addPhoto(row._row, new File([await res.blob()], name, { type: 'image/jpeg' }));
   }
-  const png = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='), (ch) => ch.charCodeAt(0));
-  await drive.addPhoto(a._row, new File([png], 'example-label.png', { type: 'image/png' }));
 }
 
 function init() {
   $('a-how_often').replaceChildren(...HOW_OFTEN.map((t) => el('option', { value: t, text: t[0].toUpperCase() + t.slice(1) })));
   $('a-how_often').value = 'daily';
+  $('a-route').replaceChildren(...ROUTES.map((t) => el('option', { value: t, text: t[0].toUpperCase() + t.slice(1) })));
+  $('a-route').value = 'oral';
+  $('a-timing').replaceChildren(...TIMINGS.map((t) => el('label', { class: 'check' }, el('input', { type: 'checkbox', id: `a-timing-${t}`, value: t }), ` ${t[0].toUpperCase() + t.slice(1)}`)));
+  $('a-add-ingredient').addEventListener('click', () => { const li = ingredientRow(); $('a-ingredients').append(li); li.querySelector('input').focus(); });
+  loadRefs().then(() => {
+    $('nutrient-names').replaceChildren(...Object.values(refs.nutrients ?? {}).map((r) => el('option', { value: r.label })));
+    if (drive) renderTotals();
+  });
   $('t-day').value = localDay();
   $('t-day').max = localDay();
-  $('t-day').addEventListener('change', renderTicks);
-  $('t-today').addEventListener('click', () => { $('t-day').value = localDay(); renderTicks(); });
+  $('t-day').addEventListener('change', () => { renderTicks(); renderTotals(); });
+  $('t-today').addEventListener('click', () => { $('t-day').value = localDay(); renderTicks(); renderTotals(); });
   $('add-form').addEventListener('submit', save);
   $('a-cancel-edit').addEventListener('click', () => { resetForm(); renderList(); });
   for (const id of ['f-show', 'f-text']) $(id).addEventListener('input', renderList);

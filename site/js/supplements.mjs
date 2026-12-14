@@ -7,6 +7,10 @@
 //   activeOn(supplements, day), takenOn(log, day), filter(supplements, { show, text }), timeline(supplements, log)
 
 export const HOW_OFTEN = Object.freeze(['daily', 'twice daily', 'weekly', 'as needed', 'other']);
+export const ROUTES = Object.freeze(['oral', 'topical']);
+export const TIMINGS = Object.freeze(['morning', 'midday', 'evening', 'bedtime', 'flexible']);
+export const UNITS = Object.freeze(['mg', 'ug', 'g', 'ml', 'IU']);
+export const unitText = (u) => (u === 'ug' ? '\u00b5g' : u);
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -23,13 +27,38 @@ export function supplement(input = {}) {
     name: clean(input.name, 200).trim(), brand: clean(input.brand, 200).trim(), dose: clean(input.dose, 100).trim(),
     how_often: clean(input.how_often, 40), how_often_note: clean(input.how_often_note, 200).trim(),
     start_date: clean(input.start_date, 10), stop_date: clean(input.stop_date, 10), notes: clean(input.notes, 5000),
+    form: clean(input.form, 100).trim(), route: clean(input.route || 'oral', 20),
+    timing: [...new Set((Array.isArray(input.timing) ? input.timing : String(input.timing ?? '').split(',')).map((t) => clean(t, 20).trim()).filter(Boolean))],
   };
+  if (!ROUTES.includes(s.route)) throw new SupplementError('Choose oral or topical.', { code: 'route' });
+  if (s.timing.some((t) => !TIMINGS.includes(t))) throw new SupplementError('Choose the times of day from the list.', { code: 'timing' });
+  s.timing = TIMINGS.filter((t) => s.timing.includes(t)).join(',');
   if (!s.name) throw new SupplementError('Give the supplement a name.', { code: 'name' });
   if (!HOW_OFTEN.includes(s.how_often)) throw new SupplementError('Choose how often you take it.', { code: 'how_often' });
   if (s.start_date && !isDay(s.start_date)) throw new SupplementError('Give the start date as a day (YYYY-MM-DD), or leave it empty.', { code: 'start_date' });
   if (s.stop_date && !isDay(s.stop_date)) throw new SupplementError('Give the stop date as a day (YYYY-MM-DD), or leave it empty.', { code: 'stop_date' });
   if (s.start_date && s.stop_date && s.stop_date < s.start_date) throw new SupplementError('The stop date is before the start date.', { code: 'stop_date' });
   return s;
+}
+
+/**
+ * ingredient(input) -> { nutrient, amount, unit }: one nutrient of one supplement. The amount may be left empty when the
+ * label does not show it: it is then flagged in the totals, never guessed.
+ */
+export function ingredient(input = {}) {
+  const i = { nutrient: clean(input.nutrient, 80).trim(), amount: clean(input.amount, 20).trim(), unit: clean(input.unit, 10) };
+  if (!i.nutrient) throw new SupplementError('Give each ingredient a name, or remove the row.', { code: 'ingredients' });
+  if (i.amount !== '' && !(/^\d+(\.\d+)?$/.test(i.amount) && Number(i.amount) <= 1e7)) throw new SupplementError(`Give the amount of ${i.nutrient} as a number, or leave it empty if the label does not show it.`, { code: 'ingredients' });
+  if (!UNITS.includes(i.unit)) throw new SupplementError(`Choose a unit for ${i.nutrient}.`, { code: 'ingredients' });
+  return i;
+}
+
+/** The reference key for a nutrient name: "Vitamin D" and "vitamin-d" both give "vitamin-d" when the references know it. */
+export function nutrientKey(name, refs = {}) {
+  const slug = String(name).trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  if (refs[slug]) return slug;
+  for (const [k, r] of Object.entries(refs)) if (String(r.label || '').toLowerCase() === String(name).trim().toLowerCase()) return k;
+  return slug;
 }
 
 /** How often, as a person reads it: "daily", or "daily (with breakfast)". */
@@ -58,8 +87,13 @@ export function takenOn(log = [], day) {
  *   photos Drive files with appProperties.spRow naming their supplement
  * A photo whose supplement row is gone is returned in `loose`, so the page can offer to remove it.
  */
-export function join(rows = [], log = [], photos = [], today = new Date().toISOString().slice(0, 10)) {
+export function join(rows = [], log = [], photos = [], today = new Date().toISOString().slice(0, 10), ingredients = []) {
   const days = daysTaken(log);
+  const ings = new Map();
+  for (const i of ingredients) {
+    if (!ings.has(i.supplement_row)) ings.set(i.supplement_row, []);
+    ings.get(i.supplement_row).push({ id: i._row, nutrient: i.nutrient, amount: i.amount, unit: i.unit });
+  }
   const byRow = new Map();
   for (const p of photos) {
     const r = p.appProperties?.spRow || '';
@@ -72,6 +106,8 @@ export function join(rows = [], log = [], photos = [], today = new Date().toISOS
     return {
       id: r._row, name: r.name, brand: r.brand, dose: r.dose, how_often: r.how_often, how_often_note: r.how_often_note,
       start_date: r.start_date, stop_date: r.stop_date, notes: r.notes, addedAt: r.added_at, updatedAt: r.updated_at,
+      form: r.form || '', route: ROUTES.includes(r.route) ? r.route : 'oral', timing: String(r.timing || '').split(',').filter((t) => TIMINGS.includes(t)),
+      ingredients: ings.get(r._row) ?? [],
       photos: (byRow.get(r._row) ?? []).sort((a, b) => String(a.createdTime).localeCompare(String(b.createdTime))),
       days: d, daysCount: d.size, lastTaken: [...d].sort().pop() || '',
       current: !(r.stop_date && r.stop_date < today),
@@ -94,7 +130,7 @@ export function activeOn(list, day) {
 export function filter(list, { show = 'all', text = '' } = {}) {
   const t = text.trim().toLowerCase();
   return list.filter((s) => (show === 'all' || (show === 'current') === s.current)
-    && (!t || [s.name, s.brand, s.dose, s.notes, s.how_often_note].some((v) => String(v || '').toLowerCase().includes(t))));
+    && (!t || [s.name, s.brand, s.dose, s.notes, s.how_often_note, s.form, ...(s.ingredients ?? []).map((i) => i.nutrient)].some((v) => String(v || '').toLowerCase().includes(t))));
 }
 
 export function monthLabel(ym) {
@@ -127,6 +163,49 @@ export function timeline(list, log = []) {
     events: m.events.sort((a, b) => a.date.localeCompare(b.date) || (a.kind === 'started' ? -1 : 1)),
     taken: [...m.taken].map(([id, days]) => ({ id, name: byId.get(id).name, days })).sort((a, b) => b.days - a.days || a.name.localeCompare(b.name)),
   }));
+}
+
+/**
+ * totals(list, refs, day) -> the total of each nutrient per day across what is taken on that day, against the named
+ * reference set. The same rules as the Supplement Stack vault's scripts/totals.py (vault 59cb6095ad56), stated so anybody
+ * can check them:
+ *   - only supplements running on that day count (started on or before it, not stopped before it);
+ *   - topical supplements contribute nothing;
+ *   - only daily and twice-daily supplements are summed; times a day = the number of times of day ticked (at least 1,
+ *     at least 2 for twice daily); as needed, weekly and other are listed apart, per serving;
+ *   - an ingredient with no amount cannot be summed: it is flagged, never guessed; so is a daily supplement with no
+ *     ingredients, and a nutrient given in two different units.
+ * Information, not advice: these are sums and comparisons, never a conclusion.
+ */
+export function totals(list, refs = { nutrients: {} }, day = new Date().toISOString().slice(0, 10)) {
+  const R = refs.nutrients ?? {};
+  const sums = new Map(), pending = [], notDaily = [], topical = [];
+  for (const s of activeOn(list, day)) {
+    if (s.route === 'topical') { topical.push(s.name); continue; }
+    if (!['daily', 'twice daily'].includes(s.how_often)) { notDaily.push({ name: s.name, how_often: s.how_often, ingredients: s.ingredients ?? [] }); continue; }
+    const ings = s.ingredients ?? [];
+    if (!ings.length) { pending.push({ name: s.name, why: 'no ingredient amounts recorded yet' }); continue; }
+    const n = Math.max(s.how_often === 'twice daily' ? 2 : 1, (s.timing ?? []).length);
+    for (const i of ings) {
+      if (i.amount === '' || i.amount == null) { pending.push({ name: s.name, why: `${R[nutrientKey(i.nutrient, R)]?.label ?? i.nutrient}: amount not recorded` }); continue; }
+      const key = nutrientKey(i.nutrient, R);
+      const t = sums.get(key) ?? { unit: i.unit, total: 0, from: [] };
+      if (t.unit !== i.unit) { pending.push({ name: s.name, why: `${R[key]?.label ?? i.nutrient}: given in ${unitText(i.unit)}, elsewhere in ${unitText(t.unit)}` }); continue; }
+      const amount = Number(i.amount) * n;
+      t.total = Math.round((t.total + amount) * 1e6) / 1e6;
+      t.from.push({ name: s.name, amount });
+      sums.set(key, t);
+    }
+  }
+  const ratio = (a, b) => (b ? Math.round((a / b) * 100) / 100 : null);
+  const nutrients = [...sums].map(([key, t]) => {
+    const r = R[key] ?? {};
+    const sameUnit = !r.unit || r.unit === t.unit;
+    return { key, label: r.label ?? key, total: t.total, unit: t.unit, from: t.from,
+      rni: sameUnit ? r.uk_rni ?? null : null, ul: sameUnit ? r.efsa_ul ?? null : null, rniSource: r.rni_source ?? '', ulSource: r.ul_source ?? '',
+      xRni: sameUnit ? ratio(t.total, r.uk_rni) : null, xUl: sameUnit ? ratio(t.total, r.efsa_ul) : null };
+  }).sort((a, b) => a.label.localeCompare(b.label, 'en-GB'));
+  return { referenceSet: refs.reference_set ?? '', nutrients, pending, notDaily, topical, complete: pending.length === 0 };
 }
 
 /** The last n days up to and including `day`, oldest first (YYYY-MM-DD). */

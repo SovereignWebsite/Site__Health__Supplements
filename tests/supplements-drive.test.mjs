@@ -220,3 +220,42 @@ test('stay signed in: a reload in the same tab takes the sign-in back without a 
   assert.equal(store.size, 0, 'sign out removes the kept sign-in');
   assert.equal(await make().resume(), null);
 });
+
+test('ingredients: added with the supplement, replaced on edit, removed with it', async () => {
+  const { g, drive } = await signedIn();
+  const a = await drive.addSupplement({ ...vitD, route: 'oral', timing: ['morning'] }, [{ nutrient: 'Vitamin D', amount: '25', unit: 'ug' }, { nutrient: 'Zinc', amount: '', unit: 'mg' }]);
+  let { rows, ingredients } = await drive.list();
+  assert.equal(rows[0].timing, 'morning');
+  assert.deepEqual(ingredients.map((i) => [i.supplement_row === a._row, i.nutrient, i.amount, i.unit]), [[true, 'Vitamin D', '25', 'ug'], [true, 'Zinc', '', 'mg']]);
+  await drive.updateSupplement(a._row, vitD, a.added_at, [{ nutrient: 'Vitamin D', amount: '50', unit: 'ug' }]);
+  ({ ingredients } = await drive.list());
+  assert.deepEqual(ingredients.map((i) => i.amount), ['50']);
+  await drive.updateSupplement(a._row, { ...vitD, dose: '2' }, a.added_at); // no ingredients given: kept
+  assert.equal((await drive.list()).ingredients.length, 1);
+  await assert.rejects(drive.addSupplement(vitD, [{ nutrient: 'Zinc', amount: 'lots', unit: 'mg' }]), { code: 'ingredients' });
+  await drive.removeSupplement(a._row);
+  assert.equal((await drive.list()).ingredients.length, 0);
+  assert.equal(tabOf(g, drive, 'ingredients').rows.length, 1);
+});
+
+test('a sheet from an earlier version gains the ingredients tab and the new columns, and keeps its rows readable', async () => {
+  const { g, drive, session } = await signedIn();
+  const s = drive.state();
+  const sheet = g.sheets.get(s.sheetId);
+  // Turn it into a v1 sheet: no ingredients tab, the supplements tab without form, route and timing, one row.
+  sheet.tabs = sheet.tabs.filter((t) => t.title !== 'ingredients');
+  const sup = sheet.tabs.find((t) => t.title === 'supplements');
+  sup.rows = [['_row', 'name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'added_at', 'updated_at'],
+    ['11111111-1111-4111-8111-111111111111', 'Example zinc', '', '', 'daily', '', '', '', '', '2026-12-13T00:00:00Z', '2026-12-13T00:00:00Z']];
+  const again = createSupplementsDrive(session, { sleep: async () => {} });
+  await again.setup();
+  assert.ok(sheet.tabs.some((t) => t.title === 'ingredients'));
+  assert.deepEqual(sup.rows[0].slice(-3), ['form', 'route', 'timing']);
+  const b = await again.addSupplement({ ...vitD, route: 'topical', timing: ['evening'] });
+  const { rows } = await again.list();
+  assert.equal(rows.find((r) => r.name === 'Example zinc').route, '');
+  const nb = rows.find((r) => r._row === b._row);
+  assert.equal(nb.route, 'topical');
+  assert.equal(nb.timing, 'evening');
+  assert.equal(nb.name, 'Example vitamin D');
+});

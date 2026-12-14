@@ -50,7 +50,7 @@
 <main id="main" class="app">
   <p class="eyebrow">Supplements</p>
   <h1>Your supplements <span class="demo-flag" data-demo hidden>Demo</span></h1>
-  <p class="lede" data-demo hidden>Fictional supplements in this page's memory only. Nothing is sent to Google; reloading clears it.</p>
+  <p class="lede" data-demo hidden>A real regimen its owner published on purpose, with its label photographs: the <a href="https://sgit.ai/demos/vaults/supplement-stack/index.html">Supplement Stack vault</a> on sgit.ai. It is held in this page's memory only; nothing is sent to Google, and reloading clears your changes. Amounts were read from the photos by a model: check them against the labels.</p>
   <p id="status" role="status" aria-live="polite"></p>
 
   <section id="signin" class="card" aria-labelledby="signin-title" data-google>
@@ -86,6 +86,25 @@
       <ul class="ticks" id="ticks"></ul>
     </section>
 
+    <section id="totals" class="card" aria-labelledby="totals-title">
+      <h2 id="totals-title">Daily totals</h2>
+      <p>Each nutrient added up across the supplements you take daily on <strong id="totals-day"></strong>, against <span id="totals-set"></span>. These are sums and comparisons, not advice: take them to a pharmacist or doctor.</p>
+      <div class="note warn" id="totals-incomplete" hidden>
+        <p><strong>Incomplete.</strong> Nothing is guessed: these amounts are not recorded yet, so the totals leave them out.</p>
+        <ul id="totals-pending"></ul>
+      </div>
+      <div class="table-wrap">
+        <table id="totals-table" hidden>
+          <caption class="sr">Total per nutrient per day, with the UK reference nutrient intake (RNI) and the EFSA tolerable upper intake level (UL)</caption>
+          <thead><tr><th scope="col">Nutrient</th><th scope="col">Per day</th><th scope="col">UK RNI</th><th scope="col">EFSA UL</th><th scope="col">× RNI</th><th scope="col">× UL</th><th scope="col">From</th></tr></thead>
+          <tbody id="totals-body"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="totals-empty">No amounts to add up yet. Add ingredients to a daily supplement.</p>
+      <p class="hint" id="totals-apart" hidden>Not in the daily totals: <span id="totals-apart-list"></span>. Topical products add nothing; as needed, weekly and other are shown per serving in their entries.</p>
+      <p class="hint">How it adds up: a supplement taken at two times of day counts twice; twice daily counts at least twice. Reference values are transcribed from public sources (hover a value for its source); check them before relying on them.</p>
+    </section>
+
     <section id="add" class="card" aria-labelledby="add-title">
       <h2 id="add-title">Add a supplement</h2>
       <form id="add-form" novalidate>
@@ -95,9 +114,18 @@
           <div class="field"><label for="a-dose">Dose (optional)</label><input type="text" id="a-dose" maxlength="100" autocomplete="off" aria-describedby="a-dose-hint"><p class="hint" id="a-dose-hint">For example 1 tablet, 2 capsules or 10 ml.</p></div>
           <div class="field"><label for="a-how_often">How often</label><select id="a-how_often" required></select></div>
           <div class="field"><label for="a-how_often_note">Details (optional)</label><input type="text" id="a-how_often_note" maxlength="200" autocomplete="off" aria-describedby="a-note-hint"><p class="hint" id="a-note-hint">For example with breakfast, or every other day.</p></div>
+          <div class="field"><label for="a-form">Form (optional)</label><input type="text" id="a-form" maxlength="100" autocomplete="off" aria-describedby="a-form-hint"><p class="hint" id="a-form-hint">For example tablet, capsule, powder or balm.</p></div>
+          <div class="field"><label for="a-route">Taken</label><select id="a-route"></select></div>
+          <fieldset class="field wide timing"><legend class="label">Times of day (optional)</legend><div id="a-timing" class="checks"></div></fieldset>
           <div class="field"><label for="a-start_date">Started (optional)</label><input type="date" id="a-start_date"></div>
           <div class="field"><label for="a-stop_date">Stopped (optional)</label><input type="date" id="a-stop_date"></div>
           <div class="field wide"><label for="a-notes">Notes (optional)</label><textarea id="a-notes" rows="3" maxlength="5000"></textarea></div>
+          <fieldset class="field wide ingredients"><legend class="label">Ingredients (optional)</legend>
+            <p class="hint">What one dose contains, as the label says. Leave an amount empty if the label does not show it: the totals then flag it rather than guess.</p>
+            <ul id="a-ingredients" class="ing-rows"></ul>
+            <button type="button" class="secondary" id="a-add-ingredient">Add an ingredient</button>
+            <datalist id="nutrient-names"></datalist>
+          </fieldset>
         </div>
         <div class="actions"><button type="submit" id="a-save">Save to my Drive</button><button type="button" class="secondary" id="a-cancel-edit" hidden>Cancel editing</button></div>
       </form>
