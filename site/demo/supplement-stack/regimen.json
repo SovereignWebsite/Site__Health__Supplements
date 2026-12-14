@@ -13,9 +13,7 @@
         "morning"
       ],
       "since": null,
-      "notes": "Taken for joint support (knee). Capsule carries fish oil 307 mg with total omega-3 184 mg (EPA 92 + DHA 61); glucosamine total 1830 mg = 330 mg (capsule) + 1500 mg (tablet), as glucosamine sulphate 2KCl. Timing assumed — confirm.",
       "label_image": "labels/jointcare-max-glucosamine.jpeg",
-      "extraction": "Extracted from the listing's ingredients panel; verify against the physical pack.",
       "ingredients": [
         {
           "nutrient": "epa",
@@ -58,7 +56,6 @@
           "unit": "mg"
         }
       ],
-      "purpose": "daily regimen",
       "folder": "supplements/jointcare-max/"
     },
     {
@@ -72,11 +69,8 @@
         "morning"
       ],
       "since": null,
-      "notes": "27-nutrient sports multivitamin with iron. THE BACK-OF-PACK PANEL IS NOT YET PHOTOGRAPHED — none of its 27 nutrient amounts are recorded, so every total on this page is currently an undercount. Capturing this label is the single highest-value next step. Timing assumed — confirm.",
       "label_image": "labels/wellman-sport.jpeg",
-      "extraction": "Front of pack only — ingredient amounts pending.",
       "ingredients": [],
-      "purpose": "daily regimen",
       "folder": "supplements/wellman-sport/"
     },
     {
@@ -90,9 +84,7 @@
         "morning"
       ],
       "since": null,
-      "notes": "Boswellia resin extract + long pepper. Pack says one tablet per day, in the morning. Amounts not legible in the uploaded image — needs the physical back label.",
       "label_image": "labels/boswellia.jpeg",
-      "extraction": "Amounts pending — back-of-pack panel not legible at this resolution.",
       "ingredients": [
         {
           "nutrient": "boswellia-resin-extract",
@@ -105,7 +97,6 @@
           "unit": "mg"
         }
       ],
-      "purpose": "daily regimen",
       "folder": "supplements/boswellia/"
     },
     {
@@ -119,9 +110,7 @@
         "morning"
       ],
       "since": null,
-      "notes": "UC-II undenatured type II collagen 40 mg, with vitamin C. Vitamin C amount not legible in the uploaded image — capture the back label. Timing assumed — confirm.",
       "label_image": "labels/uc2-type2-collagen.jpeg",
-      "extraction": "UC-II 40 mg read from front of pack; vitamin C amount pending.",
       "ingredients": [
         {
           "nutrient": "uc2-collagen",
@@ -134,7 +123,6 @@
           "unit": "mg"
         }
       ],
-      "purpose": "daily regimen",
       "folder": "supplements/uc2-collagen/"
     },
     {
@@ -148,9 +136,7 @@
         "flexible"
       ],
       "since": null,
-      "notes": "100% creatine monohydrate, unflavoured. Time of day varies (around training) — confirm the actual pattern.",
       "label_image": "labels/creatine-monohydrate.jpeg",
-      "extraction": "3 g per serving read from front of pack.",
       "ingredients": [
         {
           "nutrient": "creatine-monohydrate",
@@ -158,7 +144,6 @@
           "unit": "mg"
         }
       ],
-      "purpose": "daily regimen",
       "folder": "supplements/creatine/"
     },
     {
@@ -172,9 +157,7 @@
         "evening"
       ],
       "since": null,
-      "notes": "Chamomile, lavender, valerian, limeflower, tulsi. Herbal blend — no nutrient amounts apply, but it belongs on the pharmacist's page because valerian is pharmacologically active.",
       "label_image": "labels/pukka-night-time.jpeg",
-      "extraction": "Blend read from front of pack.",
       "ingredients": [
         {
           "nutrient": "chamomile",
@@ -192,7 +175,6 @@
           "unit": "mg"
         }
       ],
-      "purpose": "daily regimen",
       "folder": "supplements/pukka-night-time/"
     },
     {
@@ -206,9 +188,7 @@
         "as-needed"
       ],
       "since": null,
-      "notes": "Taken around exercise, not every day — excluded from the daily totals; per-serving amounts shown separately. Label groups '0.9 mg B vitamins' without itemising which.",
       "label_image": "labels/sis-hydro-electrolyte.jpeg",
-      "extraction": "Extracted from the listing's per-serving panel; verify against the tube.",
       "ingredients": [
         {
           "nutrient": "sodium",
@@ -236,7 +216,6 @@
           "unit": "mg"
         }
       ],
-      "purpose": "recovery",
       "folder": "supplements/sis-hydro/"
     },
     {
@@ -250,11 +229,8 @@
         "as-needed"
       ],
       "since": null,
-      "notes": "For skin and hair — topical use only; contributes nothing to nutrient totals.",
       "label_image": "labels/castor-oil.jpeg",
-      "extraction": "Front of pack.",
       "ingredients": [],
-      "purpose": "skin & hair",
       "folder": "supplements/castor-oil/"
     },
     {
@@ -268,11 +244,8 @@
         "as-needed"
       ],
       "since": null,
-      "notes": "Warming/cooling balm with capsicum and eucalyptus; 300 mg CBD per 50 ml jar (not per application). Topical — the FSA's daily-intake advice for CBD (10 mg/day, 2023) applies to ingested CBD only, but worth mentioning to the pharmacist alongside any other CBD use.",
       "label_image": "labels/cbd-muscle-balm-ultra.jpeg",
-      "extraction": "Front of pack.",
       "ingredients": [],
-      "purpose": "recovery",
       "folder": "supplements/cbd-muscle-balm/"
     },
     {
@@ -286,11 +259,8 @@
         "as-needed"
       ],
       "since": null,
-      "notes": "Epsom (magnesium sulphate) mineral salts with white willow, eucalyptus and arnica. Bath use — transdermal magnesium absorption is not established, so nothing is added to the magnesium total.",
       "label_image": "labels/epsom-bath-salts-recover.jpeg",
-      "extraction": "Front of pack.",
       "ingredients": [],
-      "purpose": "recovery",
       "folder": "supplements/epsom-bath-salts/"
     },
     {
@@ -303,11 +273,8 @@
       "timing": [
         "as-needed"
       ],
-      "purpose": "before sport",
       "since": null,
-      "notes": "Taken sometimes before a game — these days padel, previously football. 22 g carbohydrate per gel (maltodextrin), under 1 g sugar. Excluded from daily totals; per-serving shown.",
       "label_image": "labels/sis-go-isotonic-gel.jpeg",
-      "extraction": "Extracted from the listing panel; verify against the sachet.",
       "ingredients": [
         {
           "nutrient": "carbohydrate",
@@ -327,11 +294,8 @@
       "timing": [
         "as-needed"
       ],
-      "purpose": "to confirm",
       "since": null,
-      "notes": "Green tea + matcha blend. Frequency not yet confirmed — daily cup or occasional? Contains caffeine, worth naming to the pharmacist alongside timing.",
       "label_image": "labels/pukka-supreme-matcha-green.jpeg",
-      "extraction": "Blend read from front of pack.",
       "ingredients": [
         {
           "nutrient": "green-tea",
