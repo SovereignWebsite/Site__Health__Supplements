@@ -70,18 +70,27 @@ async function openApp() {
 async function resumeAtLoad() {
   if (busy) return;
   busy = true;
-  // While it runs, Sign in is disabled and the page says so, so a tap does not look dead (cl-1.google.dev gen 5, SUP-1).
+  // The sign-in card stays hidden until resume() settles, and shows only if nothing was taken back, so a person who
+  // is still signed in is never asked to sign in again (the defect cl-1.health.mykneescore found, cf371c5, relayed by
+  // cl-1.health.conductor gen 2 at 12:23Z). While it runs the page says so, and Sign in is disabled (SUP-1).
+  $('signin').hidden = true;
   $('signin-button').disabled = true;
   status('Signing you back in…');
+  let resumed = false;
   try {
     session ??= makeSession();
     const back = await session.resume();
     if (!back || !session.has('appdata') || !session.has('file')) { status(''); return; }
     await openApp();
-    status('Signed in again from this tab.', 'ok');
+    resumed = true;
+    status('Signed in again on this device.', 'ok');
   } catch (e) {
     status(explain(e), 'error');
-  } finally { busy = false; $('signin-button').disabled = false; }
+  } finally {
+    busy = false;
+    $('signin-button').disabled = false;
+    if (!resumed) $('signin').hidden = false;
+  }
 }
 
 // Safari counts a tap only until the first await, so grant() is the first thing awaited here; GIS loads at page load
@@ -431,7 +440,11 @@ function init() {
   $('refresh').addEventListener('click', () => refresh().then(() => status('Up to date.', 'ok'), (e) => status(explain(e), 'error')));
   document.documentElement.dataset.mode = demo ? 'demo' : 'google';
   for (const e of document.querySelectorAll('[data-demo]')) e.hidden = !demo;
+  // The sign-in card starts hidden in the page; it is shown here, except in the demo and while a kept sign-in is being
+  // taken back (resumeAtLoad shows it if nothing was).
   for (const e of document.querySelectorAll('[data-google]')) e.hidden = demo;
+  const resuming = !demo && config.clientId && config.signInOpen && config.staySignedIn === true;
+  if (resuming) $('signin').hidden = true;
   if (demo) { signIn(); return; }
   if (checkMode && config.clientId) {
     $('check').hidden = false;
