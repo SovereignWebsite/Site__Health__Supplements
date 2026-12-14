@@ -67,6 +67,9 @@ async function openApp() {
 
 // At page load, with sign-in open and staySignedIn on: take back the sign-in this tab kept before a reload, with no
 // pop-up and no click. resume() asks Google nothing when the tab kept nothing; it checks the account again otherwise.
+// How long the page waits for a kept sign-in before it offers Sign in anyway (cl-1.google.dev gen 6, review of d8ee28a,
+// SUP-2, as My Knee Score's MKS-1): a resume() that never settles must not leave the page with no way to sign in.
+const RESUME_LIMIT_MS = 8000;
 async function resumeAtLoad() {
   if (busy) return;
   busy = true;
@@ -76,20 +79,33 @@ async function resumeAtLoad() {
   $('signin').hidden = true;
   $('signin-button').disabled = true;
   status('Signing you back in…');
-  let resumed = false;
+  let resumed = false, handedOver = false, ownBusy = true; // ownBusy: this function set busy and must clear it
+  const showSignIn = () => { $('signin').hidden = false; $('signin-button').disabled = false; };
+  // After the limit, Sign in is offered and the page is no longer busy, so the person can sign in themselves; a late
+  // resume is still taken, unless their own sign-in is running or has finished.
+  const limit = setTimeout(() => {
+    handedOver = true;
+    ownBusy = false;
+    busy = false;
+    showSignIn();
+    status('Still checking for your sign-in on this device. You can sign in now instead.');
+  }, RESUME_LIMIT_MS);
   try {
     session ??= makeSession();
     const back = await session.resume();
-    if (!back || !session.has('appdata') || !session.has('file')) { status(''); return; }
+    if (!back || !session.has('appdata') || !session.has('file')) { if (!handedOver) status(''); return; }
+    if (handedOver && (busy || !$('app').hidden)) return; // the person's own sign-in is running or done
+    busy = true; ownBusy = true;
     await openApp();
     resumed = true;
     status('Signed in again on this device.', 'ok');
   } catch (e) {
-    status(explain(e), 'error');
+    if (ownBusy || !busy) status(explain(e), 'error'); // not over the person's own sign-in, if one is running
   } finally {
-    busy = false;
-    $('signin-button').disabled = false;
-    if (!resumed) $('signin').hidden = false;
+    clearTimeout(limit);
+    if (ownBusy) busy = false;
+    if (!resumed && $('app').hidden) showSignIn();
+    else if (resumed) $('signin-button').disabled = false;
   }
 }
 
