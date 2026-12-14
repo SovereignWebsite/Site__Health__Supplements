@@ -1,5 +1,5 @@
 // Every file copied from Site__Template__Health-Check matches the sha256 made from the template at the pinned
-// commit (MANIFEST.json). Copied from Site__Health__Metrics tests/vendor.test.mjs at 8e6f0ab; pin and g17 version moved.
+// commit (MANIFEST.json). Copied from Site__Health__Metrics tests/vendor.test.mjs at 8e6f0ab; pin moved; the CSS only (G17 now comes from the template's API v0.1: tests/api.test.mjs).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -25,12 +25,5 @@ for (const pin of pins) {
     const listed = new Set(['MANIFEST.json', ...manifest.files.map((f) => f.path)]);
     const walk = (d, p = '') => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n), `${p}${n}/`) : [`${p}${n}`]));
     assert.deepEqual(walk(dir).filter((x) => !listed.has(x)), []);
-  });
-  test(`${pin}: g17 files match g17's own manifest`, () => {
-    const g = JSON.parse(readFileSync(join(dir, 'vendor/g17/v0.9.0/manifest.json'), 'utf8'));
-    for (const f of g.files.filter((x) => !x.path.startsWith('notes/'))) {
-      const data = readFileSync(join(dir, 'vendor/g17/v0.9.0', f.path));
-      assert.equal(createHash('sha256').update(data).digest('hex'), f.sha256, f.path);
-    }
   });
 }

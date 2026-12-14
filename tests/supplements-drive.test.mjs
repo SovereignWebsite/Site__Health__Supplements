@@ -2,7 +2,7 @@
 // The structure follows Site__Health__Metrics tests/drive-files.test.mjs at 8e6f0ab. Fictional data only.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createSession } from '../site/vendor/health-check/75fd07e/vendor/g17/v0.9.0/index.mjs';
+import { createSession } from '../site/api/v0/v0.1/g17/v0.9.0/index.mjs';
 import { createFakeGoogle } from '../site/js/fake-google.mjs';
 import { createSupplementsDrive, CHUNK, STATE_FILE, TABS } from '../site/js/supplements-drive.mjs';
 import { join } from '../site/js/supplements.mjs';

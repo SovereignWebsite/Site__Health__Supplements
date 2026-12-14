@@ -4,7 +4,7 @@
 // supplements. Text from Drive is only ever set with textContent.
 // The sign-in flow (Safari handling, popup reasons, demo, not-yet-open) is copied from Site__Health__Metrics
 // site/js/records-page.mjs at 8e6f0ab, reviewed there by cl-1.google.dev gen 4.
-import { createSession, loadGis } from '../vendor/health-check/75fd07e/vendor/g17/v0.9.0/index.mjs';
+import { createSession, loadGis } from '../api/v0/v0.1/g17/v0.9.0/index.mjs';
 import { createSupplementsDrive, PHOTO_TYPES } from './supplements-drive.mjs';
 import { createFakeGoogle } from './fake-google.mjs';
 import { HOW_OFTEN, SupplementError, join, activeOn, takenOn, filter, timeline, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
