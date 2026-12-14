@@ -9,10 +9,10 @@
 //       sheet "Supplements"                   appProperties sp=sheet; tabs "supplements" and "log", column A "_row"
 //   App data (scope drive.appdata): supplements.json = { version, folderId, sheetId }
 //
-// Every request goes through the g17 session's fetch (vendor/health-check/8646e94), so the token is only ever sent
+// Every request goes through the g17 session's fetch (vendor/health-check/75fd07e), so the token is only ever sent
 // to www.googleapis.com and sheets.googleapis.com. Sheet values are always written RAW: never run as formulas.
 // No AI, no server of ours, nothing kept in browser storage.
-import { createAppData } from '../vendor/health-check/8646e94/vendor/g17/v0.8.0/index.mjs';
+import { createAppData } from '../vendor/health-check/75fd07e/vendor/g17/v0.9.0/index.mjs';
 import { supplement, isDay, clean, SupplementError } from './supplements.mjs';
 
 const DRIVE = 'https://www.googleapis.com/drive/v3/files';

@@ -23,10 +23,10 @@
 <meta name="twitter:description" content="What Supplements stores, where, and how to delete it: your data stays in your own Google Drive.">
 <meta name="twitter:image" content="https://supplements.health.sovereignweb.site/assets/share/card-1200x630.jpg">
 <link rel="canonical" href="https://supplements.health.sovereignweb.site/privacy/">
-<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/visit.css">
-<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/home.css">
-<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/landing.css">
-<link rel="stylesheet" href="../vendor/health-check/8646e94/assets/doc.css">
+<link rel="stylesheet" href="../vendor/health-check/75fd07e/assets/visit.css">
+<link rel="stylesheet" href="../vendor/health-check/75fd07e/assets/home.css">
+<link rel="stylesheet" href="../vendor/health-check/75fd07e/assets/landing.css">
+<link rel="stylesheet" href="../vendor/health-check/75fd07e/assets/doc.css">
 <link rel="stylesheet" href="../assets/supplements.css">
 <link rel="stylesheet" href="../assets/family.css">
 </head>
@@ -65,7 +65,12 @@
         <li>one small file in your Drive's hidden app data for this site, <code>supplements.json</code>, which holds only the identifiers of that folder and sheet, so the site finds them next time.</li>
       </ul>
       <p>Your photos and the sheet are not encrypted by this site: they are readable by you, by anyone who can sign in to your Google account, by any app or person you share them with, and by Google, under your agreement with Google.</p>
-      <p>GitHub Pages serves these static pages. The site has no database, no analytics, no advertising and no cookies, and keeps nothing in your browser's storage. The access token Google gives the page stays in page memory and is gone when you close or reload the tab. The demo keeps its fictional supplements in page memory only. The Your supplements page loads Google's sign-in script from Google, which works under Google's own terms.</p>
+      <p>GitHub Pages serves these static pages. The site has no database, no analytics, no advertising and no cookies. The demo keeps its fictional supplements in page memory only. The Your supplements page loads Google's sign-in script from Google, which works under Google's own terms.</p>
+
+      <h2 id="signed-in">Staying signed in in a tab</h2>
+      <p>So that reloading the page does not sign you out, the sign-in is kept, sealed, in that tab for up to an hour. Sealed means encrypted to a key that your browser made for this site and keeps in its own storage, where the key cannot be read out. The kept sign-in is held in that tab's session storage, never in a cookie, and goes when you close the tab or when Google's access ends, at most an hour after you signed in. A duplicated tab, or one your browser restores, can carry it within the same hour.</p>
+      <p><strong>Sign out</strong> removes it from the tab and withdraws the access at Google at once. If you close the tab without signing out, the access stays valid at Google until it expires, within the hour, though nothing in your browser keeps it any more. On a shared computer, sign out when you finish.</p>
+      <p>A script running in this site's page could use the kept sign-in, as it could use the sign-in while the page is open. The site keeps a strict content security policy: it runs only its own scripts and Google's sign-in script, and no inline script.</p>
 
       <h2 id="permissions">Google permissions</h2>
       <p>Sign-in asks once for <code>openid</code>, <code>email</code> and <code>profile</code> (who you are), <code>drive.file</code> (only the files this site creates, or that you open with it) and <code>drive.appdata</code> (the hidden app data for this site). The site cannot see the rest of your Drive.</p>

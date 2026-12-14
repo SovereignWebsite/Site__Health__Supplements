@@ -5,4 +5,8 @@
 export const config = Object.freeze({
   clientId: '374618197906-7l0qf7vt267ekdps87d18rh380somqfg.apps.googleusercontent.com',
   signInOpen: false,
+  // Keep the sign-in in this tab across a reload, sealed, for at most the token's hour (G17 v0.9.0 persist 'tab').
+  // Dinis, 14 Dec 2026 ~00:35Z, in cl-1.health.conductor's session (its decisions.md, f768ac6): "yes, keep sign-in
+  // across reloads on all sites".
+  staySignedIn: true,
 });

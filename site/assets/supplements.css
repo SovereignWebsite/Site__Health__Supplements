@@ -1,4 +1,4 @@
-/* Supplements: this site's own layer on top of the health-check template's CSS (vendor/health-check/8646e94,
+/* Supplements: this site's own layer on top of the health-check template's CSS (vendor/health-check/75fd07e,
    copied unchanged). Only what the template has no class for. The first rules follow Site__Health__Metrics
    assets/metrics.css at 8e6f0ab, so the health sites look alike. */
 .mast .brand svg { color:var(--sea) }

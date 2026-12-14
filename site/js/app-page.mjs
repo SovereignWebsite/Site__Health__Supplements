@@ -4,7 +4,7 @@
 // supplements. Text from Drive is only ever set with textContent.
 // The sign-in flow (Safari handling, popup reasons, demo, not-yet-open) is copied from Site__Health__Metrics
 // site/js/records-page.mjs at 8e6f0ab, reviewed there by cl-1.google.dev gen 4.
-import { createSession, loadGis } from '../vendor/health-check/8646e94/vendor/g17/v0.8.0/index.mjs';
+import { createSession, loadGis } from '../vendor/health-check/75fd07e/vendor/g17/v0.9.0/index.mjs';
 import { createSupplementsDrive, PHOTO_TYPES } from './supplements-drive.mjs';
 import { createFakeGoogle } from './fake-google.mjs';
 import { HOW_OFTEN, SupplementError, join, activeOn, takenOn, filter, timeline, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
@@ -42,7 +42,38 @@ function makeSession() {
     g = createFakeGoogle();
     return createSession({ clientId: 'demo', account: 'verified', env: { gis: g.gis, fetch: g.fetch } });
   }
-  return createSession({ clientId: config.clientId, account: 'verified' });
+  // Stay signed in across a reload in this tab (Dinis, 14 Dec 2026 ~00:35Z, cl-1.health.conductor decisions.md f768ac6;
+  // G17 v0.9.0 persist 'tab'): the token is kept sealed in this tab's storage for at most its hour; Sign out removes it.
+  return createSession({ clientId: config.clientId, account: 'verified', ...(config.staySignedIn === true ? { persist: 'tab' } : {}) });
+}
+
+// After sign-in or a resume: find or make the folder and sheet, then show the person's supplements.
+async function openApp() {
+  drive = createSupplementsDrive(session);
+  status('Finding your Supplements folder in Drive…');
+  await drive.setup();
+  if (demo && !data.supplements.length) await seedDemo();
+  $('signin').hidden = true; $('app').hidden = false;
+  $('who-email').textContent = session.email();
+  await refresh();
+  status('');
+}
+
+// At page load, with sign-in open and staySignedIn on: take back the sign-in this tab kept before a reload, with no
+// pop-up and no click. resume() asks Google nothing when the tab kept nothing; it checks the account again otherwise.
+async function resumeAtLoad() {
+  if (busy) return;
+  busy = true;
+  try {
+    session ??= makeSession();
+    const back = await session.resume();
+    if (!back) return;
+    if (!session.has('appdata') || !session.has('file')) return;
+    await openApp();
+    status('Signed in again from this tab.', 'ok');
+  } catch (e) {
+    status(explain(e), 'error');
+  } finally { busy = false; }
 }
 
 // Safari counts a tap only until the first await, so grant() is the first thing awaited here; GIS loads at page load
@@ -56,14 +87,7 @@ async function signIn() {
   try {
     session ??= makeSession();
     await session.grant(['appdata', 'file']);
-    drive = createSupplementsDrive(session);
-    status('Finding your Supplements folder in Drive…');
-    await drive.setup();
-    if (demo && !data.supplements.length) await seedDemo();
-    $('signin').hidden = true; $('app').hidden = false;
-    $('who-email').textContent = session.email();
-    await refresh();
-    status('');
+    await openApp();
   } catch (e) {
     if (popupProblem(e)) {
       status('Sign-in did not finish. Choose Continue with Google to try again.', 'error');
@@ -344,5 +368,6 @@ function init() {
   }
   $('signin-button').addEventListener('click', signIn);
   $('retry').addEventListener('click', signIn);
+  if (config.staySignedIn === true) resumeAtLoad();
 }
 init();
