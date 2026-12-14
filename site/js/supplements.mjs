@@ -18,6 +18,8 @@ export class SupplementError extends Error {
   constructor(message, { code = 'supplement', status } = {}) { super(message); this.name = 'SupplementError'; this.code = code; if (status !== undefined) this.status = status; }
 }
 
+// House style for text copied from elsewhere (the demo's vault, the reference file): no em dashes on the page.
+export const plain = (v) => String(v ?? '').replace(/\s*\u2014\s*/g, ', ').replace(/\u2013/g, '-');
 export const clean = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').slice(0, max);
 export const isDay = (d) => DAY.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d;
 
@@ -201,7 +203,7 @@ export function totals(list, refs = { nutrients: {} }, day = new Date().toISOStr
   const nutrients = [...sums].map(([key, t]) => {
     const r = R[key] ?? {};
     const sameUnit = !r.unit || r.unit === t.unit;
-    return { key, label: r.label ?? key, total: t.total, unit: t.unit, from: t.from,
+    return { key, label: r.label ?? key, total: t.total, unit: t.unit, from: t.from, unitDiffers: !sameUnit,
       rni: sameUnit ? r.uk_rni ?? null : null, ul: sameUnit ? r.efsa_ul ?? null : null, rniSource: r.rni_source ?? '', ulSource: r.ul_source ?? '',
       xRni: sameUnit ? ratio(t.total, r.uk_rni) : null, xUl: sameUnit ? ratio(t.total, r.efsa_ul) : null };
   }).sort((a, b) => a.label.localeCompare(b.label, 'en-GB'));

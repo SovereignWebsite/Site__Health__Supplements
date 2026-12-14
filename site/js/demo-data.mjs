@@ -3,7 +3,7 @@
 // for each product. Dinis, 14 Dec 2026, in this site's keeper's session: make it the demo (Site__Agent__Conductor
 // site/factory/dinis-cruz/cl-1/health.supplements/decisions.md). The vault's regimen.json and label photos are copied
 // unchanged into site/demo/supplement-stack/; this module only maps its fields onto this site's. Pure: no requests.
-import { TIMINGS, nutrientKey } from './supplements.mjs';
+import { TIMINGS, nutrientKey, plain } from './supplements.mjs';
 
 const OFTEN = { daily: 'daily', 'twice-daily': 'twice daily', weekly: 'weekly', 'as-needed': 'as needed' };
 
@@ -14,11 +14,11 @@ export function fromVault(regimen, refs = { nutrients: {} }) {
     const how = OFTEN[p.frequency] ?? 'other';
     return {
       supplement: {
-        name: p.name ?? '', brand: '', dose: p.dose ?? '', form: p.form ?? '', route: p.route === 'topical' ? 'topical' : 'oral',
+        name: plain(p.name), brand: '', dose: plain(p.dose), form: plain(p.form), route: p.route === 'topical' ? 'topical' : 'oral',
         how_often: how, how_often_note: how === 'other' ? String(p.frequency ?? '') : '',
         timing: (p.timing ?? []).filter((t) => TIMINGS.includes(t)),
         start_date: p.since ?? '', stop_date: '',
-        notes: [p.notes, p.extraction, p.purpose && `Group: ${p.purpose}.`].filter(Boolean).join('\n\n'),
+        notes: [p.notes, p.extraction, p.purpose && `Group: ${p.purpose}.`].filter(Boolean).map(plain).join('\n\n'),
       },
       ingredients: (p.ingredients ?? []).map((i) => ({
         nutrient: R[nutrientKey(i.nutrient, R)]?.label ?? i.nutrient,

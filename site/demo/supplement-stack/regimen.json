@@ -1,7 +1,5 @@
 {
   "sample": false,
-  "banner": "First batch of the real regimen (16 Aug 2026), from the H&B app purchase list — more items at home still to log. Amounts were extracted by a model from the uploaded listing screenshots and each value is traceable to its image in labels/; verify against the physical labels. Wellman Sport's 27-nutrient panel is not yet captured, so the totals are currently INCOMPLETE. Three usage groups are recorded: daily regimen, recovery (after a game / hot bath / on the knee), and before sport.",
-  "owner_context": "UK-based adult male. Reference comparisons use UK RNIs and EFSA tolerable upper intake levels — never US Daily Values.",
   "updated": "2026-08-16",
   "products": [
     {
@@ -348,15 +346,5 @@
       ],
       "folder": "supplements/pukka-matcha-green/"
     }
-  ],
-  "questions": [
-    "Is the overall balance right for me?",
-    "Am I missing anything I should be taking?",
-    "Am I over or under on any nutrient — once the Wellman Sport panel is captured, are the totals sensible?",
-    "Three products target the knee (glucosamine+chondroitin, boswellia, UC-II collagen) — is that a sensible combination or redundant?",
-    "The as-needed group (electrolytes, energy gels, CBD balm, Epsom baths) sits outside the daily totals — anything there you would want to know about?",
-    "Are the timings and the intervals between products sensible?",
-    "Should any of this stop, or change dose?",
-    "Do any of these interact with my other medication?"
   ]
 }

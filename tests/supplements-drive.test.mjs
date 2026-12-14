@@ -280,3 +280,22 @@ test('an edit never writes a column a person added, so its cells (a formula too)
   const put = g.log.filter((l) => l.path.endsWith('/values:batchUpdate'));
   assert.ok(put.length >= 1);
 });
+
+test('an ingredient edit adds the new rows before the old go: a failed add leaves the old rows (SV-1)', async () => {
+  const g = createFakeGoogle();
+  let failAppend = false;
+  const fetch = async (url, init = {}) => {
+    if (failAppend && String(url).includes(encodeURIComponent('ingredients!A1')) && String(url).includes(':append')) return new Response(JSON.stringify({ error: { message: 'fake failure' } }), { status: 500 });
+    return g.fetch(url, init);
+  };
+  const session = createSession({ clientId: 'test-client', account: 'verified', hosts: ['www.googleapis.com', 'sheets.googleapis.com'], env: { gis: g.gis, fetch } });
+  await session.grant(['appdata', 'file']);
+  const drive = createSupplementsDrive(session, { sleep: async () => {} });
+  await drive.setup();
+  const a = await drive.addSupplement(vitD, [{ nutrient: 'Vitamin D', amount: '25', unit: 'ug' }]);
+  failAppend = true;
+  await assert.rejects(drive.updateSupplement(a._row, vitD, a.added_at, [{ nutrient: 'Vitamin D', amount: '50', unit: 'ug' }]));
+  failAppend = false;
+  const { ingredients } = await drive.list();
+  assert.deepEqual(ingredients.map((i) => i.amount), ['25'], 'the old ingredient row is still there');
+});

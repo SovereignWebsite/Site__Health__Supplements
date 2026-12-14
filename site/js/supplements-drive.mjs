@@ -324,9 +324,11 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
     const t = now().toISOString();
     await update('supplements', rowId, { ...s, added_at: clean(addedAt, 40), updated_at: t });
     if (ings) {
-      const old = (await readTab('ingredients')).filter((i) => i.supplement_row === rowId);
-      await removeRows('ingredients', old.map((i) => i._row));
+      // The new rows first, then the old ones go, by the ids read before: a failure part-way leaves the old and new
+      // rows both, never none (cl-1.google.dev gen 5, vault-demo 35d5348, SV-1).
+      const old = (await readTab('ingredients')).filter((i) => i.supplement_row === rowId).map((i) => i._row);
       if (ings.length) await append('ingredients', ings.map((i) => ({ ...i, supplement_row: rowId, added_at: t })));
+      await removeRows('ingredients', old);
     }
   }
 
