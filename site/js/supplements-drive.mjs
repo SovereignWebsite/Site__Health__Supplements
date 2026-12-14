@@ -139,9 +139,9 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
     if (head[0] !== '_row') throw new SupplementError(`The "${tab}" tab is not one this site made (no _row column).`, { code: 'sheet' });
     return body.filter((r) => r[0]).map((r) => Object.fromEntries(head.map((h, i) => [h, String(r[i] ?? '')])));
   }
-  // A row in its tab's own heading order (heads, from setup); a column this version does not know keeps its cell empty
-  // on append and is kept as read on update (keep).
-  const rowValues = (tab, rowId, obj, keep = {}) => (heads[tab] ?? ['_row', ...TABS[tab]]).map((c) => (c === '_row' ? rowId : String(obj[c] ?? keep[c] ?? '')));
+  // A row in its tab's own heading order (heads, from setup); a column this version does not know is left empty on
+  // append and never written on update.
+  const rowValues = (tab, rowId, obj) => (heads[tab] ?? ['_row', ...TABS[tab]]).map((c) => (c === '_row' ? rowId : String(obj[c] ?? '')));
   async function append(tab, objs) {
     const { sheetId } = need();
     const rows = objs.map((o) => ({ _row: globalThis.crypto.randomUUID(), ...o }));
@@ -170,17 +170,21 @@ export function createSupplementsDrive(session, { now = () => new Date(), sleep 
       const before = await columnA(sheetId, tab);
       const index = before.indexOf(rowId);
       if (index < 1) throw new SupplementError('That entry is no longer in your sheet. Refresh the list.', { code: 'gone' });
+      // Only this site's own columns are written, as runs of adjacent cells in one RAW values:batchUpdate; a column a
+      // person or a later version added is never written, so its cells (formulas included) stay exactly as they are
+      // (cl-1.security.semgrep, SUP-2).
       const h = heads[tab] ?? ['_row', ...TABS[tab]];
-      const range = `${tab}!A${index + 1}:${col(h.length)}${index + 1}`;
       const known = new Set(['_row', ...TABS[tab]]);
-      let keep = {};
-      if (h.some((c) => !known.has(c))) { // columns a person or a later version added: keep their cells as they are
-        const cur = ((await (await ok(await f(`${values(sheetId, range)}?valueRenderOption=UNFORMATTED_VALUE`), 'read the row')).json()).values?.[0] ?? []);
-        keep = Object.fromEntries(h.map((c, i) => [c, known.has(c) ? '' : String(cur[i] ?? '')]));
+      const cells = rowValues(tab, rowId, obj);
+      const data = [];
+      for (let i = 0; i < h.length; i++) {
+        if (!known.has(h[i])) continue;
+        let j = i;
+        while (j + 1 < h.length && known.has(h[j + 1])) j++;
+        data.push({ range: `${tab}!${col(i + 1)}${index + 1}:${col(j + 1)}${index + 1}`, majorDimension: 'ROWS', values: [cells.slice(i, j + 1)] });
+        i = j;
       }
-      await ok(await f(`${values(sheetId, range)}?valueInputOption=RAW`, { method: 'PUT', headers: json, body: JSON.stringify({ range, majorDimension: 'ROWS', values: [rowValues(tab, rowId, obj, keep)] }) }), 'save the change');
-      // Column A must be exactly as read and hold this id once: a delete above the row between the read and the
-      // PUT would make the PUT land on the next row and write this id there (cl-1.google.dev gen 4, v1 c5cafc9, M1).
+      await ok(await f(`${SHEETS}/${encodeURIComponent(sheetId)}/values:batchUpdate`, { method: 'POST', headers: json, body: JSON.stringify({ valueInputOption: 'RAW', data }) }), 'save the change');
       const after = await columnA(sheetId, tab);
       if (after.length !== before.length || after.some((v, i) => v !== before[i]) || after.filter((v) => v === rowId).length !== 1) throw changed();
       return true;

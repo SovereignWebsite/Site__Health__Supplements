@@ -1,6 +1,6 @@
 // fake-google.mjs: an in-memory twin of the Google calls this site makes, for the demo and the tests.
 // Copied from Site__Health__Metrics site/js/fake-google.mjs at 8e6f0ab and adapted here: Sheets now has several
-// named tabs, values update (PUT), several row deletes in one batchUpdate, and addSheet.
+// named tabs, values update (PUT), several row deletes in one batchUpdate, addSheet, and values:batchUpdate (RAW).
 // Google Identity Services (token model), userinfo, Drive files (list, get, create, update, resumable upload,
 // app data) and Sheets (create, values append, get and update, batchUpdate deleteDimension). Nothing leaves the
 // page and nothing is stored in the browser: reloading clears it. Fictional data only.
@@ -122,6 +122,21 @@ export function createFakeGoogle({ email = 'demo.person@example.org', failChunks
         const d = r.deleteDimension?.range;
         const tab = d && s.tabs.find((t) => t.sheetId === d.sheetId);
         if (tab && d.dimension === 'ROWS') tab.rows.splice(d.startIndex, d.endIndex - d.startIndex);
+      }
+      return reply(200, {});
+    }
+    if (rest === '/values:batchUpdate' && method === 'POST') {
+      const body = JSON.parse(init.body);
+      if (body.valueInputOption !== 'RAW') return reply(400, { error: { message: 'fake: RAW only' } });
+      for (const d of body.data) {
+        const [name, range] = d.range.split('!');
+        const tab = s.tabs.find((x) => x.title === name);
+        const [, c1, r1, c2, r2] = range.match(/^([A-Z])(\d+):([A-Z])(\d+)$/) || [];
+        if (!tab || !c1 || r1 !== r2) return reply(400, { error: { message: `fake: one row range only: ${d.range}` } });
+        const row = (tab.rows[Number(r1) - 1] ??= []);
+        const a = c1.charCodeAt(0) - 65;
+        d.values[0].forEach((v, k) => { row[a + k] = String(v); });
+        for (let k = 0; k < row.length; k++) row[k] ??= '';
       }
       return reply(200, {});
     }

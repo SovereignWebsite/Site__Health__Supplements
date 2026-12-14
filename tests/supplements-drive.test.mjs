@@ -57,7 +57,7 @@ test('add, edit and list a supplement; text that looks like a formula stays text
   assert.equal(rows[0].stop_date, '2026-12-01');
   assert.equal(rows[0].added_at, row.added_at);
   assert.equal(rows[0].notes, '');
-  const put = g.log.find((l) => l.method === 'PUT' && l.host === 'sheets.googleapis.com');
+  const put = g.log.find((l) => l.method === 'POST' && l.host === 'sheets.googleapis.com' && l.path.endsWith('/values:batchUpdate'));
   assert.ok(put, 'the edit is a values update');
   await assert.rejects(drive.updateSupplement(row._row, { name: '', how_often: 'daily' }), { code: 'name' });
 });
@@ -175,7 +175,7 @@ test('an edit is refused, not misplaced, when another device deletes a row above
   const g = createFakeGoogle();
   let race = null;
   const fetch = async (url, init = {}) => {
-    if (race && (init.method || 'GET') === 'PUT' && String(url).includes('sheets.googleapis.com')) { race(); race = null; }
+    if (race && (init.method || 'GET') === 'POST' && String(url).includes('/values:batchUpdate')) { race(); race = null; }
     return g.fetch(url, init);
   };
   const session = createSession({ clientId: 'test-client', account: 'verified', hosts: ['www.googleapis.com', 'sheets.googleapis.com'], env: { gis: g.gis, fetch } });
@@ -258,4 +258,25 @@ test('a sheet from an earlier version gains the ingredients tab and the new colu
   assert.equal(nb.route, 'topical');
   assert.equal(nb.timing, 'evening');
   assert.equal(nb.name, 'Example vitamin D');
+});
+
+test('an edit never writes a column a person added, so its cells (a formula too) stay as they are (SUP-2)', async () => {
+  const { g, drive, session } = await signedIn();
+  const a = await drive.addSupplement(vitD);
+  const sup = tabOf(g, drive, 'supplements');
+  // The person inserts their own column after "dose" and puts a formula in it.
+  const at = sup.rows[0].indexOf('dose') + 1;
+  for (const r of sup.rows) r.splice(at, 0, '');
+  sup.rows[0][at] = 'my_cost';
+  sup.rows[1][at] = '=3*4';
+  const again = createSupplementsDrive(session, { sleep: async () => {} });
+  await again.setup();
+  await again.updateSupplement(a._row, { ...vitD, dose: '2 tablets' }, a.added_at);
+  assert.equal(sup.rows[1][at], '=3*4');
+  const { rows } = await again.list();
+  assert.equal(rows[0].dose, '2 tablets');
+  assert.equal(rows[0].my_cost, '=3*4');
+  assert.equal(rows[0].name, 'Example vitamin D');
+  const put = g.log.filter((l) => l.path.endsWith('/values:batchUpdate'));
+  assert.ok(put.length >= 1);
 });
