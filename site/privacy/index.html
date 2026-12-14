@@ -69,7 +69,7 @@
 
       <h2 id="signed-in">Staying signed in in a tab</h2>
       <p>So that reloading the page does not sign you out, the sign-in is kept, sealed, in that tab for up to an hour. Sealed means encrypted to a key that your browser made for this site and keeps in its own storage, where the key cannot be read out. The kept sign-in is held in that tab's session storage, never in a cookie, and goes when you close the tab or when Google's access ends, at most an hour after you signed in. A duplicated tab, or one your browser restores, can carry it within the same hour.</p>
-      <p><strong>Sign out</strong> removes it from the tab and withdraws the access at Google at once. If you close the tab without signing out, the access stays valid at Google until it expires, within the hour, though nothing in your browser keeps it any more. On a shared computer, sign out when you finish.</p>
+      <p><strong>Sign out</strong> removes it from the tab and withdraws the access at Google at once. If you close the tab without signing out, the access stays valid at Google until it expires, within the hour, though nothing in your browser keeps it any more, unless the browser restores the tab. On a shared computer, sign out when you finish.</p>
       <p>A script running in this site's page could use the kept sign-in, as it could use the sign-in while the page is open. The site keeps a strict content security policy: it runs only its own scripts and Google's sign-in script, and no inline script.</p>
 
       <h2 id="permissions">Google permissions</h2>

@@ -64,16 +64,18 @@ async function openApp() {
 async function resumeAtLoad() {
   if (busy) return;
   busy = true;
+  // While it runs, Sign in is disabled and the page says so, so a tap does not look dead (cl-1.google.dev gen 5, SUP-1).
+  $('signin-button').disabled = true;
+  status('Signing you back in…');
   try {
     session ??= makeSession();
     const back = await session.resume();
-    if (!back) return;
-    if (!session.has('appdata') || !session.has('file')) return;
+    if (!back || !session.has('appdata') || !session.has('file')) { status(''); return; }
     await openApp();
     status('Signed in again from this tab.', 'ok');
   } catch (e) {
     status(explain(e), 'error');
-  } finally { busy = false; }
+  } finally { busy = false; $('signin-button').disabled = false; }
 }
 
 // Safari counts a tap only until the first await, so grant() is the first thing awaited here; GIS loads at page load
