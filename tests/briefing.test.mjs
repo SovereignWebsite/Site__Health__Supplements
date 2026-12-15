@@ -29,3 +29,9 @@ test('an empty record still makes a briefing that says none', () => {
   assert.match(text, /What I take \(0\)/);
   assert.match(text, /- none/);
 });
+
+test('without reference values the briefing says not compared, never none (SUP-7)', () => {
+  const text = briefingText(briefing([], { nutrients: {} }, { products: [] }, '2026-12-15'));
+  assert.match(text, /- not compared: reference values not loaded/);
+  assert.ok(!/upper intake level[^\n]*\n- none/.test(text));
+});

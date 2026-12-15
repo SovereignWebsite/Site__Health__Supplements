@@ -42,7 +42,9 @@ export function briefingText(b) {
   lines.push(`What I take (${b.taking.length}):`);
   for (const s of b.taking) lines.push(`- ${[s.name, s.dose, s.often, s.form, s.route === 'topical' ? 'topical' : '', s.since && `since ${s.since}`].filter(Boolean).join('; ')}`);
   lines.push('', `Daily totals at or above the EFSA tolerable upper intake level (${b.referenceSet || 'reference values not loaded'}):`);
-  if (!b.atOrOverUl.length) lines.push('- none');
+  // SUP-7: without reference values nothing was compared; never say "none" then.
+  if (!b.referenceSet) lines.push('- not compared: reference values not loaded');
+  else if (!b.atOrOverUl.length) lines.push('- none');
   for (const n of b.atOrOverUl) lines.push(`- ${n.label}: ${num(n.total)} ${u(n.unit)} a day, ${n.xUl}× the UL of ${num(n.ul)} ${u(n.unit)} (from ${n.from.join(', ')})`);
   lines.push('', 'Not known yet:');
   for (const g of b.gaps) lines.push(`- ${g}`);

@@ -451,7 +451,11 @@ function init() {
   $('a-route').replaceChildren(...ROUTES.map((t) => el('option', { value: t, text: t[0].toUpperCase() + t.slice(1) })));
   $('a-route').value = 'oral';
   $('a-timing').replaceChildren(...TIMINGS.map((t) => el('label', { class: 'check' }, el('input', { type: 'checkbox', id: `a-timing-${t}`, value: t }), ` ${t[0].toUpperCase() + t.slice(1)}`)));
-  $('briefing-copy').addEventListener('click', () => navigator.clipboard.writeText($('briefing-text').textContent).then(() => { $('briefing-copied').textContent = 'Copied.'; }, () => { $('briefing-copied').textContent = 'Could not copy: select the text and copy it yourself.'; }));
+  // SUP-6: no clipboard (an insecure context or an older browser) gives the same message as a refused copy.
+  $('briefing-copy').addEventListener('click', () => {
+    const failed = () => { $('briefing-copied').textContent = 'Could not copy: select the text and copy it yourself.'; };
+    try { navigator.clipboard.writeText($('briefing-text').textContent).then(() => { $('briefing-copied').textContent = 'Copied.'; }, failed); } catch { failed(); }
+  });
   $('a-add-ingredient').addEventListener('click', () => { const li = ingredientRow(); $('a-ingredients').append(li); li.querySelector('input').focus(); });
   const fillProducts = () => { const v = $('a-product_id').value; $('a-product_id').replaceChildren(el('option', { value: '', text: 'Not linked' }), ...(catalogue.products ?? []).map((p) => el('option', { value: p.id, text: p.name }))); $('a-product_id').value = v; };
   fillProducts();
