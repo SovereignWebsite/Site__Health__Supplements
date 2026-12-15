@@ -29,9 +29,11 @@ export function supplement(input = {}) {
     name: clean(input.name, 200).trim(), brand: clean(input.brand, 200).trim(), dose: clean(input.dose, 100).trim(),
     how_often: clean(input.how_often, 40), how_often_note: clean(input.how_often_note, 200).trim(),
     start_date: clean(input.start_date, 10), stop_date: clean(input.stop_date, 10), notes: clean(input.notes, 5000),
-    form: clean(input.form, 100).trim(), route: clean(input.route || 'oral', 20),
+    form: clean(input.form, 100).trim(), route: clean(input.route || 'oral', 20), product_id: clean(input.product_id, 80).trim(),
     timing: [...new Set((Array.isArray(input.timing) ? input.timing : String(input.timing ?? '').split(',')).map((t) => clean(t, 20).trim()).filter(Boolean))],
   };
+  // The catalogue product this supplement is (design-v2 increment 2): a catalogue id or empty, never free text in a link.
+  if (s.product_id && !/^[a-z0-9][a-z0-9-]*$/.test(s.product_id)) throw new SupplementError('Choose the product from the catalogue list, or leave it empty.', { code: 'product_id' });
   if (!ROUTES.includes(s.route)) throw new SupplementError('Choose oral or topical.', { code: 'route' });
   if (s.timing.some((t) => !TIMINGS.includes(t))) throw new SupplementError('Choose the times of day from the list.', { code: 'timing' });
   s.timing = TIMINGS.filter((t) => s.timing.includes(t)).join(',');
@@ -108,7 +110,9 @@ export function join(rows = [], log = [], photos = [], today = new Date().toISOS
     return {
       id: r._row, name: r.name, brand: r.brand, dose: r.dose, how_often: r.how_often, how_often_note: r.how_often_note,
       start_date: r.start_date, stop_date: r.stop_date, notes: r.notes, addedAt: r.added_at, updatedAt: r.updated_at,
-      form: r.form || '', route: ROUTES.includes(r.route) ? r.route : 'oral', timing: String(r.timing || '').split(',').filter((t) => TIMINGS.includes(t)),
+      form: r.form || '', route: ROUTES.includes(r.route) ? r.route : 'oral',
+      product_id: /^[a-z0-9][a-z0-9-]*$/.test(String(r.product_id || '')) ? r.product_id : '', // a hand-edited cell never reaches a link
+      timing: String(r.timing || '').split(',').filter((t) => TIMINGS.includes(t)),
       ingredients: ings.get(r._row) ?? [],
       photos: (byRow.get(r._row) ?? []).sort((a, b) => String(a.createdTime).localeCompare(String(b.createdTime))),
       days: d, daysCount: d.size, lastTaken: [...d].sort().pop() || '',

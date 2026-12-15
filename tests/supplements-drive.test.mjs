@@ -251,7 +251,7 @@ test('a sheet from an earlier version gains the ingredients tab and the new colu
   const again = createSupplementsDrive(session, { sleep: async () => {} });
   await again.setup();
   assert.ok(sheet.tabs.some((t) => t.title === 'ingredients'));
-  assert.deepEqual(sup.rows[0].slice(-3), ['form', 'route', 'timing']);
+  assert.deepEqual(sup.rows[0].slice(-4), ['form', 'route', 'timing', 'product_id']);
   const b = await again.addSupplement({ ...vitD, route: 'topical', timing: ['evening'] });
   const { rows } = await again.list();
   assert.equal(rows.find((r) => r.name === 'Example zinc').route, '');

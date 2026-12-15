@@ -24,7 +24,7 @@ export const FOLDER_NAME = 'Supplements';
 export const SHEET_TITLE = 'Supplements';
 export const FOLDER_MIME = 'application/vnd.google-apps.folder';
 export const TABS = Object.freeze({
-  supplements: Object.freeze(['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'added_at', 'updated_at', 'form', 'route', 'timing']),
+  supplements: Object.freeze(['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'added_at', 'updated_at', 'form', 'route', 'timing', 'product_id']),
   log: Object.freeze(['date', 'supplement_row', 'added_at']),
   ingredients: Object.freeze(['supplement_row', 'nutrient', 'amount', 'unit', 'added_at']),
 });

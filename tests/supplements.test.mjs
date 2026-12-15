@@ -83,3 +83,10 @@ test('plain() takes em dashes out of copied text', async () => {
   assert.equal(plain('Timing assumed \u2014 confirm.'), 'Timing assumed, confirm.');
   assert.equal(plain('UK RNI (adult men 19\u201364)'), 'UK RNI (adult men 19-64)');
 });
+
+test('a supplement can link to a catalogue product by id, and nothing else goes in the link', async () => {
+  const { supplement } = await import('../site/js/supplements.mjs');
+  assert.equal(supplement({ name: 'Boswellia', how_often: 'daily', product_id: 'boswellia' }).product_id, 'boswellia');
+  assert.equal(supplement({ name: 'Own mix', how_often: 'daily' }).product_id, '');
+  assert.throws(() => supplement({ name: 'X', how_often: 'daily', product_id: '../../evil"' }), (e) => e.code === 'product_id');
+});

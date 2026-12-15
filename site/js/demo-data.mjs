@@ -15,6 +15,7 @@ export function fromVault(regimen, refs = { nutrients: {} }) {
     return {
       supplement: {
         name: plain(p.name), brand: '', dose: plain(p.dose), form: plain(p.form), route: p.route === 'topical' ? 'topical' : 'oral',
+        product_id: String(p.id ?? '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), // the catalogue id (tools/catalogue.mjs slug)
         how_often: how, how_often_note: how === 'other' ? String(p.frequency ?? '') : '',
         timing: (p.timing ?? []).filter((t) => TIMINGS.includes(t)),
         start_date: p.since ?? '', stop_date: '',

@@ -16,7 +16,10 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const demo = params.get('demo') === '1';
 const checkMode = !demo && params.get('check') === '1';
-const FIELDS = ['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'form', 'route'];
+const FIELDS = ['name', 'brand', 'dose', 'how_often', 'how_often_note', 'start_date', 'stop_date', 'notes', 'form', 'route', 'product_id'];
+let catalogue = { products: [] }; // the public catalogue index (/data/catalogue/index.json), for the product link
+const loadCatalogue = () => fetch('../data/catalogue/index.json').then((r) => (r.ok ? r.json() : catalogue)).then((j) => { catalogue = j; }, () => {});
+const catalogueProduct = (id) => (id ? (catalogue.products ?? []).find((p) => p.id === id) : null);
 // The UK RNI and EFSA upper limits the totals are compared with (site/data, from the Supplement Stack vault 59cb6095ad56).
 let refs = { reference_set: '', nutrients: {} };
 const loadRefs = () => fetch('../data/uk-eu-reference-values.json').then((r) => (r.ok ? r.json() : refs)).then((j) => { refs = j; }, () => {});
@@ -241,6 +244,7 @@ function item(s) {
     el('div', {},
       el('h3', {}, s.name, s.current ? null : el('span', { class: 'past-flag', text: 'Stopped' })),
       el('p', { class: 'meta', text: [s.brand, s.form, s.dose, oftenText(s), s.timing.join(', '), s.route === 'topical' && 'topical'].filter(Boolean).join(' · ') }),
+      catalogueProduct(s.product_id) ? el('p', { class: 'meta' }, 'In the catalogue: ', el('a', { href: `../products/${catalogueProduct(s.product_id).id}/`, text: catalogueProduct(s.product_id).name })) : null,
       s.ingredients.length ? el('p', { class: 'meta ings', text: s.ingredients.map(ingText).join(' · ') }) : null,
       dates ? el('p', { class: 'meta', text: dates }) : null,
       el('p', { class: 'meta', text: taken }),
@@ -440,6 +444,9 @@ function init() {
   $('a-route').value = 'oral';
   $('a-timing').replaceChildren(...TIMINGS.map((t) => el('label', { class: 'check' }, el('input', { type: 'checkbox', id: `a-timing-${t}`, value: t }), ` ${t[0].toUpperCase() + t.slice(1)}`)));
   $('a-add-ingredient').addEventListener('click', () => { const li = ingredientRow(); $('a-ingredients').append(li); li.querySelector('input').focus(); });
+  const fillProducts = () => { const v = $('a-product_id').value; $('a-product_id').replaceChildren(el('option', { value: '', text: 'Not linked' }), ...(catalogue.products ?? []).map((p) => el('option', { value: p.id, text: p.name }))); $('a-product_id').value = v; };
+  fillProducts();
+  loadCatalogue().then(() => { fillProducts(); if (drive) render(); });
   loadRefs().then(() => {
     $('nutrient-names').replaceChildren(...Object.values(refs.nutrients ?? {}).map((r) => el('option', { value: r.label })));
     if (drive) renderTotals();
