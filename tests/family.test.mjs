@@ -42,3 +42,14 @@ test('the home page lists the family: live sites linked, the others not, this si
     else assert.ok(sec.includes(`href="${s.url}"`), s.id);
   }
 });
+
+test('every page has a CSP and no inline style or script (seed pages too, as Site__Health c6a78ed)', () => {
+  const all = pages('site').filter((p) => !p.includes('/vendor/') && !p.includes('/api/') && !p.includes('/demo/'));
+  for (const p of all) {
+    const h = read(p);
+    assert.equal((h.match(/http-equiv="Content-Security-Policy"/g) || []).length, 1, p);
+    assert.match(h, /default-src 'none'/, p);
+    assert.ok(!/<style[\s>]/.test(h) && !/ style="/.test(h), p);
+    for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
+  }
+});
