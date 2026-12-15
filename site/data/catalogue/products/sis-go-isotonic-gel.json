@@ -1,0 +1,48 @@
+{
+ "id": "sis-go-isotonic-gel",
+ "name": "SiS GO Isotonic Energy Gel (orange)",
+ "form": "gel, 60 ml",
+ "serving": "1 gel",
+ "route": "oral",
+ "frequency": "as-needed",
+ "timing": [],
+ "label_photo": "/demo/supplement-stack/labels/sis-go-isotonic-gel.jpeg",
+ "ingredients": [
+  {
+   "ingredient": "carbohydrate",
+   "name": "Carbohydrate (maltodextrin)",
+   "amount": 22,
+   "unit": "g",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/sis-go-isotonic-gel.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  }
+ ],
+ "ingredients_complete": true,
+ "gaps": [
+  "other ingredients (excipients) not captured yet",
+  "recalls not yet checked",
+  "where to buy not yet recorded"
+ ],
+ "provenance": {
+  "source": "label or listing photo",
+  "file": "/demo/supplement-stack/labels/sis-go-isotonic-gel.jpeg",
+  "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+  "date_read": "2026-08-16",
+  "from": {
+   "name": "Supplement Stack vault",
+   "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+   "commit": "59cb6095ad56",
+   "version": "v0.1.1"
+  }
+ }
+}

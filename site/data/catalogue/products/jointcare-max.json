@@ -1,0 +1,176 @@
+{
+ "id": "jointcare-max",
+ "name": "Seven Seas JointCare Max Glucosamine",
+ "form": "capsule + tablet (duo pack)",
+ "serving": "1 capsule + 1 tablet",
+ "route": "oral",
+ "frequency": "daily",
+ "timing": [
+  "morning"
+ ],
+ "label_photo": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+ "ingredients": [
+  {
+   "ingredient": "epa",
+   "name": "EPA (omega-3)",
+   "amount": 92,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "dha",
+   "name": "DHA (omega-3)",
+   "amount": 61,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "glucosamine-sulphate",
+   "name": "Glucosamine sulphate",
+   "amount": 1830,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "chondroitin-sulphate",
+   "name": "Chondroitin sulphate",
+   "amount": 13.5,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "vitamin-d",
+   "name": "Vitamin D",
+   "amount": 5,
+   "unit": "ug",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "vitamin-c",
+   "name": "Vitamin C",
+   "amount": 30,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "manganese",
+   "name": "Manganese",
+   "amount": 0.5,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "zinc",
+   "name": "Zinc",
+   "amount": 2,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  }
+ ],
+ "ingredients_complete": true,
+ "gaps": [
+  "other ingredients (excipients) not captured yet",
+  "recalls not yet checked",
+  "where to buy not yet recorded"
+ ],
+ "provenance": {
+  "source": "label or listing photo",
+  "file": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
+  "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+  "date_read": "2026-08-16",
+  "from": {
+   "name": "Supplement Stack vault",
+   "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+   "commit": "59cb6095ad56",
+   "version": "v0.1.1"
+  }
+ }
+}

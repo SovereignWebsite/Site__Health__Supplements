@@ -1,0 +1,30 @@
+{
+ "id": "creatine-monohydrate",
+ "name": "Creatine monohydrate",
+ "unit": "mg",
+ "reference": {
+  "uk_rni": null,
+  "uk_rni_source": "No reference value, not a nutrient with an RNI",
+  "efsa_ul": null,
+  "efsa_ul_source": "No UL; EFSA has assessed 3 g/day long-term use in healthy adults as not raising safety concerns",
+  "set": "UK RNI (adult men 19-64) + EFSA tolerable upper intake levels",
+  "provenance": {
+   "source": "reference file",
+   "file": "/data/uk-eu-reference-values.json",
+   "from": {
+    "name": "Supplement Stack vault",
+    "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+    "commit": "59cb6095ad56",
+    "version": "v0.1.1"
+   },
+   "transcription_note": "Values transcribed from the cited public sources on 2026-08-16. Transcription is a fuzzy step: verify any value against its cited source before relying on it in a clinical conversation."
+  }
+ },
+ "in_products": [
+  "creatine"
+ ],
+ "evidence": {
+  "status": "not yet reviewed",
+  "note": "Evidence (scientific, traditional use, none) is to be added with citations and reviewed by the supplements cell."
+ }
+}

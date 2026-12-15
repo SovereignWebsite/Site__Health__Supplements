@@ -1,0 +1,30 @@
+{
+ "id": "castor-oil",
+ "name": "Holland & Barrett Castor Oil (100% pure, organic)",
+ "form": "oil, 250 ml",
+ "serving": "applied to skin",
+ "route": "topical",
+ "frequency": "as-needed",
+ "timing": [],
+ "label_photo": "/demo/supplement-stack/labels/castor-oil.jpeg",
+ "ingredients": [],
+ "ingredients_complete": false,
+ "gaps": [
+  "no ingredient panel captured yet",
+  "other ingredients (excipients) not captured yet",
+  "recalls not yet checked",
+  "where to buy not yet recorded"
+ ],
+ "provenance": {
+  "source": "label or listing photo",
+  "file": "/demo/supplement-stack/labels/castor-oil.jpeg",
+  "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+  "date_read": "2026-08-16",
+  "from": {
+   "name": "Supplement Stack vault",
+   "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+   "commit": "59cb6095ad56",
+   "version": "v0.1.1"
+  }
+ }
+}

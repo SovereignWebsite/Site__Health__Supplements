@@ -1,0 +1,31 @@
+{
+ "id": "vitamin-c",
+ "name": "Vitamin C",
+ "unit": "mg",
+ "reference": {
+  "uk_rni": 40,
+  "uk_rni_source": "COMA 1991",
+  "efsa_ul": null,
+  "efsa_ul_source": "EFSA: no UL established (2013)",
+  "set": "UK RNI (adult men 19-64) + EFSA tolerable upper intake levels",
+  "provenance": {
+   "source": "reference file",
+   "file": "/data/uk-eu-reference-values.json",
+   "from": {
+    "name": "Supplement Stack vault",
+    "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+    "commit": "59cb6095ad56",
+    "version": "v0.1.1"
+   },
+   "transcription_note": "Values transcribed from the cited public sources on 2026-08-16. Transcription is a fuzzy step: verify any value against its cited source before relying on it in a clinical conversation."
+  }
+ },
+ "in_products": [
+  "jointcare-max",
+  "uc2-collagen"
+ ],
+ "evidence": {
+  "status": "not yet reviewed",
+  "note": "Evidence (scientific, traditional use, none) is to be added with citations and reviewed by the supplements cell."
+ }
+}

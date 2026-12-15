@@ -1,0 +1,92 @@
+{
+ "id": "pukka-night-time",
+ "name": "Pukka Night Time herbal tea",
+ "form": "tea sachet",
+ "serving": "1 cup",
+ "route": "oral",
+ "frequency": "daily",
+ "timing": [
+  "evening"
+ ],
+ "label_photo": "/demo/supplement-stack/labels/pukka-night-time.jpeg",
+ "ingredients": [
+  {
+   "ingredient": "chamomile",
+   "name": "Chamomile",
+   "amount": null,
+   "unit": "mg",
+   "gap": "amount not legible or not on the captured photo",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/pukka-night-time.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "lavender",
+   "name": "Lavender",
+   "amount": null,
+   "unit": "mg",
+   "gap": "amount not legible or not on the captured photo",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/pukka-night-time.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "valerian",
+   "name": "Valerian",
+   "amount": null,
+   "unit": "mg",
+   "gap": "amount not legible or not on the captured photo",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/pukka-night-time.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  }
+ ],
+ "ingredients_complete": false,
+ "gaps": [
+  "Chamomile: amount not captured",
+  "Lavender: amount not captured",
+  "Valerian: amount not captured",
+  "other ingredients (excipients) not captured yet",
+  "recalls not yet checked",
+  "where to buy not yet recorded"
+ ],
+ "provenance": {
+  "source": "label or listing photo",
+  "file": "/demo/supplement-stack/labels/pukka-night-time.jpeg",
+  "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+  "date_read": "2026-08-16",
+  "from": {
+   "name": "Supplement Stack vault",
+   "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+   "commit": "59cb6095ad56",
+   "version": "v0.1.1"
+  }
+ }
+}

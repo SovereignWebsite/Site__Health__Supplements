@@ -1,0 +1,50 @@
+{
+ "id": "creatine",
+ "name": "Optimum Nutrition Micronised Creatine Powder",
+ "form": "powder",
+ "serving": "1 scoop (3 g creatine monohydrate)",
+ "route": "oral",
+ "frequency": "daily",
+ "timing": [
+  "flexible"
+ ],
+ "label_photo": "/demo/supplement-stack/labels/creatine-monohydrate.jpeg",
+ "ingredients": [
+  {
+   "ingredient": "creatine-monohydrate",
+   "name": "Creatine monohydrate",
+   "amount": 3000,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/creatine-monohydrate.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  }
+ ],
+ "ingredients_complete": true,
+ "gaps": [
+  "other ingredients (excipients) not captured yet",
+  "recalls not yet checked",
+  "where to buy not yet recorded"
+ ],
+ "provenance": {
+  "source": "label or listing photo",
+  "file": "/demo/supplement-stack/labels/creatine-monohydrate.jpeg",
+  "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+  "date_read": "2026-08-16",
+  "from": {
+   "name": "Supplement Stack vault",
+   "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+   "commit": "59cb6095ad56",
+   "version": "v0.1.1"
+  }
+ }
+}

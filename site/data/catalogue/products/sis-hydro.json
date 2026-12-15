@@ -1,0 +1,120 @@
+{
+ "id": "sis-hydro",
+ "name": "SiS Hydro + Electrolyte tablets (lemon)",
+ "form": "effervescent tablet",
+ "serving": "1 tablet in 500 ml water",
+ "route": "oral",
+ "frequency": "as-needed",
+ "timing": [],
+ "label_photo": "/demo/supplement-stack/labels/sis-hydro-electrolyte.jpeg",
+ "ingredients": [
+  {
+   "ingredient": "sodium",
+   "name": "Sodium",
+   "amount": 345,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/sis-hydro-electrolyte.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "potassium",
+   "name": "Potassium",
+   "amount": 65,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/sis-hydro-electrolyte.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "magnesium",
+   "name": "Magnesium",
+   "amount": 8,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/sis-hydro-electrolyte.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "calcium",
+   "name": "Calcium",
+   "amount": 102,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/sis-hydro-electrolyte.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "b-vitamins-unspecified",
+   "name": "B vitamins (unspecified blend)",
+   "amount": 0.9,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/sis-hydro-electrolyte.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  }
+ ],
+ "ingredients_complete": true,
+ "gaps": [
+  "other ingredients (excipients) not captured yet",
+  "recalls not yet checked",
+  "where to buy not yet recorded"
+ ],
+ "provenance": {
+  "source": "label or listing photo",
+  "file": "/demo/supplement-stack/labels/sis-hydro-electrolyte.jpeg",
+  "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+  "date_read": "2026-08-16",
+  "from": {
+   "name": "Supplement Stack vault",
+   "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+   "commit": "59cb6095ad56",
+   "version": "v0.1.1"
+  }
+ }
+}

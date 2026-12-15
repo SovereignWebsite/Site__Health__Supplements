@@ -1,0 +1,262 @@
+{
+ "about": "The Supplements public catalogue: products on the market with their full formulation, and ingredients with UK reference values. Every value carries its provenance; gaps are stated. Information, not medical advice. No personal data.",
+ "site": "https://supplements.health.sovereignweb.site",
+ "updated": "2026-08-16",
+ "licence": "see /terms/",
+ "products": [
+  {
+   "id": "jointcare-max",
+   "name": "Seven Seas JointCare Max Glucosamine",
+   "json": "/data/catalogue/products/jointcare-max.json",
+   "page": "/products/jointcare-max/"
+  },
+  {
+   "id": "wellman-sport",
+   "name": "Vitabiotics Wellman Sport",
+   "json": "/data/catalogue/products/wellman-sport.json",
+   "page": "/products/wellman-sport/"
+  },
+  {
+   "id": "boswellia",
+   "name": "New Nordic Boswellia (joint health)",
+   "json": "/data/catalogue/products/boswellia.json",
+   "page": "/products/boswellia/"
+  },
+  {
+   "id": "uc2-collagen",
+   "name": "Holland & Barrett UC-II Type II Collagen",
+   "json": "/data/catalogue/products/uc2-collagen.json",
+   "page": "/products/uc2-collagen/"
+  },
+  {
+   "id": "creatine",
+   "name": "Optimum Nutrition Micronised Creatine Powder",
+   "json": "/data/catalogue/products/creatine.json",
+   "page": "/products/creatine/"
+  },
+  {
+   "id": "pukka-night-time",
+   "name": "Pukka Night Time herbal tea",
+   "json": "/data/catalogue/products/pukka-night-time.json",
+   "page": "/products/pukka-night-time/"
+  },
+  {
+   "id": "sis-hydro",
+   "name": "SiS Hydro + Electrolyte tablets (lemon)",
+   "json": "/data/catalogue/products/sis-hydro.json",
+   "page": "/products/sis-hydro/"
+  },
+  {
+   "id": "castor-oil",
+   "name": "Holland & Barrett Castor Oil (100% pure, organic)",
+   "json": "/data/catalogue/products/castor-oil.json",
+   "page": "/products/castor-oil/"
+  },
+  {
+   "id": "cbd-muscle-balm",
+   "name": "Holland & Barrett CBD Muscle Balm Ultra",
+   "json": "/data/catalogue/products/cbd-muscle-balm.json",
+   "page": "/products/cbd-muscle-balm/"
+  },
+  {
+   "id": "epsom-bath-salts",
+   "name": "Westlab Recover Epsom bath salts",
+   "json": "/data/catalogue/products/epsom-bath-salts.json",
+   "page": "/products/epsom-bath-salts/"
+  },
+  {
+   "id": "sis-go-isotonic-gel",
+   "name": "SiS GO Isotonic Energy Gel (orange)",
+   "json": "/data/catalogue/products/sis-go-isotonic-gel.json",
+   "page": "/products/sis-go-isotonic-gel/"
+  },
+  {
+   "id": "pukka-matcha-green",
+   "name": "Pukka Supreme Matcha Green tea",
+   "json": "/data/catalogue/products/pukka-matcha-green.json",
+   "page": "/products/pukka-matcha-green/"
+  }
+ ],
+ "ingredients": [
+  {
+   "id": "vitamin-d",
+   "name": "Vitamin D",
+   "json": "/data/catalogue/ingredients/vitamin-d.json",
+   "page": "/ingredients/vitamin-d/"
+  },
+  {
+   "id": "vitamin-c",
+   "name": "Vitamin C",
+   "json": "/data/catalogue/ingredients/vitamin-c.json",
+   "page": "/ingredients/vitamin-c/"
+  },
+  {
+   "id": "zinc",
+   "name": "Zinc",
+   "json": "/data/catalogue/ingredients/zinc.json",
+   "page": "/ingredients/zinc/"
+  },
+  {
+   "id": "magnesium",
+   "name": "Magnesium",
+   "json": "/data/catalogue/ingredients/magnesium.json",
+   "page": "/ingredients/magnesium/"
+  },
+  {
+   "id": "vitamin-b6",
+   "name": "Vitamin B6",
+   "json": "/data/catalogue/ingredients/vitamin-b6.json",
+   "page": "/ingredients/vitamin-b6/"
+  },
+  {
+   "id": "vitamin-b12",
+   "name": "Vitamin B12",
+   "json": "/data/catalogue/ingredients/vitamin-b12.json",
+   "page": "/ingredients/vitamin-b12/"
+  },
+  {
+   "id": "folate",
+   "name": "Folate / folic acid",
+   "json": "/data/catalogue/ingredients/folate.json",
+   "page": "/ingredients/folate/"
+  },
+  {
+   "id": "selenium",
+   "name": "Selenium",
+   "json": "/data/catalogue/ingredients/selenium.json",
+   "page": "/ingredients/selenium/"
+  },
+  {
+   "id": "thiamine",
+   "name": "Thiamine (B1)",
+   "json": "/data/catalogue/ingredients/thiamine.json",
+   "page": "/ingredients/thiamine/"
+  },
+  {
+   "id": "riboflavin",
+   "name": "Riboflavin (B2)",
+   "json": "/data/catalogue/ingredients/riboflavin.json",
+   "page": "/ingredients/riboflavin/"
+  },
+  {
+   "id": "nicotinamide",
+   "name": "Nicotinamide (B3)",
+   "json": "/data/catalogue/ingredients/nicotinamide.json",
+   "page": "/ingredients/nicotinamide/"
+  },
+  {
+   "id": "epa",
+   "name": "EPA (omega-3)",
+   "json": "/data/catalogue/ingredients/epa.json",
+   "page": "/ingredients/epa/"
+  },
+  {
+   "id": "dha",
+   "name": "DHA (omega-3)",
+   "json": "/data/catalogue/ingredients/dha.json",
+   "page": "/ingredients/dha/"
+  },
+  {
+   "id": "glucosamine-sulphate",
+   "name": "Glucosamine sulphate",
+   "json": "/data/catalogue/ingredients/glucosamine-sulphate.json",
+   "page": "/ingredients/glucosamine-sulphate/"
+  },
+  {
+   "id": "chondroitin-sulphate",
+   "name": "Chondroitin sulphate",
+   "json": "/data/catalogue/ingredients/chondroitin-sulphate.json",
+   "page": "/ingredients/chondroitin-sulphate/"
+  },
+  {
+   "id": "manganese",
+   "name": "Manganese",
+   "json": "/data/catalogue/ingredients/manganese.json",
+   "page": "/ingredients/manganese/"
+  },
+  {
+   "id": "calcium",
+   "name": "Calcium",
+   "json": "/data/catalogue/ingredients/calcium.json",
+   "page": "/ingredients/calcium/"
+  },
+  {
+   "id": "sodium",
+   "name": "Sodium",
+   "json": "/data/catalogue/ingredients/sodium.json",
+   "page": "/ingredients/sodium/"
+  },
+  {
+   "id": "potassium",
+   "name": "Potassium",
+   "json": "/data/catalogue/ingredients/potassium.json",
+   "page": "/ingredients/potassium/"
+  },
+  {
+   "id": "creatine-monohydrate",
+   "name": "Creatine monohydrate",
+   "json": "/data/catalogue/ingredients/creatine-monohydrate.json",
+   "page": "/ingredients/creatine-monohydrate/"
+  },
+  {
+   "id": "uc2-collagen",
+   "name": "UC-II undenatured type II collagen",
+   "json": "/data/catalogue/ingredients/uc2-collagen.json",
+   "page": "/ingredients/uc2-collagen/"
+  },
+  {
+   "id": "boswellia-resin-extract",
+   "name": "Boswellia resin extract",
+   "json": "/data/catalogue/ingredients/boswellia-resin-extract.json",
+   "page": "/ingredients/boswellia-resin-extract/"
+  },
+  {
+   "id": "long-pepper-extract",
+   "name": "Long pepper extract",
+   "json": "/data/catalogue/ingredients/long-pepper-extract.json",
+   "page": "/ingredients/long-pepper-extract/"
+  },
+  {
+   "id": "b-vitamins-unspecified",
+   "name": "B vitamins (unspecified blend)",
+   "json": "/data/catalogue/ingredients/b-vitamins-unspecified.json",
+   "page": "/ingredients/b-vitamins-unspecified/"
+  },
+  {
+   "id": "chamomile",
+   "name": "Chamomile",
+   "json": "/data/catalogue/ingredients/chamomile.json",
+   "page": "/ingredients/chamomile/"
+  },
+  {
+   "id": "lavender",
+   "name": "Lavender",
+   "json": "/data/catalogue/ingredients/lavender.json",
+   "page": "/ingredients/lavender/"
+  },
+  {
+   "id": "valerian",
+   "name": "Valerian",
+   "json": "/data/catalogue/ingredients/valerian.json",
+   "page": "/ingredients/valerian/"
+  },
+  {
+   "id": "carbohydrate",
+   "name": "Carbohydrate (maltodextrin)",
+   "json": "/data/catalogue/ingredients/carbohydrate.json",
+   "page": "/ingredients/carbohydrate/"
+  },
+  {
+   "id": "green-tea",
+   "name": "Green tea",
+   "json": "/data/catalogue/ingredients/green-tea.json",
+   "page": "/ingredients/green-tea/"
+  },
+  {
+   "id": "matcha",
+   "name": "Matcha",
+   "json": "/data/catalogue/ingredients/matcha.json",
+   "page": "/ingredients/matcha/"
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "id": "uc2-collagen",
+ "name": "Holland & Barrett UC-II Type II Collagen",
+ "form": "capsule",
+ "serving": "1 capsule",
+ "route": "oral",
+ "frequency": "daily",
+ "timing": [
+  "morning"
+ ],
+ "label_photo": "/demo/supplement-stack/labels/uc2-type2-collagen.jpeg",
+ "ingredients": [
+  {
+   "ingredient": "uc2-collagen",
+   "name": "UC-II undenatured type II collagen",
+   "amount": 40,
+   "unit": "mg",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/uc2-type2-collagen.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  },
+  {
+   "ingredient": "vitamin-c",
+   "name": "Vitamin C",
+   "amount": null,
+   "unit": "mg",
+   "gap": "amount not legible or not on the captured photo",
+   "provenance": {
+    "source": "label or listing photo",
+    "file": "/demo/supplement-stack/labels/uc2-type2-collagen.jpeg",
+    "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+    "date_read": "2026-08-16",
+    "from": {
+     "name": "Supplement Stack vault",
+     "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+     "commit": "59cb6095ad56",
+     "version": "v0.1.1"
+    }
+   }
+  }
+ ],
+ "ingredients_complete": false,
+ "gaps": [
+  "Vitamin C: amount not captured",
+  "other ingredients (excipients) not captured yet",
+  "recalls not yet checked",
+  "where to buy not yet recorded"
+ ],
+ "provenance": {
+  "source": "label or listing photo",
+  "file": "/demo/supplement-stack/labels/uc2-type2-collagen.jpeg",
+  "read_by": "a model, from the listing photo (as the vault records); not yet checked against the physical pack",
+  "date_read": "2026-08-16",
+  "from": {
+   "name": "Supplement Stack vault",
+   "url": "https://sgit.ai/demos/vaults/supplement-stack/index.html",
+   "commit": "59cb6095ad56",
+   "version": "v0.1.1"
+  }
+ }
+}

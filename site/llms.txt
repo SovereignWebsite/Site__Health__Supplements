@@ -24,3 +24,10 @@ This file is for AI agents and the people using them. The site is https://supple
 - Start here (for the owner): https://supplements.health.sovereignweb.site/start/
 - How this site was made: https://supplements.health.sovereignweb.site/admin/
 - The agents that work on this site: https://supplements.health.sovereignweb.site/data/agents.json
+
+## Catalogue (for agents)
+- /data/catalogue/index.json: every product and ingredient, with links to their JSON and pages.
+- /data/catalogue/products/<id>.json: a product's full formulation per serving; every value carries its provenance (source, file, how and when it was read) or a stated gap.
+- /data/catalogue/ingredients/<id>.json: UK RNI and EFSA UL with sources, and the products that contain it. Evidence: not yet reviewed.
+- /products/ and /ingredients/: the same as pages for people.
+Information, not medical advice. No personal data: a person's own record stays in their own Google Drive.
