@@ -9,6 +9,7 @@ import { createSupplementsDrive, PHOTO_TYPES } from './supplements-drive.mjs';
 import { createFakeGoogle } from './fake-google.mjs';
 import { HOW_OFTEN, ROUTES, TIMINGS, UNITS, unitText, plain, SupplementError, join, activeOn, takenOn, filter, timeline, totals, oftenText, size, driveLink, safeOpenType, isDay } from './supplements.mjs';
 import { fromVault } from './demo-data.mjs';
+import { briefing, briefingText } from './briefing.mjs';
 import { config } from './config.js';
 import { runFirstSignInCheck } from './check.mjs';
 
@@ -170,7 +171,14 @@ async function refresh() {
 
 // ---- rendering -----------------------------------------------------------------------------------------------------
 
-function render() { renderTicks(); renderTotals(); renderList(); renderLoose(); }
+function render() { renderTicks(); renderTotals(); renderBriefing(); renderList(); renderLoose(); }
+
+// The expert briefing for the chosen day (briefing.mjs): plain text the person can read, copy or print.
+function renderBriefing() {
+  const day = isDay($('t-day').value) ? $('t-day').value : localDay();
+  $('briefing-text').textContent = briefingText(briefing(data.supplements, refs, catalogue, day));
+  $('briefing-copied').textContent = '';
+}
 
 function renderTicks() {
   const day = isDay($('t-day').value) ? $('t-day').value : localDay();
@@ -443,6 +451,7 @@ function init() {
   $('a-route').replaceChildren(...ROUTES.map((t) => el('option', { value: t, text: t[0].toUpperCase() + t.slice(1) })));
   $('a-route').value = 'oral';
   $('a-timing').replaceChildren(...TIMINGS.map((t) => el('label', { class: 'check' }, el('input', { type: 'checkbox', id: `a-timing-${t}`, value: t }), ` ${t[0].toUpperCase() + t.slice(1)}`)));
+  $('briefing-copy').addEventListener('click', () => navigator.clipboard.writeText($('briefing-text').textContent).then(() => { $('briefing-copied').textContent = 'Copied.'; }, () => { $('briefing-copied').textContent = 'Could not copy: select the text and copy it yourself.'; }));
   $('a-add-ingredient').addEventListener('click', () => { const li = ingredientRow(); $('a-ingredients').append(li); li.querySelector('input').focus(); });
   const fillProducts = () => { const v = $('a-product_id').value; $('a-product_id').replaceChildren(el('option', { value: '', text: 'Not linked' }), ...(catalogue.products ?? []).map((p) => el('option', { value: p.id, text: p.name }))); $('a-product_id').value = v; };
   fillProducts();
@@ -453,8 +462,8 @@ function init() {
   });
   $('t-day').value = localDay();
   $('t-day').max = localDay();
-  $('t-day').addEventListener('change', () => { renderTicks(); renderTotals(); });
-  $('t-today').addEventListener('click', () => { $('t-day').value = localDay(); renderTicks(); renderTotals(); });
+  $('t-day').addEventListener('change', () => { renderTicks(); renderTotals(); renderBriefing(); });
+  $('t-today').addEventListener('click', () => { $('t-day').value = localDay(); renderTicks(); renderTotals(); renderBriefing(); });
   $('add-form').addEventListener('submit', save);
   $('a-cancel-edit').addEventListener('click', () => { resetForm(); renderList(); });
   for (const id of ['f-show', 'f-text']) $(id).addEventListener('input', renderList);

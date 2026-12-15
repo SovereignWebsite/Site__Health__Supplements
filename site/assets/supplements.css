@@ -94,3 +94,7 @@ fieldset.field legend { padding:0; margin-bottom:.3rem }
 .plain-table { width:100%; border-collapse:collapse; font-size:.95rem; background:#fff }
 .plain-table th, .plain-table td { text-align:left; padding:.45rem .6rem; border-bottom:1px solid var(--line); vertical-align:top }
 .plain-table thead th { color:var(--deep); font-size:.85rem }
+
+/* The expert briefing (briefing.mjs): plain text that wraps on a phone. */
+.briefing { white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; font-size: 0.95rem; line-height: 1.5; background: var(--surface-2, transparent); border: 1px solid currentColor; border-radius: 6px; padding: 0.75rem; margin: 0.75rem 0 0; max-width: 100%; }
+@media print { body > *:not(main), main > *:not(#app), #app > section:not(#briefing) { display: none !important; } #briefing .actions, #briefing .hint { display: none; } }
