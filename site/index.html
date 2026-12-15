@@ -30,6 +30,9 @@
 <link rel="stylesheet" href="assets/supplements.css">
 <link rel="stylesheet" href="/family/health-family.css">
 <script type="module" src="/family/health-family.mjs"></script>
+<link rel="stylesheet" href="/assets/surface.css">
+<script type="module" src="/assets/mode.mjs"></script>
+<script type="module" src="/assets/person.mjs"></script>
 </head>
 <body class="landing">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,22 +45,21 @@
   <nav aria-label="Main"><a href="supplements/">Your supplements</a><a href="products/">Products</a><a href="ingredients/">Ingredients</a><a href="privacy/">Privacy</a></nav>
 </header>
 <main id="main">
-  <div class="hero">
-    <div class="intro">
-      <p class="eyebrow">Your supplements, in your own Drive</p>
-      <h1>Keep track of the supplements you take.</h1>
+  <div class="study"><div class="words"><p class="eyebrow">Your supplements, in your own Drive</p>
+      <h1>What did you<br><em>take today?</em></h1>
       <p class="lede">List each supplement with its brand, dose and how often you take it, add photos of the label or pack, and tick off what you took each day. Everything is kept in your own Google Drive.</p>
-    </div>
-    <div class="intro hero-next">
+    
       <div class="actions">
         <a class="google-login" href="supplements/">Sign in with Google</a>
         <a href="supplements/?demo=1">Try the demo</a>
       </div>
-      <p class="fine">The demo shows a real regimen its owner published, with its label photos. It sends nothing to Google and is cleared when you reload.</p>
+      <p class="fine">The demo shows a published example with label photos. It sends nothing to Google and is cleared when you reload.</p>
       <p class="fine">Sign-in with Google asks for who you are and access only to the files this site creates in your Drive. It cannot see anything else in your Drive.</p>
       <p class="fine">Information, not medical advice. Talk to a doctor or pharmacist before you start, stop or change a supplement.</p>
-    </div>
-  </div>
+    <div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><figure>
+<div class="orbit"><canvas class="person" tabindex="0" role="img" aria-label="Digital Me, illustrative figure. Drag or use arrow keys to turn." width="600" height="940"></canvas><div class="reading"><small>Digital Me</small>Reference view</div></div>
+<div class="tools"><button type="button" data-spin>Rotate</button><button type="button" data-front>Front</button></div>
+<figcaption>Illustration only. No personal data is displayed.</figcaption></figure></div>
 
   <section class="benefits" aria-labelledby="how-title">
     <h2 class="sr" id="how-title">How it works</h2>
@@ -95,6 +97,7 @@
   </section>
 </main>
 <footer class="site-foot">
+  <p class="builder-path"><a href="https://sovereignwebsite.github.io/Site__Health__Platform/">Build your own</a></p>
   <div class="foot-grid">
     <div class="foot-brand">
       <a class="brand" href="./">
