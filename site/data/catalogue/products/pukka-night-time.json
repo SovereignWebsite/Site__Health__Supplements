@@ -4,10 +4,6 @@
  "form": "tea sachet",
  "serving": "1 cup",
  "route": "oral",
- "frequency": "daily",
- "timing": [
-  "evening"
- ],
  "label_photo": "/demo/supplement-stack/labels/pukka-night-time.jpeg",
  "ingredients": [
   {

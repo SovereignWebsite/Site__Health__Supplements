@@ -41,3 +41,26 @@ test('no personal data and no unreviewed claims in the catalogue', () => {
   for (const word of ['owner_context', 'questions', 'knee', 'padel', 'football', 'medication']) assert.ok(!all.toLowerCase().includes(word), word);
   for (const i of c.ingredients) assert.equal(i.evidence.status, 'not yet reviewed');
 });
+
+test('a catalogue, not anyone\'s stack: no frequency, timing or start date', () => {
+  for (const p of c.products) for (const k of ['frequency', 'timing', 'since', 'folder']) assert.ok(!(k in p), `${p.id} ${k}`);
+  for (const pg of c.pages) assert.ok(!/\b(daily|as-needed|Taken )/.test(pg.html.slice(pg.html.indexOf('<main'))), pg.path);
+});
+
+test('page links stay inside the site from their own depth (SUP-3)', () => {
+  for (const pg of c.pages) {
+    const depth = pg.path.split('/').length - 2; // site/<...>/index.html
+    for (const [, href] of pg.html.matchAll(/(?:href|src)="((?:\.\.\/)+)/g)) assert.ok(href.length / 3 <= depth, `${pg.path} ${href}`);
+  }
+});
+
+test('a change in the shell page wording fails the build (SUP-4)', async () => {
+  const { mkdtempSync, mkdirSync, cpSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const t = mkdtempSync(join(tmpdir(), 'cat-'));
+  for (const d of ['site/demo/supplement-stack/regimen.json', 'site/data/uk-eu-reference-values.json', 'site/privacy/index.html']) {
+    mkdirSync(join(t, d, '..'), { recursive: true }); cpSync(join(root, d), join(t, d));
+  }
+  writeFileSync(join(t, 'site/privacy/index.html'), read('site/privacy/index.html').replace('Privacy · Supplements', 'Privacy and data · Supplements'));
+  assert.throws(() => build(t), /catalogue shell/);
+});

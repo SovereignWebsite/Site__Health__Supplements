@@ -4,10 +4,6 @@
  "form": "capsule",
  "serving": "1 capsule",
  "route": "oral",
- "frequency": "daily",
- "timing": [
-  "morning"
- ],
  "label_photo": "/demo/supplement-stack/labels/uc2-type2-collagen.jpeg",
  "ingredients": [
   {

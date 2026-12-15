@@ -4,10 +4,6 @@
  "form": "capsule + tablet (duo pack)",
  "serving": "1 capsule + 1 tablet",
  "route": "oral",
- "frequency": "daily",
- "timing": [
-  "morning"
- ],
  "label_photo": "/demo/supplement-stack/labels/jointcare-max-glucosamine.jpeg",
  "ingredients": [
   {

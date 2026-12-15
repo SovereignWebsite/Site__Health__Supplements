@@ -32,8 +32,8 @@ export function build(root = ROOT) {
     const photo = p.label_image ? `/demo/supplement-stack/${p.label_image}` : null;
     const prov = { source: 'label or listing photo', file: photo, read_by: 'a model, from the listing photo (as the vault records); not yet checked against the physical pack', date_read: regimen.updated, from: VAULT };
     return {
-      id: slug(p.id), name: plain(p.name), form: plain(p.form), serving: plain(p.dose), route: p.route, frequency: p.frequency,
-      timing: (p.timing ?? []).filter((t) => t !== 'as-needed'),
+      // A catalogue, not anyone's stack (conductor gen 2, 15 Dec 01:17Z): no frequency, timing or start date, only what the product is.
+      id: slug(p.id), name: plain(p.name), form: plain(p.form), serving: plain(p.dose), route: p.route,
       label_photo: photo,
       ingredients: p.ingredients.map((i) => ({
         ingredient: i.nutrient, name: R[i.nutrient]?.label ?? i.nutrient, amount: i.amount, unit: i.unit,
@@ -75,11 +75,25 @@ function pages(root, products, ingredients) {
   const page = (path, title, desc, json, body) => {
     const depth = path.split('/').filter(Boolean).length;
     const up = '../'.repeat(depth);
-    let h = shell.slice(0, a) + body + shell.slice(b);
-    h = h.replace(/Privacy · Supplements/g, esc(title)).replace(/What Supplements stores, where, and how to delete it: your data stays in your own Google Drive\./g, esc(desc))
-      .replace(/https:\/\/supplements\.health\.sovereignweb\.site\/privacy\//g, `${SITE}/${path}`)
-      .replace(' aria-current="page"', '').replace(/(href|src)="\.\.\//g, `$1="${up}`);
-    if (json) h = h.replace('<link rel="canonical"', `<link rel="alternate" type="application/json" href="${up}${json.replace(/^\//, '')}">\n<link rel="canonical"`);
+    // Only the shell is rewritten (SUP-3); the body's links are written for its own depth. Every replacement uses a
+    // function (no $ patterns, SUP-4) and must match the expected number of times, so a wording change in the
+    // privacy page fails the build instead of leaving a wrong title or canonical.
+    const sub = (text, re, fn, want) => {
+      let n = 0;
+      const t = text.replace(re, (...m) => { n += 1; return fn(...m); });
+      if (want === '+' ? n < 1 : n !== want) throw new Error(`catalogue shell: ${re} matched ${n} times on ${path}`);
+      return t;
+    };
+    const fix = (h, part) => {
+      h = sub(h, /Privacy · Supplements/g, () => esc(title), part === 'head' ? 3 : 0);
+      h = sub(h, /What Supplements stores, where, and how to delete it: your data stays in your own Google Drive\./g, () => esc(desc), part === 'head' ? 3 : 0);
+      h = sub(h, /https:\/\/supplements\.health\.sovereignweb\.site\/privacy\//g, () => `${SITE}/${path}`, part === 'head' ? 2 : 0);
+      h = h.replace(' aria-current="page"', () => '');
+      h = sub(h, /(href|src)="\.\.\//g, (_, attr) => `${attr}="${up}`, '+');
+      if (part === 'head' && json) h = sub(h, /<link rel="canonical"/g, () => `<link rel="alternate" type="application/json" href="${up}${json.replace(/^\//, '')}">\n<link rel="canonical"`, 1);
+      return h;
+    };
+    const h = fix(shell.slice(0, a), 'head') + body + fix(shell.slice(b), 'tail');
     return { path: `site/${path}index.html`, html: h };
   };
   const doc = (eyebrow, h1, lede, inner) => `<main id="main" class="doc">
@@ -103,7 +117,7 @@ ${inner}
   for (const p of products) {
     const rows = p.ingredients.map((i) => `          <tr><th scope="row"><a href="../../ingredients/${i.ingredient}/">${esc(i.name)}</a></th><td>${amt(i)}</td></tr>`).join('\n');
     out.push(page(`products/${p.id}/`, `${p.name} · Supplements`, `Formulation and provenance of ${p.name}: ingredients per serving and where each value came from.`, `/data/catalogue/products/${p.id}.json`,
-      doc('Product', p.name, `${esc(p.form)}. Serving: ${esc(p.serving)}. Taken ${esc(p.route)}${p.timing.length ? `, ${esc(p.timing.join(', '))}` : ''}; ${esc(p.frequency)}.`,
+      doc('Product', p.name, `${esc(p.form)}. Route: ${esc(p.route)}. Amounts below are per serving: ${esc(p.serving)}.`,
         `      <h2 id="formulation">Ingredients per serving</h2>
 ${p.ingredients.length ? `      <div class="table-wrap"><table class="plain-table">\n        <thead><tr><th scope="col">Ingredient</th><th scope="col">Amount</th></tr></thead>\n        <tbody>\n${rows}\n        </tbody>\n      </table></div>` : '      <p>No ingredient panel has been captured yet.</p>'}
       <h2 id="provenance">Where this came from</h2>
