@@ -64,3 +64,20 @@ test('a change in the shell page wording fails the build (SUP-4)', async () => {
   writeFileSync(join(t, 'site/privacy/index.html'), read('site/privacy/index.html').replace('Privacy · Supplements', 'Privacy and data · Supplements'));
   assert.throws(() => build(t), /catalogue shell/);
 });
+
+test('unsafe ids, photo paths and amounts fail the build (SUP-5)', async () => {
+  const { mkdtempSync, mkdirSync, cpSync, writeFileSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const make = (mutate) => {
+    const t = mkdtempSync(join(tmpdir(), 'cat5-'));
+    for (const d of ['site/demo/supplement-stack/regimen.json', 'site/data/uk-eu-reference-values.json', 'site/privacy/index.html']) {
+      mkdirSync(join(t, d, '..'), { recursive: true }); cpSync(join(root, d), join(t, d));
+    }
+    const f = join(t, 'site/demo/supplement-stack/regimen.json');
+    const r = JSON.parse(read('site/demo/supplement-stack/regimen.json')); mutate(r); writeFileSync(f, JSON.stringify(r));
+    return t;
+  };
+  assert.throws(() => build(make((r) => { r.products[0].label_image = '../../x" onclick="y'; })), /unsafe photo path/);
+  assert.throws(() => build(make((r) => { r.products[0].ingredients[0].nutrient = 'a"><script>'; })), /unsafe ingredient id/);
+  assert.throws(() => build(make((r) => { r.products[0].ingredients[0].amount = '1<b>'; })), /amount not a number/);
+});

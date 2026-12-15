@@ -20,6 +20,11 @@ const plain = (v) => String(v ?? '').replace(/\s*—\s*/g, ', ').replace(/–/g,
 const esc = (v) => plain(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const unitText = (u) => (u === 'ug' ? 'µg' : u);
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// SUP-5 (cl-1.security.semgrep): every value that reaches a path or HTML is checked or escaped. Ids and photo paths
+// must already be safe (a build error, not a silent rewrite, so no URL changes under anyone); amounts must be numbers.
+const safeId = (id, what) => { if (!/^[a-z0-9][a-z0-9_-]*$/.test(String(id))) throw new Error(`catalogue: unsafe ${what} id ${JSON.stringify(id)}`); return id; };
+const safePhoto = (p) => { if (p != null && !/^\/demo\/supplement-stack\/(?:[A-Za-z0-9_-]+\/)?[A-Za-z0-9_-][A-Za-z0-9._-]*$/.test(p)) throw new Error(`catalogue: unsafe photo path ${JSON.stringify(p)}`); return p; };
+const safeAmount = (a) => { if (a != null && !(typeof a === 'number' && Number.isFinite(a))) throw new Error(`catalogue: amount not a number ${JSON.stringify(a)}`); return a; };
 
 export function build(root = ROOT) {
   const read = (p) => JSON.parse(readFileSync(join(root, p), 'utf8'));
@@ -29,14 +34,14 @@ export function build(root = ROOT) {
   const refProv = { source: 'reference file', file: '/data/uk-eu-reference-values.json', from: VAULT, transcription_note: plain(refs.transcription_note) };
 
   const products = regimen.products.map((p) => {
-    const photo = p.label_image ? `/demo/supplement-stack/${p.label_image}` : null;
+    const photo = safePhoto(p.label_image ? `/demo/supplement-stack/${p.label_image}` : null);
     const prov = { source: 'label or listing photo', file: photo, read_by: 'a model, from the listing photo (as the vault records); not yet checked against the physical pack', date_read: regimen.updated, from: VAULT };
     return {
       // A catalogue, not anyone's stack (conductor gen 2, 15 Dec 01:17Z): no frequency, timing or start date, only what the product is.
-      id: slug(p.id), name: plain(p.name), form: plain(p.form), serving: plain(p.dose), route: p.route,
+      id: safeId(slug(p.id), 'product'), name: plain(p.name), form: plain(p.form), serving: plain(p.dose), route: p.route,
       label_photo: photo,
       ingredients: p.ingredients.map((i) => ({
-        ingredient: i.nutrient, name: R[i.nutrient]?.label ?? i.nutrient, amount: i.amount, unit: i.unit,
+        ingredient: safeId(i.nutrient, 'ingredient'), name: R[i.nutrient]?.label ?? i.nutrient, amount: safeAmount(i.amount), unit: i.unit,
         ...(i.amount == null ? { gap: 'amount not legible or not on the captured photo' } : {}),
         provenance: prov,
       })),
@@ -51,7 +56,7 @@ export function build(root = ROOT) {
   });
 
   const ingredients = Object.entries(R).map(([id, r]) => ({
-    id, name: plain(r.label), unit: r.unit,
+    id: safeId(id, 'ingredient'), name: plain(r.label), unit: r.unit,
     reference: {
       uk_rni: r.uk_rni ?? null, uk_rni_source: plain(r.rni_source ?? ''), efsa_ul: r.efsa_ul ?? null, efsa_ul_source: plain(r.ul_source ?? ''),
       ...(r.ul_scope ? { ul_scope: r.ul_scope } : {}), set: plain(refs.reference_set), provenance: refProv,
@@ -109,7 +114,7 @@ ${inner}
     </div>
   </div>
 </main>`;
-  const amt = (i) => (i.amount == null ? 'not captured' : `${i.amount} ${unitText(i.unit)}`);
+  const amt = (i) => (i.amount == null ? 'not captured' : `${i.amount} ${esc(unitText(i.unit))}`);
   const out = [];
   out.push(page('products/', 'Products · Supplements', 'Supplements on the market, each with its full formulation and where every value came from.', '/data/catalogue/index.json',
     doc('Catalogue', 'Products', 'Each product with its ingredients per serving and where every value came from. Gaps are said plainly.',
@@ -121,7 +126,7 @@ ${inner}
         `      <h2 id="formulation">Ingredients per serving</h2>
 ${p.ingredients.length ? `      <div class="table-wrap"><table class="plain-table">\n        <thead><tr><th scope="col">Ingredient</th><th scope="col">Amount</th></tr></thead>\n        <tbody>\n${rows}\n        </tbody>\n      </table></div>` : '      <p>No ingredient panel has been captured yet.</p>'}
       <h2 id="provenance">Where this came from</h2>
-      <p>Read ${esc(p.provenance.read_by)}, on ${esc(p.provenance.date_read)}, from the <a href="${VAULT.url}">${VAULT.name}</a> (commit ${VAULT.commit}).${p.label_photo ? ` The photo: <a href="../..${p.label_photo}">${esc(p.label_photo.split('/').pop())}</a>.` : ''}</p>
+      <p>Read ${esc(p.provenance.read_by)}, on ${esc(p.provenance.date_read)}, from the <a href="${VAULT.url}">${VAULT.name}</a> (commit ${VAULT.commit}).${p.label_photo ? ` The photo: <a href="../..${esc(p.label_photo)}">${esc(p.label_photo.split('/').pop())}</a>.` : ''}</p>
       <h2 id="gaps">What is not known yet</h2>
       <ul>\n${p.gaps.map((g) => `        <li>${esc(g)}</li>`).join('\n')}\n      </ul>
       <p>For agents: <a href="../../data/catalogue/products/${p.id}.json">this product as JSON</a>, with the provenance of every value.</p>`)));
@@ -136,8 +141,8 @@ ${p.ingredients.length ? `      <div class="table-wrap"><table class="plain-tabl
       doc('Ingredient', i.name, `UK reference values with their sources, and the products in this catalogue that contain ${esc(i.name)}.`,
         `      <h2 id="reference">Reference values</h2>
       <ul>
-        <li>UK reference nutrient intake (RNI): ${r.uk_rni != null ? `${r.uk_rni} ${unitText(i.unit)}` : 'none'}${r.uk_rni_source ? ` (${esc(r.uk_rni_source)})` : ''}</li>
-        <li>EFSA tolerable upper intake level (UL): ${r.efsa_ul != null ? `${r.efsa_ul} ${unitText(i.unit)}` : 'none'}${r.efsa_ul_source ? ` (${esc(r.efsa_ul_source)})` : ''}</li>
+        <li>UK reference nutrient intake (RNI): ${r.uk_rni != null ? `${esc(r.uk_rni)} ${esc(unitText(i.unit))}` : 'none'}${r.uk_rni_source ? ` (${esc(r.uk_rni_source)})` : ''}</li>
+        <li>EFSA tolerable upper intake level (UL): ${r.efsa_ul != null ? `${esc(r.efsa_ul)} ${esc(unitText(i.unit))}` : 'none'}${r.efsa_ul_source ? ` (${esc(r.efsa_ul_source)})` : ''}</li>
       </ul>
       <p>Reference set: ${esc(r.set)}. Transcribed from public sources; check a value against its source before relying on it.</p>
       <h2 id="products">In these products</h2>
