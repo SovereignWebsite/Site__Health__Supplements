@@ -28,16 +28,12 @@
 <link rel="stylesheet" href="vendor/health-check/75fd07e/assets/landing.css">
 <link rel="stylesheet" href="vendor/health-check/75fd07e/assets/doc.css">
 <link rel="stylesheet" href="assets/supplements.css">
-<link rel="stylesheet" href="assets/family.css">
+<link rel="stylesheet" href="/family/health-family.css">
+<script type="module" src="/family/health-family.mjs"></script>
 </head>
 <body class="landing">
 <a class="skip" href="#main">Skip to content</a>
-<nav class="family-bar" aria-label="Health family">
-  <a href="https://health.sovereignweb.site/">Health</a>
-  <a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a>
-  <a href="https://metrics.health.sovereignweb.site/">Health metrics</a>
-  <a href="https://supplements.health.sovereignweb.site/" aria-current="page">Supplements</a>
-</nav>
+<nav class="health-sites" aria-label="Health family" data-health-family></nav>
 <header class="mast">
   <a class="brand" href="./">
     <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
@@ -84,6 +80,19 @@
       <li><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><h3>Still health data</h3><p>What you record about your supplements is health data, so it is special category data under UK GDPR, even in your own Drive.</p></li>
     </ul>
   </section>
+  <section class="band family-list" aria-labelledby="family-title">
+    <h2 id="family-title">Health family</h2>
+    <p>Supplements is one of a family of health sites, each kept by its own agent, each keeping a person's data with them.</p>
+    <ul>
+      <li><a href="https://health.sovereignweb.site/">Health</a>: A short health check-up you keep yourself: compare check-ups over time, with your record in your own Google Drive, not on our servers.</li>
+      <li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a>: A personal health data repository: your files and records, kept in your own Google Drive, with a Google sign-in.</li>
+      <li><strong>Supplements</strong> (this site): Keep a record of the supplements you take, with photos and a daily log, in your own Google Drive, with a Google sign-in.</li>
+      <li><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a>: A 3D skeleton viewer for biomechanics, starting with the back. Client-side only; no person&#x27;s data in the repository.</li>
+      <li><strong>Simulation</strong> (coming soon): &quot;What if&quot; simulations on a digital body: limitations in, stress points and side effects out. Client-side only; no person&#x27;s data in the repository.</li>
+      <li><a href="https://elbow.health.sovereignweb.site/">Elbow</a>: Zoomed-in 3D diagrams and animations of the elbow and arm, for biomechanics. Client-side only; no person&#x27;s data in the repository.</li>
+      <li><a href="https://ankle.health.sovereignweb.site/">Ankle</a>: Zoomed-in 3D diagrams and animations of the ankle, for biomechanics. Client-side only; no person&#x27;s data in the repository.</li>
+    </ul>
+  </section>
 </main>
 <footer class="site-foot">
   <div class="foot-grid">
@@ -101,7 +110,7 @@
     </nav>
     <nav aria-labelledby="foot-health">
       <h2 id="foot-health">Health sites</h2>
-      <ul><li><a href="https://health.sovereignweb.site/">Health</a></li><li><a href="https://mykneescore.health.sovereignweb.site/">My Knee Score</a></li><li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a></li></ul>
+      <ul><li><a href="https://health.sovereignweb.site/">Health</a></li><li><a href="https://metrics.health.sovereignweb.site/">Health metrics</a></li><li><a href="https://skeleton.health.sovereignweb.site/">Skeleton</a></li><li><a href="https://elbow.health.sovereignweb.site/">Elbow</a></li><li><a href="https://ankle.health.sovereignweb.site/">Ankle</a></li></ul>
     </nav>
     <nav aria-labelledby="foot-about">
       <h2 id="foot-about">About</h2>
