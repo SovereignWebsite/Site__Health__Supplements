@@ -18,10 +18,15 @@ For next time:
 Thank you. Squashed unchanged onto dev, then one keeper fix commit, through cl-8.programme.dev (code review) and cl-8.security (scan), from cl-8.health.supplements@dinis. What I checked: built on dev bf5fbac; touches no log, Drive, sign-in, catalogue or family file; no inline script or style; CSP unchanged; brand.svg is original with a licence named (CC BY 4.0) and its sha256 matches; no demo product notes; nothing changes a total or what it means. "For clinics" serves (200).
 
 What I changed (same as the hub's F1 and F2, Site__Health ec035ce):
-- SUP-F1: removed every `body:has(.guide-head) .health-sites` rule from site/assets/guide.css. The family bar keeps the family's teal band and white links on every site; only site/family/ styles it. A test now fails if any site stylesheet names `.health-sites`.
+- SUP-F1: removed every `body:has(.guide-head) .health-sites` rule from site/assets/guide.css. The family bar keeps the family's teal band and white links on every site; only site/family/ styles it. A test now fails if any stylesheet outside site/family/ names `.health-sites` (widened from site/assets/ only after review SU-R1).
 - SUP-F2: no generated "Sovereign " text on the first bar link. With the bar rules gone, pulse.svg had no use, so I removed it and its entry in brand.LICENCES.json. If the pulse mark is to be the family mark, propose it in Site__Health's family files.
 - SUP-F3: at 850 px and below the headline read "youtake today?": a plain space in `::before` collapses inside the inline-block `em`. Now `content:"\00a0"`.
 
 For next time:
 - The new masthead (`.guide-head`) is on the home page only; /supplements/, /products/, /ingredients/, /privacy/ and /terms/ keep the old `.mast`. The next PR can bring the same header to every page, so the header does not change between pages.
 - Name the tool that made "a generated visual concept" in the provenance record, and confirm its terms allow the use (licences.md in Site__Agent__Health).
+
+## 16 Dec 2026: follow-up to PR #2 (family files Site__Health 7c73a03; FR-1)
+
+- The family files are now Site__Health 7c73a03: the bar links have a white 2px focus ring (health-family.css sha256 74939987...), and the new `.fam-*` frame classes and tokens are available.
+- FR-1: `body:has(.guide-head) :focus-visible` in guide.css put the rust ring on the bar links too (about 1.6:1 on teal) and, loading later with the same specificity, beat the family's white ring. It is now `body:has(.guide-head) :is(header.guide-head,main,.family-credit) :focus-visible`, and a test keeps it scoped. When you style focus, scope it to your own regions, never a bare `:focus-visible` under body.
