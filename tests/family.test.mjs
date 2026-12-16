@@ -1,4 +1,4 @@
-// The Health family (Site__Health 67e7ace overlay/files/family): the three files are byte for byte the reference,
+// The Health family (Site__Health 7c73a03 site/family): the three files are byte for byte the reference,
 // every page carries the bar, no page keeps the old bar, and the home page lists exactly the family's sites.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,10 +10,10 @@ const root = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const sha = (p) => createHash('sha256').update(readFileSync(join(root, p))).digest('hex');
 
-test('the family files are byte for byte Site__Health 3b60e77', () => {
+test('the family files are byte for byte Site__Health 7c73a03', () => {
   assert.equal(sha('site/family/family.json'), '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4');
   assert.equal(sha('site/family/health-family.mjs'), '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea');
-  assert.equal(sha('site/family/health-family.css'), '2c1a522b5bfee19ffb13552f97febbfbf0a54a30eb02091eaaa618b39014bbf9');
+  assert.equal(sha('site/family/health-family.css'), '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6');
   assert.equal(sha('site/family/fonts/DMSans_400Regular.woff'), '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427');
   assert.equal(sha('site/family/fonts/DMSans_700Bold.woff'), '0d9f38fa8d524dacae577263afa3df290c80deef2ae0b0c211800013881c4a79');
   assert.equal(sha('site/family/fonts/OFL.txt'), '9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1');
@@ -58,12 +58,30 @@ test('every page has a CSP and no inline style or script (seed pages too, as Sit
   }
 });
 
-// Review fix SUP-F1/F2 (PR #2, after Site__Health's F1, F2 and HB-R1): the family bar keeps the
-// family's teal band on every page; no site stylesheet restyles it or adds generated text to it.
-test('no site stylesheet restyles the family bar', () => {
-  const css = readdirSync(join(root, 'site/assets')).filter((n) => n.endsWith('.css'));
-  for (const n of css) {
-    const s = read(join('site/assets', n));
-    assert.ok(!s.includes('.health-sites'), `site/assets/${n} must leave .health-sites to site/family/`);
+// Review fix SUP-F1/F2 (PR #2, after Site__Health's F1, F2 and HB-R1), widened for SU-R1: the family bar keeps
+// the family's teal band on every page; no stylesheet outside site/family/ restyles it or adds generated text to it.
+const cssFiles = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
+  const p = join(dir, n);
+  if (statSync(join(root, p)).isDirectory()) return p === 'site/family' ? [] : cssFiles(p);
+  return n.endsWith('.css') ? [p] : [];
+});
+
+test('no stylesheet outside site/family/ restyles the family bar', () => {
+  const css = cssFiles('site');
+  assert.ok(css.includes('site/assets/guide.css') && css.includes('site/start/start.css'), 'the walk reaches every folder');
+  for (const p of css) {
+    const s = read(p);
+    assert.ok(!s.includes('.health-sites') && !s.includes('data-health-family'), `${p} must leave the family bar to site/family/`);
+  }
+});
+
+// Review fix FR-1 (cl-8.programme.dev gen 2, Site__Agent__Dev f23671e; as Elbow ed787ad): the home page's focus ring is
+// scoped to its own header, main and the family credit, so the bar links keep the family's white ring.
+test("guide.css's focus ring does not reach the family bar", () => {
+  const s = read('site/assets/guide.css');
+  const rules = s.split('}').map((r) => r.split('{')[0]).filter((sel) => sel.includes(':focus-visible'));
+  assert.ok(rules.length > 0, 'guide.css keeps a focus ring');
+  for (const sel of rules) for (const part of sel.split(/,(?![^(]*\))/)) {
+    assert.match(part.trim(), /:is\(header\.guide-head,main,\.family-credit\) :focus-visible$|^\S*[.#\w-][\w-]*:focus-visible$/, `scope this selector away from the bar: ${part.trim()}`);
   }
 });
