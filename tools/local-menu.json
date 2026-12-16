@@ -1,0 +1,28 @@
+{
+  "links": [
+    [
+      "Your supplements",
+      "/supplements/"
+    ],
+    [
+      "Products",
+      "/products/"
+    ],
+    [
+      "Ingredients",
+      "/ingredients/"
+    ],
+    [
+      "Try the demo",
+      "/supplements/?demo=1"
+    ],
+    [
+      "Privacy",
+      "/privacy/"
+    ]
+  ],
+  "clinic": [
+    "For clinics",
+    "https://platform.health.sovereignweb.site/work-with-us/#clinicians"
+  ]
+}

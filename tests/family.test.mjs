@@ -1,4 +1,4 @@
-// The Health family (Site__Health 7c73a03 site/family): the three files are byte for byte the reference,
+// The Health family (Site__Health 924e835 site/family): the three files are byte for byte the reference,
 // every page carries the bar, no page keeps the old bar, and the home page lists exactly the family's sites.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,8 +10,8 @@ const root = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const sha = (p) => createHash('sha256').update(readFileSync(join(root, p))).digest('hex');
 
-test('the family files are byte for byte Site__Health 7c73a03', () => {
-  assert.equal(sha('site/family/family.json'), '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4');
+test('the family files are byte for byte Site__Health 924e835', () => {
+  assert.equal(sha('site/family/family.json'), '85464596b2071920eb3ea8962386caaa471eb24322b1c1dd8c5cb764e01871a7');
   assert.equal(sha('site/family/health-family.mjs'), '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea');
   assert.equal(sha('site/family/health-family.css'), '74939987f5257e38b41e9545583fa2ba53df7ce7ca0682db7cf6fbea22ba29c6');
   assert.equal(sha('site/family/fonts/DMSans_400Regular.woff'), '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427');
@@ -84,4 +84,28 @@ test("guide.css's focus ring does not reach the family bar", () => {
   for (const sel of rules) for (const part of sel.split(/,(?![^(]*\))/)) {
     assert.match(part.trim(), /:is\(header\.guide-head,main,\.family-credit\) :focus-visible$|^\S*[.#\w-][\w-]*:focus-visible$/, `scope this selector away from the bar: ${part.trim()}`);
   }
+});
+
+// PR #3 (brief 2a F4): the local menu under the family bar is this site's own "menu" in the pinned family.json
+// (Site__Health 924e835); tools/local-menu.json is that object, and every page's local menu lists its links in order.
+test("tools/local-menu.json is this site's menu in family.json", () => {
+  const own = JSON.parse(read('site/family/family.json')).sites.find((s) => s.id === 'supplements');
+  assert.ok(own && own.menu, 'family.json carries a menu for supplements');
+  assert.deepEqual(JSON.parse(read('tools/local-menu.json')), own.menu);
+});
+
+test('every page with a local menu lists the family.json menu in order', () => {
+  const menu = JSON.parse(read('tools/local-menu.json'));
+  const want = menu.links.map(([t, u]) => `${u}|${t}`);
+  let seen = 0;
+  for (const p of pages('site')) {
+    const h = read(p);
+    const nav = h.match(/<nav class="own local-links" aria-label="This site">(.*?)<\/nav>/s);
+    if (!nav) continue;
+    seen++;
+    const got = [...nav[1].matchAll(/<a href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map((m) => `${m[1].replace(/&amp;/g, '&')}|${m[2]}`);
+    assert.deepEqual(got, want, p);
+    assert.ok(h.includes(`<a class="clinic" href="${menu.clinic[1]}">${menu.clinic[0]} `), `${p}: clinic link`);
+  }
+  assert.ok(seen >= 50, `local menu on ${seen} pages`);
 });
