@@ -38,5 +38,5 @@ Ported unchanged onto dev 9ae60c8, then keeper fixes, through cl-8.programme.dev
 - tools/local-menu.json comes from the landed hub family.json, not the PR #4 snapshot.
 
 For next time:
-- /products/ and /ingredients/ (the list pages) do not mark their own item with aria-current in the local menu; the catalogue generator could set it.
+- /products/ and /ingredients/ (the list pages) did not mark their own item with aria-current; tools/catalogue.mjs now sets it, with a test (SN-R2).
 - /start/, /agents/ and /admin/ lost their own "Start here" and "Use with your AI" menu; they are still linked from other pages, so this is fine, but say so in the PR body when a change removes links.

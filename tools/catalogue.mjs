@@ -94,6 +94,8 @@ function pages(root, products, ingredients) {
       h = sub(h, /What Supplements stores, where, and how to delete it: your data stays in your own Google Drive\./g, () => esc(desc), part === 'head' ? 3 : 0);
       h = sub(h, /https:\/\/supplements\.health\.sovereignweb\.site\/privacy\//g, () => `${SITE}/${path}`, part === 'head' ? 2 : 0);
       h = h.replace(' aria-current="page"', () => '');
+      // SN-R2: the two list pages mark their own item in the local menu (the shell's mark is on Privacy).
+      if (part === 'head' && (path === 'products/' || path === 'ingredients/')) h = sub(h, new RegExp(`<a href="/${path}">`, 'g'), () => `<a href="/${path}" aria-current="page">`, 1);
       h = sub(h, /(href|src)="\.\.\//g, (_, attr) => `${attr}="${up}`, '+');
       if (part === 'head' && json) h = sub(h, /<link rel="canonical"/g, () => `<link rel="alternate" type="application/json" href="${up}${json.replace(/^\//, '')}">\n<link rel="canonical"`, 1);
       return h;

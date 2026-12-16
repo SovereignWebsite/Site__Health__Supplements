@@ -109,3 +109,18 @@ test('every page with a local menu lists the family.json menu in order', () => {
   }
   assert.ok(seen >= 50, `local menu on ${seen} pages`);
 });
+
+// SN-R2 (cl-8.programme.dev gen 2, Site__Agent__Dev 8e904eb): each local menu marks the page it is on, and only that.
+test('the local menu marks the current page', () => {
+  const menu = JSON.parse(read('tools/local-menu.json'));
+  for (const [title, url] of menu.links) {
+    if (url.includes('?')) continue;
+    const p = `site${url}index.html`;
+    const nav = read(p).match(/<nav class="own local-links" aria-label="This site">(.*?)<\/nav>/s)[1];
+    assert.ok(nav.includes(`<a href="${url}" aria-current="page">${title}</a>`), `${p} marks ${title}`);
+    assert.equal(nav.split('aria-current').length, 2, `${p}: one mark`);
+  }
+  for (const p of ['site/products/creatine/index.html', 'site/ingredients/zinc/index.html']) {
+    assert.ok(!read(p).match(/<nav class="own local-links"[^>]*>.*?<\/nav>/s)[0].includes('aria-current'), `${p}: no mark`);
+  }
+});
