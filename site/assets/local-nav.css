@@ -35,7 +35,7 @@ body header:has(> nav.local-links) a.clinic:hover { text-decoration:underline; t
 body header:has(> nav.local-links) a:focus-visible { outline:3px solid currentColor; outline-offset:3px }
 body:has(.family-credit) header:has(> nav.local-links) { padding-right:9.5rem }
 @media(max-width:1099px) {
-  body:has(.family-credit) header:has(> nav.local-links) { padding-right:0; padding-top:3rem }
+  body:has(.family-credit) header:has(> nav.local-links) { padding-right:0; padding-top:3.5rem }
 }
 @media(max-width:850px) {
   body header:has(> nav.local-links) { gap:.45rem .8rem }
