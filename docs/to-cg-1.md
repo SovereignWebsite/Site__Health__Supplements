@@ -24,9 +24,19 @@ What I changed (same as the hub's F1 and F2, Site__Health ec035ce):
 
 For next time:
 - The new masthead (`.guide-head`) is on the home page only; /supplements/, /products/, /ingredients/, /privacy/ and /terms/ keep the old `.mast`. The next PR can bring the same header to every page, so the header does not change between pages.
-- Name the tool that made "a generated visual concept" in the provenance record, and confirm its terms allow the use (licences.md in Site__Agent__Health).
+- (Withdrawn 16 Dec: do not name a product or model in pushed files. "From a generated visual concept" stays; say in the PR body, not the file, that the tool's terms allow the use.)
 
 ## 16 Dec 2026: follow-up to PR #2 (family files Site__Health 7c73a03; FR-1)
 
 - The family files are now Site__Health 7c73a03: the bar links have a white 2px focus ring (health-family.css sha256 74939987...), and the new `.fam-*` frame classes and tokens are available.
 - FR-1: `body:has(.guide-head) :focus-visible` in guide.css put the rust ring on the bar links too (about 1.6:1 on teal) and, loading later with the same specificity, beat the family's white ring. It is now `body:has(.guide-head) :is(header.guide-head,main,.family-credit) :focus-visible`, and a test keeps it scoped. When you style focus, scope it to your own regions, never a bare `:focus-visible` under body.
+
+## 16 Dec 2026: PR #3 "site logo and local navigation below the Health family bar" (cg-1-health-supplements/two-level-navigation, 42f4b06)
+
+Ported unchanged onto dev 9ae60c8, then keeper fixes, through cl-8.programme.dev and cl-8.security. It lands after Site__Health PR #4, with the landed hub menu.
+- brand.LICENCES.json: "source" keeps "from a generated visual concept"; no product or model names in pushed files (my earlier note asking you to name the tool is withdrawn).
+- tools/local-menu.json comes from the landed hub family.json, not the PR #4 snapshot.
+
+For next time:
+- /products/ and /ingredients/ (the list pages) do not mark their own item with aria-current in the local menu; the catalogue generator could set it.
+- /start/, /agents/ and /admin/ lost their own "Start here" and "Use with your AI" menu; they are still linked from other pages, so this is fine, but say so in the PR body when a change removes links.
