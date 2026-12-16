@@ -33,16 +33,20 @@
 <link rel="stylesheet" href="/assets/surface.css">
 <script type="module" src="/assets/mode.mjs"></script>
 <script type="module" src="/assets/person.mjs"></script>
+<link rel="stylesheet" href="/assets/guide.css">
+<link rel="icon" type="image/svg+xml" href="/assets/brand.svg">
 </head>
 <body class="landing">
 <a class="skip" href="#main">Skip to content</a>
 <nav class="health-sites" aria-label="Health family" data-health-family></nav>
-<header class="mast">
+<header class="mast guide-head">
   <a class="brand" href="./">
     <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="currentColor"/><g transform="rotate(-45 18 18)"><rect x="7" y="13" width="22" height="10" rx="5" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M18 13v10" stroke="#fff" stroke-width="2.6"/></g></svg>
     Supplements
   </a>
   <nav aria-label="Main"><a href="supplements/">Your supplements</a><a href="products/">Products</a><a href="ingredients/">Ingredients</a><a href="privacy/">Privacy</a></nav>
+<a class="clinic" href="https://platform.health.sovereignweb.site/work-with-us/#clinicians">For clinics ↗</a>
+<div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div>
 </header>
 <main id="main">
   <div class="study"><div class="words"><p class="eyebrow">Your supplements, in your own Drive</p>
@@ -56,11 +60,16 @@
       <p class="fine">The demo shows a published example with label photos. It sends nothing to Google and is cleared when you reload.</p>
       <p class="fine">Sign-in with Google asks for who you are and access only to the files this site creates in your Drive. It cannot see anything else in your Drive.</p>
       <p class="fine">Information, not medical advice. Talk to a doctor or pharmacist before you start, stop or change a supplement.</p>
-    <div class="switcher" role="group" aria-label="Appearance" hidden><button type="button" data-appearance-choice="light">Light</button><button type="button" data-appearance-choice="dark">Dark</button></div></div><figure>
+    </div><figure>
 <div class="orbit"><canvas class="person" tabindex="0" role="img" aria-label="Digital Me, illustrative figure. Drag or use arrow keys to turn." width="600" height="940"></canvas><div class="reading"><small>Digital Me</small>Reference view</div></div>
 <div class="tools"><button type="button" data-spin>Rotate</button><button type="button" data-front>Front</button></div>
 <figcaption>Illustration only. No personal data is displayed.</figcaption></figure></div>
 
+  <section class="guide-notes" aria-labelledby="guide-title">
+<div><small>Field notes</small><h2 id="guide-title">From label to log</h2></div>
+<p>Open the demo to see a product label beside a daily log. Compare the product name with the ingredients listed on its pack.</p>
+<p>Try the <a href="/products/">product catalogue</a> or browse by <a href="/ingredients/">ingredient</a>. The example is for exploring the site.</p>
+</section>
   <section class="benefits" aria-labelledby="how-title">
     <h2 class="sr" id="how-title">How it works</h2>
     <div class="benefit"><span>01</span><div class="copy"><h3>List</h3><p>Add each supplement: name, brand, dose, how often, when you started, and any notes.</p></div></div>

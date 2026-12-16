@@ -57,3 +57,13 @@ test('every page has a CSP and no inline style or script (seed pages too, as Sit
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
   }
 });
+
+// Review fix SUP-F1/F2 (PR #2, after Site__Health's F1, F2 and HB-R1): the family bar keeps the
+// family's teal band on every page; no site stylesheet restyles it or adds generated text to it.
+test('no site stylesheet restyles the family bar', () => {
+  const css = readdirSync(join(root, 'site/assets')).filter((n) => n.endsWith('.css'));
+  for (const n of css) {
+    const s = read(join('site/assets', n));
+    assert.ok(!s.includes('.health-sites'), `site/assets/${n} must leave .health-sites to site/family/`);
+  }
+});
