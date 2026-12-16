@@ -10,10 +10,13 @@ const root = new URL('..', import.meta.url).pathname;
 const read = (p) => readFileSync(join(root, p), 'utf8');
 const sha = (p) => createHash('sha256').update(readFileSync(join(root, p))).digest('hex');
 
-test('the family files are byte for byte Site__Health 67e7ace', () => {
-  assert.equal(sha('site/family/family.json'), 'daf623b050d113962516d4add271ee85baa9eb486aeeb431e8a71adcc073bc72');
+test('the family files are byte for byte Site__Health 3b60e77', () => {
+  assert.equal(sha('site/family/family.json'), '06db6865c4921ebbaef68ad96ce7dcb910bab4f65eb6214cc6b877afd8fdb8a4');
   assert.equal(sha('site/family/health-family.mjs'), '282ad6929e2d03b08c6cc59c3ca73f3754983c30538f86d41ccc05c3f06b8fea');
-  assert.equal(sha('site/family/health-family.css'), '1cb5441838fda3b3f477c35073f27d9e072e1cec8af9ec9bd91c3e369a5339f7');
+  assert.equal(sha('site/family/health-family.css'), '2c1a522b5bfee19ffb13552f97febbfbf0a54a30eb02091eaaa618b39014bbf9');
+  assert.equal(sha('site/family/fonts/DMSans_400Regular.woff'), '526a747ed43de2b823a6678ca214cb691be0a75b9ed8fc40cd92e8809b881427');
+  assert.equal(sha('site/family/fonts/DMSans_700Bold.woff'), '0d9f38fa8d524dacae577263afa3df290c80deef2ae0b0c211800013881c4a79');
+  assert.equal(sha('site/family/fonts/OFL.txt'), '9af36190332437f5ecd09974de43c1f7c77a310a996cdd8ceb25628b458840e1');
 });
 
 const pages = (dir) => readdirSync(join(root, dir)).flatMap((n) => {
@@ -49,6 +52,7 @@ test('every page has a CSP and no inline style or script (seed pages too, as Sit
     const h = read(p);
     assert.equal((h.match(/http-equiv="Content-Security-Policy"/g) || []).length, 1, p);
     assert.match(h, /default-src 'none'/, p);
+    assert.match(h, /font-src 'self'/, p); // DM Sans from /family/fonts/ (Site__Health 3b60e77)
     assert.ok(!/<style[\s>]/.test(h) && !/ style="/.test(h), p);
     for (const m of h.matchAll(/<script\b([^>]*)>/g)) assert.match(m[1], /\ssrc="/, p);
   }
