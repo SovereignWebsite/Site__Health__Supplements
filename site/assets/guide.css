@@ -1,12 +1,6 @@
 /* Health Studio, December 2026. Local presentation only. The keeper owns /family/. */
 :root{--guide-font:var(--fam-font,system-ui,sans-serif)}
 body:has(.guide-head){--fg:var(--text);--bg:var(--paper);--accent:var(--action);--line:var(--edge);--muted:var(--quiet);background:var(--paper);color:var(--text);font-family:var(--guide-font)}
-body:has(.guide-head) .health-sites{background:var(--paper);border-bottom:1px solid var(--edge);gap:clamp(.85rem,1.65vw,1.9rem);scrollbar-color:var(--edge) transparent}
-body:has(.guide-head) .health-sites a{color:var(--quiet);font:400 .84rem/1.5 var(--guide-font)}
-body:has(.guide-head) .health-sites a:first-child{font-size:1rem;letter-spacing:-.04em;font-weight:700;color:var(--text);background:url(./pulse.svg) no-repeat left center/1.42rem;padding-left:1.8rem}
-body:has(.guide-head) .health-sites a:first-child::before{content:"Sovereign "}
-body:has(.guide-head) .health-sites a[aria-current]{color:var(--signal);font-weight:700;text-underline-offset:.35em}
-body:has(.guide-head) .health-sites::-webkit-scrollbar-thumb{background:var(--edge)}
 body:has(.study) header.guide-head,body header.guide-head{
   display:flex;align-items:center;flex-wrap:wrap;gap:.7rem 1.4rem;box-sizing:border-box;
   padding:.95rem 0;margin:0 auto;border-bottom:1px solid var(--edge);
@@ -62,7 +56,7 @@ body:has(.guide-head) .family-credit{z-index:4}
   body header.guide-head nav:is(.own,[aria-label]){order:3;flex:1 0 100%;width:100%;gap:.5rem 1rem}
   body header.guide-head .clinic{order:2}
   body:has(.guide-head) .study .words h1 br{display:none}
-  body:has(.guide-head) .study .words h1 br+em::before{content:" "}
+  body:has(.guide-head) .study .words h1 br+em::before{content:"\00a0"}
   body:has(.guide-head) .study .words .fine{overflow-wrap:anywhere}
 }
 @media(max-width:550px){body header.guide-head .clinic{order:4}body header.guide-head nav:is(.own,[aria-label]){flex:1 1 62%}body header.guide-head nav a{font-size:.82rem}body header.guide-head .switcher button{padding-inline:.55rem}}
